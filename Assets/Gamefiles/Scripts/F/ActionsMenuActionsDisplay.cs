@@ -128,7 +128,6 @@ public class ActionsMenuActionsDisplay : MonoBehaviour
         charData.charactersData.Find(c => c.characterConfigName == inspectingCharacterActions.occupantName)
             .equippedActions
             .Add(currentlySelectedActionBtn.cfg.actionName);
-        
         saver.Save();
     }
     
@@ -138,6 +137,7 @@ public class ActionsMenuActionsDisplay : MonoBehaviour
         bool successfullyEquipped = inspectingCharacterActions.TryEquipActionOnNextAvaliableSlot(actionCfg);
         if (!successfullyEquipped) return;
         actionBtn.Equip();
+        text_buttonLabelEquipDequip.text = "De-equip";
         this.Log("Equipped action: " + actionCfg.name);
     }
 
@@ -149,7 +149,7 @@ public class ActionsMenuActionsDisplay : MonoBehaviour
         charData.charactersData.Find(c => c.characterConfigName == inspectingCharacterActions.occupantName)
             .equippedActions
             .Remove(currentlySelectedActionBtn.cfg.actionName);
-        
+        text_buttonLabelEquipDequip.text = "Equip";
         saver.Save();
     }
     
