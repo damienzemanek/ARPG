@@ -21,6 +21,7 @@ public class CharacterInfoDisplay : MonoBehaviour
     [BoxGroup("Dependencies")] [Required] public ActionsMenuActionsDisplay menuActionsDisplay;
     
     [BoxGroup("Character Info")] [Required] public TextMeshProUGUI txt_Name;
+    [BoxGroup("Character Info")] [Required] public TextMeshProUGUI txt_largeName;
     [BoxGroup("Character Info")] [Required] public TextMeshProUGUI txt_lvl;
     [BoxGroup("Character Info")] [Required] public TextMeshProUGUI txt_altName;
     [BoxGroup("Character Info")] [Required] public TextMeshProUGUI txt_spEffect;
@@ -101,6 +102,7 @@ public class CharacterInfoDisplay : MonoBehaviour
         SetMainBtnTxtColor("Select Character", mainBtnTxtColorRegular);
         txt_altName.text = "";
         txt_Name.text = "";
+        txt_largeName.text = "";
         txt_lvl.text = "";
         txt_spEffect.text = "";
         txt_healthNum.text = "";
@@ -428,6 +430,7 @@ public class CharacterInfoDisplay : MonoBehaviour
         
         selectedCharacter = character;
         txt_Name.text = character.occupantName;
+        txt_largeName.text = character.occupantName;
         txt_altName.text = character.occupantName;
         txt_spEffect.text = character.specialEffectName;
         txt_lvl.text = string.Format(k_LevelFormat, SaverService.Instance.GetData<CharactersData_SavedDataSO>(out _).GetCharacterData(character.occupantName).level);

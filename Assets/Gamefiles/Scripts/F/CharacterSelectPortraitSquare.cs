@@ -110,9 +110,10 @@ public class CharacterSelectPortraitSquare : MonoBehaviour
             teamGrid.currentlyEquippingPortrait != null)
         {
             Debug.Log("Selected Square Portrait with currently equipping: " + teamGrid.currentlyEquippingPortrait.name + "");
+            teamGrid.EquipCharacter(this);
             currentlyEquippedPortrait = teamGrid.currentlyEquippingPortrait;
             UpdateSquareState(CharacterSelectPortraitSquareState.Selected);
-            teamGrid.EquipCharacter(this);
+            teamGrid.ResetState();
         }
     }
 }

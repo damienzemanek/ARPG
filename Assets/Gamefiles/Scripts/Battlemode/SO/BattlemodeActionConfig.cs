@@ -110,7 +110,8 @@ public class BattlemodeActionConfig : ItemSO
     [BoxGroup("Settings")] [ShowIf("isEmptyRoleTarget")] public bool moveToSelectedEmptyTile = false;
     [BoxGroup("Settings")] public ActionIdentifier actionIdentifier;
     [BoxGroup("Settings")] public ActionQualifier actionQualifier;
-    [BoxGroup("Settings")] [ShowIf("isMarkHitting")] public List<MarkStrategy> markStrategies;
+    [BoxGroup("Settings")] [ShowIf("isMarkHitting")] public List<BattleMutation> markStrategies;
+    [BoxGroup("Settings")] public List<BattleMutation> battleMutations;
     [BoxGroup("Settings")] public BodyPart targetedBodyPart;
     [BoxGroup("Settings")] public bool useActionAnim = true;
     [BoxGroup("Settings")] public bool useActionDelays = true;
@@ -158,6 +159,7 @@ public class BattlemodeActionConfig : ItemSO
             critChanceCalculatedAlready = false,
             brokenBodyPart = BattlemodeActionConfig.BodyPart.None,
             markStrategies = markStrategies,
+            battleMutations = battleMutations,
         };
 
         if (actingBatlerCtx is CharacterOccupantCtx)
@@ -332,7 +334,7 @@ public class BattlemodeActionConfig : ItemSO
             }
             
             foreach (var mark in markStrategies)
-                ret.Add("On Mark Hit: " + mark.markStratDescDetail);
+                ret.Add("On Mark Hit: " + mark.detail);
         }
         if(actionQualifier.HasFlag(ActionQualifier.ConsumeMark)) ret.Add("Consumes Mark");
         if(actionQualifier.HasFlag(ActionQualifier.Exhuast)) ret.Add("EXHAUST");
@@ -389,7 +391,8 @@ public class BattlemodeActionCtx
     public BattlemodeActionConfig.MovementCfg movementCfgInstanced;
     public BattlemodeActionConfig.MovementCfg targetMovementCfgInstanced;
     public BattlemodeActionConfig cfg;
-    public List<MarkStrategy> markStrategies;
+    public List<BattleMutation> markStrategies;
+    public List<BattleMutation> battleMutations;
     
     public List<BattlemodeEffectStrategyInstance> additionalEffectsToApplyToActor;
     public List<BattlemodeEffectStrategyInstance> additionalEffectsToApplyToTarget;

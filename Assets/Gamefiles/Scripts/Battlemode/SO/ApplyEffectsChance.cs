@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "Apply Effects Strategy", menuName = "ARPG/SO/Mark Strategy/Apply Effects Chance")]
-public class ApplyEffectsChance : MarkStrategy
+public class ApplyEffectsChance : BattleMutation
 {
     public enum ApplyToType
     {
@@ -24,7 +24,7 @@ public class ApplyEffectsChance : MarkStrategy
     
     [SerializeReference] public List<EffectApplyChance<BattlemodeEffectStrategyInstance>> Effects;
 
-    public override void ResolveMarkStrategyImplementation(OccupantCtx occupantCtx, BattlemodeActionCtx actionCtx)
+    public override void ResolveImplementation(OccupantCtx occupantCtx, BattlemodeActionCtx actionCtx)
     {
         string effectsAdded = "";
         foreach (var eff in Effects)

@@ -342,7 +342,7 @@ public sealed class BattlemodeEffectStrategy_Mark : BattlemodeEffectStrategyInst
         if (actionCtx.markStrategies != null && actionCtx.markStrategies.Count > 0)
         {
             foreach (var strat in actionCtx.markStrategies)
-                strat.ResolveMarkStrategy(occupantCtx, actionCtx);
+                strat.Resolve(occupantCtx, actionCtx);
 
             if (actionCtx.currentHitCount < actionCtx.maxHitCount) return actionCtx;
             if (actionCtx.cfg.actionQualifier.HasFlag(BattlemodeActionConfig.ActionQualifier.ConsumeMark))

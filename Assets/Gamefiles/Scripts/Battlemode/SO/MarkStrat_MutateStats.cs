@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "Mutate Stats Mark Strategy", menuName = "ARPG/SO/Mark Strategy/Mutate Stats")]
-public class MutateStats : MarkStrategy
+public class MarkStrat_MutateStats : BattleMutation
 {
     public int dmgMultDelta;
     public int healMultDelta;
@@ -9,7 +9,7 @@ public class MutateStats : MarkStrategy
     public int apDelta;
     public int hitCountDelta;
 
-    public override void ResolveMarkStrategyImplementation(OccupantCtx occupantCtx, BattlemodeActionCtx actionCtx)
+    public override void ResolveImplementation(OccupantCtx occupantCtx, BattlemodeActionCtx actionCtx)
     {
         actionCtx.deltaDmgMultiplier += dmgMultDelta;
         actionCtx.deltaHealMultiplier += healMultDelta;

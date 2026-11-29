@@ -43,6 +43,10 @@ public abstract class RoleTarget
         List<BattlemodeEffectStrategyInstance> effectsToAddToActorBeforeActing = null;
         List<BattlemodeEffectStrategyInstance> specialEffectsToAddToActorBeforeActing = null;
 
+        // Resolve action-specific battle mutations
+        foreach (var bm in queuedAction.actionCtx.battleMutations)
+            bm.Resolve(queuedAction.actingOccupantCtx, queuedAction.actionCtx);
+        
         if (targetTile.occupantCtx is not BattlerOccupantCtx targetBattlerCtx) // Empty Tile 
         {
             ResolveRightBeforeActingEffects(queuedAction, queuedAction.actionCtx, 

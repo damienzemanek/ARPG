@@ -3,14 +3,14 @@ using System.Linq;
 using UnityEngine;
 
 [Serializable]
-public abstract class MarkStrategyPrerequisite
+public abstract class BattleMutationCondition
 {
     public string markStratDescDetail;
     public abstract bool IsConditionMet(OccupantCtx occupantCtx, BattlemodeActionCtx actionCtx);
 }
 
 [Serializable]
-public sealed class IsGuarding : MarkStrategyPrerequisite
+public sealed class IsGuarding : BattleMutationCondition
 {
     public override bool IsConditionMet(OccupantCtx occupantCtx, BattlemodeActionCtx actionCtx)
     {
