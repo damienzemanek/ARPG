@@ -28,7 +28,10 @@ public class CharacterSelectPortrait : MonoBehaviour
     public bool useUnlockData = true;
     public CharacterSelectPortraitState state;
     [FormerlySerializedAs("character")] public CharacterConfig characterCfg;
-    [Required] public Image image;
+    [FormerlySerializedAs("image")] [Required] public Image iconImg;
+    public Image bgImg;
+    public GameObject go_selectedBorder;
+
     
     public PortraitType portraitType;
     public CharacterInfoDisplay infoDisplay;
@@ -36,6 +39,8 @@ public class CharacterSelectPortrait : MonoBehaviour
     [Required] public GameObject equippedOverlay;
     [Required] public GameObject lockedOverlay;
     [Required] public Sprite spr_unknownCharacter;
+    [Required] public Sprite spr_defaultBg;
+    [Required] public Sprite spr_selectedBg;
     
     void OnEnable()
     {
@@ -104,37 +109,44 @@ public class CharacterSelectPortrait : MonoBehaviour
     void SwitchState()
     {
         if (characterCfg == null) state = CharacterSelectPortraitState.Empty;
+        iconImg.sprite = characterCfg.portraitArt;
         switch (state)
         {
             case CharacterSelectPortraitState.Locked:
-                image.color = reg;
-                image.sprite = characterCfg.portraitArtUnselected;
+                iconImg.color = reg;
+                bgImg.sprite = spr_defaultBg;
+                go_selectedBorder.SetActive(false);
                 lockedOverlay.SetActive(true);
                 equippedOverlay.SetActive(false);
                 break;
             case CharacterSelectPortraitState.Unselected:
-                image.color = reg;
-                image.sprite = characterCfg.portraitArtUnselected;
+                iconImg.color = reg;
+                bgImg.sprite = spr_defaultBg;
                 lockedOverlay.SetActive(false);
                 equippedOverlay.SetActive(false);
+                go_selectedBorder.SetActive(false);
                 break;
             case CharacterSelectPortraitState.Selected:
-                image.color = reg;
-                image.sprite = characterCfg.portraitArtSelected;
+                iconImg.color = reg;
+                bgImg.sprite = spr_selectedBg;
                 lockedOverlay.SetActive(false);
                 equippedOverlay.SetActive(false);
+                go_selectedBorder.SetActive(true);
                 break;
             case CharacterSelectPortraitState.Equipped:
-                image.color = reg;
-                image.sprite = characterCfg.portraitArtUnselected;
+                iconImg.color = reg;
+                bgImg.sprite = spr_defaultBg;
                 lockedOverlay.SetActive(false);
                 equippedOverlay.SetActive(true);
+                go_selectedBorder.SetActive(false);
                 break;
             case CharacterSelectPortraitState.Empty:
-                image.color = reg;
-                image.sprite = spr_unknownCharacter;
+                iconImg.color = reg;
+                iconImg.sprite = spr_unknownCharacter;
+                bgImg.sprite = spr_defaultBg;
                 lockedOverlay.SetActive(false);
                 equippedOverlay.SetActive(false);
+                go_selectedBorder.SetActive(false);
                 break;
         }
         Debug.Log("Char Portrait: State is now: " + state);

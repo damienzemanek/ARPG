@@ -54,9 +54,9 @@ public class CharacterSelectPortraitSquare : MonoBehaviour
                 return;
             
             case CharacterSelectPortraitSquareState.Unselected:
-                image.sprite = currentlyEquippedPortrait.characterCfg.portraitArtUnselected; break;
+                image.sprite = currentlyEquippedPortrait.characterCfg.portraitArtSquare; break;
             case CharacterSelectPortraitSquareState.Selected:
-                image.sprite = currentlyEquippedPortrait.characterCfg.portraitArtSelected; break;
+                image.sprite = currentlyEquippedPortrait.characterCfg.portraitArtSquare; break;
 
             
             default: Debug.LogError("Invalid Character Select Portrait Square State: " + state); break;
