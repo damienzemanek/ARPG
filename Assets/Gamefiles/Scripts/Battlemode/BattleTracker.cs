@@ -49,7 +49,6 @@ public class BattleTracker : DesignPatterns.CreationalPatterns.Singleton<BattleT
         public BattlemodeActionCtx actionCtx;
         public BattlerOccupantCtx actingOccupantCtx;
         public BattleTile actorTile;
-        public BattleTile targetTile;
         public Role lookingForTarget;  
         
         public SelfRoleTarget targSelfSlot;
@@ -139,7 +138,7 @@ public class BattleTracker : DesignPatterns.CreationalPatterns.Singleton<BattleT
         else // Normal Select Target Tile
         {
             // actor tile already selected during Queue
-            queuedPlayerAction.targetTile = targetTile;
+            queuedPlayerAction.actionCtx.targetedTile = targetTile;
             StartCoroutine(C_PlayerUseActionOnTargetTile(queuedPlayerAction, queuedPlayerAction.lookingForTarget));
         }
     }
@@ -155,7 +154,7 @@ public class BattleTracker : DesignPatterns.CreationalPatterns.Singleton<BattleT
         isUsingAnAction = true;
         bool isEmptyTileTargeted = false;
         RoleTarget selectedTarget = null;
-        BattleTile targetTile = queuedAction.targetTile;
+        BattleTile targetTile = queuedAction.actionCtx.targetedTile;
         
         switch (targetRole)
         {
@@ -188,7 +187,7 @@ public class BattleTracker : DesignPatterns.CreationalPatterns.Singleton<BattleT
         }
         
         BattlerOccupantCtx actingOccupantCtx = queuedAction.actingOccupantCtx;
-        BattlerOccupantCtx targetOccupantCtx = !isEmptyTileTargeted ? queuedAction.targetTile.occupantCtx as BattlerOccupantCtx : null;
+        BattlerOccupantCtx targetOccupantCtx = !isEmptyTileTargeted ? queuedAction.actionCtx.targetedTile.occupantCtx as BattlerOccupantCtx : null;
         
         grid.HideAllDisplays();
 
@@ -210,7 +209,7 @@ public class BattleTracker : DesignPatterns.CreationalPatterns.Singleton<BattleT
         bool leftIsActor)
     {
         BattleTile actorTile = queuedAction.actorTile;
-        BattleTile targetTile = queuedAction.targetTile;
+        BattleTile targetTile = queuedAction.actionCtx.targetedTile;
         bool actorIsPlayer = false;
         if (boc is CharacterOccupantCtx coc)
         {

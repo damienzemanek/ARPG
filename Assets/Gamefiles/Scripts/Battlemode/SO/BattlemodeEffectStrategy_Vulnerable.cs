@@ -21,6 +21,72 @@ public sealed class BattlemodeEffectStrategy_Vulnerable : BattlemodeEffectStrate
 }
 
 [Serializable]
+public sealed class BattlemodeEffectStrategy_Stun : BattlemodeEffectStrategyInstance
+{
+    public override string effectName => "Stun";
+    public override int priority => 1;
+    public override bool isSpecial => false;
+
+    public override BattlemodeActionCtx ResolveEffectPreBeforeActing(OccupantCtx occupantCtx, BattlemodeActionCtx actionCtx)
+    {
+        actionCtx.stunned = true;
+        return actionCtx;
+    }
+}
+
+
+[Serializable]
+public sealed class BattlemodeEffectStrategy_Guarded : BattlemodeEffectStrategyInstance
+{
+    public override string effectName => "Guarded";
+    public override int priority => 10; // higher => evaluated first
+    public override bool isSpecial => false;
+    public GuardedStrategyCtx guardedStrategyCtx;
+    
+    public struct GuardedStrategyCtx
+    {
+        public BattlerConfig guardingBattlerConfig;
+        public BattlerOccupantCtx guardingBattlerCtx;
+        public GuardedStrategyCtx() { }
+    }
+
+    public override BattlemodeActionCtx TargetResolveEffectBeforeHitByAction(OccupantCtx occupantCtx, BattlemodeActionCtx actionCtx)
+    {
+        var tiles = BattleTracker.Instance.grid.GetAllTiles();
+        BattleTile guardedByTile = tiles.FirstOrDefault(t =>
+            (t.occupantCtx.cfg as BattlerConfig == guardedStrategyCtx.guardingBattlerConfig)
+            && t.occupantCtx == guardedStrategyCtx.guardingBattlerCtx);
+        
+        if (guardedByTile == null) // dead, so remove all stacks of being guarded by this particular now dead char
+        {
+            Debug.Log("[Guarded] Guarding Battler is dead, removing all stacks");
+            RemoveAllStacksOnLastHit(actionCtx);
+            return actionCtx;
+        }
+        
+        actionCtx.targetedTile = guardedByTile;
+        return actionCtx;
+    }
+}
+
+[Serializable]
+public sealed class BattlemodeEffectStrategy_Guarding : BattlemodeEffectStrategyInstance
+{
+    public override string effectName => "Guarding";
+    public override int priority => 10; // higher => evaluated first
+    public override bool isSpecial => false;
+    public GuardingStrategyCtx guardingStrategyCtx;
+    
+    public struct GuardingStrategyCtx
+    {
+        public BattlerConfig guardedBattlerConfig;
+        public BattlerConfig guardedBattlerCtx;      
+        public GuardingStrategyCtx() { }
+    }
+}
+
+
+[Serializable]
 public sealed class BattlemodeEffectStrategy_Swift : BattlemodeEffectStrategyInstance
 {
     public override string effectName => "Swift";
@@ -273,9 +339,10 @@ public sealed class BattlemodeEffectStrategy_Mark : BattlemodeEffectStrategyInst
         if (!actionCtx.cfg.actionQualifier.HasFlag(BattlemodeActionConfig.ActionQualifier.MarkHit)) return actionCtx;
         if (stacksTotal <= 0) return actionCtx;
         
-        if (actionCtx.markStrategy != null)
+        if (actionCtx.markStrategies != null && actionCtx.markStrategies.Count > 0)
         {
-            actionCtx.markStrategy.ResolveMarkStrategy(occupantCtx, actionCtx);
+            foreach (var strat in actionCtx.markStrategies)
+                strat.ResolveMarkStrategy(occupantCtx, actionCtx);
 
             if (actionCtx.currentHitCount < actionCtx.maxHitCount) return actionCtx;
             if (actionCtx.cfg.actionQualifier.HasFlag(BattlemodeActionConfig.ActionQualifier.ConsumeMark))

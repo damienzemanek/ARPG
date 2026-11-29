@@ -44,6 +44,7 @@ public class TeamGrid : MonoBehaviour
     
     void OnEnable()
     {
+        if(allPortraits.Any(p => p == null)) InitGrid();
         allSquares.ForEach(s => s.InitFromTeamGrid());
         ResetState();
         OpenTeamGrid();

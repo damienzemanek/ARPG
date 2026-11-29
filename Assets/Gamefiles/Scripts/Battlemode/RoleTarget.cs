@@ -28,7 +28,7 @@ public abstract class RoleTarget
     {
         if (targetTile == null) { Debug.LogError("No target selected for self role target."); return; }
         if (queuedAction.actionCtx == null) { Debug.LogError("No action context generated."); return; }
-        queuedAction.targetTile = targetTile;
+        queuedAction.actionCtx.targetedTile = targetTile;
 
         string targName = targetTile.occupantCtx?.cfg.occupantName ?? "Empty Tile";
         Debug.Log($"{queuedAction.actingOccupantCtx.cfg.occupantName}" +

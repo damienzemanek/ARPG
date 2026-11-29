@@ -77,9 +77,8 @@ public class CharacterInfoDisplay : MonoBehaviour
     [Required] public GameObject go_frontalDarken;
 
 
-
+    // transient portrait container for portrait opertaions
     [ReadOnly] public List<CharacterSelectPortrait> characterSelectPortraits = new();
-    public List<CharacterSelectPortrait> glgCharacterSelectPortraits = new();
 
     public void Awake()
     {
@@ -110,14 +109,13 @@ public class CharacterInfoDisplay : MonoBehaviour
         txt_armorNum.text = "";
         uiOrchestration.currentExplorationUIState = ExplorationUIState.FirstStart;
         mainArtTransform.DOMove(characterSelectMainArtPos.position, mainArtMoveDuration);
-        Debug.Log("Successfully chose starter character");
     }
 
     public void ViewCharacterScreen()
     {
         teamGrid.ResetState();
         characterSelectPortraits.Clear();
-        characterSelectPortraits.AddRange(glgCharacterSelectPortraits);
+        characterSelectPortraits.AddRange(teamGrid.allPortraits);
         SetMainBtnTxtColor("DETAILS", mainBtnTxtColorRegular);
         characterSelectPortraits.ForEach(p =>
         {
@@ -297,7 +295,7 @@ public class CharacterInfoDisplay : MonoBehaviour
     public void ViewManageTeamScreen()
     {
         characterSelectPortraits.Clear();
-        characterSelectPortraits.AddRange(glgCharacterSelectPortraits);
+        characterSelectPortraits.AddRange(teamGrid.allPortraits); // pulls portraits from team grid
         characterSelectPortraits.ForEach(p =>
         {
             p.portraitType = PortraitType.TeamGrid;
@@ -414,8 +412,12 @@ public class CharacterInfoDisplay : MonoBehaviour
         characterSelectPortraits.ForEach(p =>
         {
             // First start does not have locked portraits
-            if(uiOrchestration.currentExplorationUIState == ExplorationUIState.FirstStart)
-                p.UpdateState(CharacterSelectPortraitState.Selected);
+            if (uiOrchestration.currentExplorationUIState == ExplorationUIState.FirstStart)
+            {
+                p.UpdateState(CharacterSelectPortraitState.Unselected);
+                if(p.characterCfg.occupantName == character.occupantName) 
+                    p.UpdateState(CharacterSelectPortraitState.Selected);
+            }
             else
             {
                 SaverService.Instance.GetSaverAndData<CharactersData_SavedDataSO>(out var saver, out var data);

@@ -184,7 +184,7 @@ public class OpponentAI : MonoBehaviour
             // action attempts max reached
             if (eoc.currentIntentUsageCtx.currentIntentionIndexCurrentAttempt > queuedAction.actionCtx.cfg.maxEocTargetingAttempts)
                 { yield return MoveOntoTryingNextAction(); continue; }
-
+            
             // Usable Range Check
             RoleTarget selectedTarget = null;
             bool usable = grid.IsActionUsable(queuedAction.actionCtx.targetingCfgInstanced, orderCtx.myTile);
@@ -222,12 +222,18 @@ public class OpponentAI : MonoBehaviour
             { yield return MoveOntoTryingNextAction(); continue; }
             
             var actingOccupantCtx = queuedAction.actingOccupantCtx;
-            var targetOccupantCtx = (BattlerOccupantCtx)queuedAction.targetTile.occupantCtx; // can be null for empty tile
+            var targetOccupantCtx = (BattlerOccupantCtx)queuedAction.actionCtx.targetedTile.occupantCtx; // can be null for empty tile
             
             eoc.PreResolveBeforeActingEffectsOpponent(queuedAction);
             CheckForIntentionsDelta();
             eoc.queuedActions.RemoveFirst();
-            
+
+            // stun happens here so resolves can still occur
+            if (queuedAction.actionCtx.stunned)
+            {
+                yield return queuedAction.actorTile.tileAlerter.C_SendAlert("Stunned! Cannot act");
+                continue;
+            }
             
             yield return BattleTracker.Instance.C_UseAction(
                 actingOccupantCtx,
@@ -285,11 +291,19 @@ public class OpponentAI : MonoBehaviour
 
             void CheckForIntentionsDelta()
             {
-                if (queuedAction.actionCtx.intentionsDelta <= 0) return;
+                if (queuedAction.actionCtx.intentionsDelta == 0) return;
+                if (queuedAction.actionCtx.intentionsDelta < 0)
+                {
+                    eoc.currentIntentUsageCtx.removedIntentions += queuedAction.actionCtx.intentionsDelta;
+                    queuedAction.actionCtx.intentionsDelta = 0;
+                    return;
+                }
+                
                 for (int i = 0; i < queuedAction.actionCtx.intentionsDelta; i++)
                     QueueNewAction();
 
-                queuedAction.actionCtx.intentionsDelta--;
+                queuedAction.actionCtx.intentionsDelta = 0; // changed from -- to set to 0, don't know why it was --, 
+                // may have adverse consequences
             }
         }
     }
@@ -302,7 +316,7 @@ public class OpponentAI : MonoBehaviour
         var newDefendActionCtx = GenerateOpponentQueuedAction(orderCtx, armorActionCfg);
         // Target: SELF for defending
         var targetTile = orderCtx.myTile;   
-        newDefendActionCtx.targetTile = targetTile;
+        newDefendActionCtx.actionCtx.targetedTile = targetTile;
         newDefendActionCtx.targSelfSlot.selfTile = targetTile;
         eoc.queuedActions.AddFirst(newDefendActionCtx);
         
@@ -327,7 +341,7 @@ public class OpponentAI : MonoBehaviour
         if (targetMoveTile == null) return null;
         altAction = AltAction.Move;
         
-        newQueuedMoveAction.targetTile = targetMoveTile;
+        newQueuedMoveAction.actionCtx.targetedTile = targetMoveTile;
         newQueuedMoveAction.targEmptyTileSlot.emptyTile = targetMoveTile;
         eoc.queuedActions.AddFirst(newQueuedMoveAction);
         Debug.Log($"[OPP AI] Queued Move from [{orderCtx.myTile.col},{orderCtx.myTile.row}] "
@@ -345,7 +359,7 @@ public class OpponentAI : MonoBehaviour
         switch (queuedAction.lookingForTarget)
         {
             case BattlemodeActionConfig.Role.Self:
-                queuedAction.targetTile = orderCtx.myTile; 
+                queuedAction.actionCtx.targetedTile = orderCtx.myTile; 
                 queuedAction.targSelfSlot.selfTile = orderCtx.myTile;
                 Debug.Log("[OPP AI] Self Target Selected : " + queuedAction.targSelfSlot.selfTile.occupantCtx.cfg.occupantName);
                 return queuedAction.targSelfSlot;
@@ -354,9 +368,9 @@ public class OpponentAI : MonoBehaviour
                 // target = queuedAction.targAlly;
                 break;
             case BattlemodeActionConfig.Role.Enemy:
-                queuedAction.targetTile = TryFindATarget();
-                queuedAction.targEnemySlot.enemyTile = queuedAction.targetTile;
-                if(queuedAction.targetTile != null) Debug.Log("[OPP AI] Tile to be attacked is :" + queuedAction.targEnemySlot.enemyTile.occupantCtx.cfg.occupantName + " at " + "position " + queuedAction.targEnemySlot.enemyTile.col + " , " +  queuedAction.targEnemySlot.enemyTile.row);
+                queuedAction.actionCtx.targetedTile = TryFindATarget();
+                queuedAction.targEnemySlot.enemyTile = queuedAction.actionCtx.targetedTile;
+                if(queuedAction.actionCtx.targetedTile != null) Debug.Log("[OPP AI] Tile to be attacked is :" + queuedAction.targEnemySlot.enemyTile.occupantCtx.cfg.occupantName + " at " + "position " + queuedAction.targEnemySlot.enemyTile.col + " , " +  queuedAction.targEnemySlot.enemyTile.row);
                 else
                 {
                     Debug.Log("[OPP AI] No Tile to be attacked found");
@@ -373,7 +387,7 @@ public class OpponentAI : MonoBehaviour
                 break;
             case BattlemodeActionConfig.Role.EmptyTile:
                 // happens during range check
-                queuedAction.targetTile = null;
+                queuedAction.actionCtx.targetedTile = null;
                 return queuedAction.targEmptyTileSlot;
         }
         

@@ -24,7 +24,8 @@ MonoBehaviour:
   moveToSelectedEmptyTile: 0
   actionIdentifier: 2
   actionQualifier: 12
-  markStrategy: {fileID: 0}
+  markStrategies:
+  - {fileID: 11400000, guid: 72b80871ef339fd4a93785fef47cffe7, type: 2}
   targetedBodyPart: 1
   useActionAnim: 1
   useActionDelays: 1

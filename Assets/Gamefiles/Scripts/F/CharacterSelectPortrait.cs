@@ -47,6 +47,9 @@ public class CharacterSelectPortrait : MonoBehaviour
         InfoDisplayRegisterPortraits();
         if (characterCfg == null) UpdateState(CharacterSelectPortraitState.Empty);
         else UpdateState();
+        
+        if(portraitType == PortraitType.TeamGrid && teamGrid == null)
+            Debug.LogError("TeamGrid is null on CharacterSelectPortrait " + gameObject.name);
     }
 
     void OnDisable()
@@ -109,7 +112,8 @@ public class CharacterSelectPortrait : MonoBehaviour
     void SwitchState()
     {
         if (characterCfg == null) state = CharacterSelectPortraitState.Empty;
-        iconImg.sprite = characterCfg.portraitArt;
+        else iconImg.sprite = characterCfg.portraitArt;
+        
         switch (state)
         {
             case CharacterSelectPortraitState.Locked:

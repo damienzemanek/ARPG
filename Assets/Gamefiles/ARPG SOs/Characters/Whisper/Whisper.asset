@@ -99,9 +99,7 @@ MonoBehaviour:
         damage: 0
         armor: 0
         handSize: 0
-  - Rewards:
-    - amount: 1
-      item: {fileID: 11400000, guid: ca325b337537bcd4aa6d427d7b89b2fe, type: 2}
+  - Rewards: []
     MaterialRequirements:
     - amount: 4
       item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
@@ -113,7 +111,9 @@ MonoBehaviour:
         damage: 0
         armor: 0
         handSize: 0
-  - Rewards: []
+  - Rewards:
+    - amount: 1
+      item: {fileID: 11400000, guid: ca325b337537bcd4aa6d427d7b89b2fe, type: 2}
     MaterialRequirements:
     - amount: 7
       item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}

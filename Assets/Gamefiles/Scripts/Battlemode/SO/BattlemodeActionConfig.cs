@@ -110,7 +110,7 @@ public class BattlemodeActionConfig : ItemSO
     [BoxGroup("Settings")] [ShowIf("isEmptyRoleTarget")] public bool moveToSelectedEmptyTile = false;
     [BoxGroup("Settings")] public ActionIdentifier actionIdentifier;
     [BoxGroup("Settings")] public ActionQualifier actionQualifier;
-    [BoxGroup("Settings")] [ShowIf("isMarkHitting")] public MarkStrategy markStrategy;
+    [BoxGroup("Settings")] [ShowIf("isMarkHitting")] public List<MarkStrategy> markStrategies;
     [BoxGroup("Settings")] public BodyPart targetedBodyPart;
     [BoxGroup("Settings")] public bool useActionAnim = true;
     [BoxGroup("Settings")] public bool useActionDelays = true;
@@ -157,7 +157,7 @@ public class BattlemodeActionConfig : ItemSO
             targetingCfgInstanced = this.targetingCfg,
             critChanceCalculatedAlready = false,
             brokenBodyPart = BattlemodeActionConfig.BodyPart.None,
-            markStrategy = markStrategy,
+            markStrategies = markStrategies,
         };
 
         if (actingBatlerCtx is CharacterOccupantCtx)
@@ -323,7 +323,17 @@ public class BattlemodeActionConfig : ItemSO
         foreach (var targEff in effectsToApplyToTarget)
             ret.Add(targEff.defaultEffectStrategyValues.GetEffectDetailText());
 
-        if (actionQualifier.HasFlag(ActionQualifier.MarkHit)) ret.Add("On Mark Hit: " + markStrategy.markStratDescDetail);
+        if (actionQualifier.HasFlag(ActionQualifier.MarkHit))
+        {
+            if (markStrategies == null || markStrategies.Count <= 0)
+            {
+                Debug.LogError("No Mark Strategies found on MarkHit Action Qualified Action, Must have at least 1 Mark Strategy");
+                return ret;
+            }
+            
+            foreach (var mark in markStrategies)
+                ret.Add("On Mark Hit: " + mark.markStratDescDetail);
+        }
         if(actionQualifier.HasFlag(ActionQualifier.ConsumeMark)) ret.Add("Consumes Mark");
         if(actionQualifier.HasFlag(ActionQualifier.Exhuast)) ret.Add("EXHAUST");
         if(actionQualifier.HasFlag(ActionQualifier.UnExhuastAll)) ret.Add("Un-Exhuasts All Exhuasted Actions");
@@ -358,6 +368,7 @@ public class BattlemodeActionCtx
     public int armor;
     public int ap;
 
+    public bool stunned;
     public int intentionsDelta;
     public int hitCountDelta;
     public int apDelta;
@@ -369,7 +380,8 @@ public class BattlemodeActionCtx
     public bool critChanceCalculatedAlready;
     public bool isBodyCompromisingAttack;
     public bool isArmorPiercing;
-    
+
+    public BattleTile targetedTile;
     public bool bodyPartAlreadyBrokenThisAction => brokenBodyPart != BattlemodeActionConfig.BodyPart.None;
     public BattlemodeActionConfig.BodyPart brokenBodyPart;
 
@@ -377,7 +389,7 @@ public class BattlemodeActionCtx
     public BattlemodeActionConfig.MovementCfg movementCfgInstanced;
     public BattlemodeActionConfig.MovementCfg targetMovementCfgInstanced;
     public BattlemodeActionConfig cfg;
-    public MarkStrategy markStrategy;
+    public List<MarkStrategy> markStrategies;
     
     public List<BattlemodeEffectStrategyInstance> additionalEffectsToApplyToActor;
     public List<BattlemodeEffectStrategyInstance> additionalEffectsToApplyToTarget;
