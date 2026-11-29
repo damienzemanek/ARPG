@@ -16,6 +16,7 @@ public class BattlerConfig : OccupantCfg
     {
         [Required] public Sprite useActionSprite;
         public bool damagesTarg = true;
+        public DamageFlasher.FlashType flashType;
         [ShowIf("damagesTarg")] public bool useBloodVFX = true;
         [ShowIf("damagesTarg")] public VFXShower.SelfHitVFX enemyHitWithVFX;
         [Required] public BattlemodeActionConfig cfg;

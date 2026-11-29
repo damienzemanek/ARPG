@@ -102,6 +102,14 @@
                     out queuedActorAction.actionCtx.idleSpriteRenderer, 
                     out queuedActorAction.actionCtx.spriteRenderer);
                 
+                // target hit vfx
+                if (specificCfg != null)
+                {
+                    if(specificCfg.damagesTarg)
+                        queuedActorAction.actionCtx.targetedTile.occupantCtx?.occObject.Get<VFXShower>().ShowHitVFX(specificCfg.enemyHitWithVFX,  queuedActorAction.actingOccupantCtx is CharacterOccupantCtx);
+                    queuedActorAction.actionCtx.targetedTile.occupantCtx?.occObject.flasher.Flash(specificCfg.flashType);
+                }
+                
                 // Pre Movement Calculations
                 queuedActorAction.actionCtx.targetMovement = new();
                 var preventedTargetMovementSection = queuedActorAction.actionCtx.targetedTile.occupantCtx is CharacterOccupantCtx ? Right : Left;

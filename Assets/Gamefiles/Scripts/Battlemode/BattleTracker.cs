@@ -251,18 +251,12 @@ public class BattleTracker : DesignPatterns.CreationalPatterns.Singleton<BattleT
         queuedAction.actionCtx.moves = DoesPrepareMovement(queuedAction.actorTile, preventedSelfMovementSection, queuedAction.actionCtx.movementCfgInstanced, queuedAction.actionCtx.movement);
         queuedAction.actionCtx.finalPos = queuedAction.actingOccupantCtx.occObject.transform.position;
         if (queuedAction.actionCtx.moves) queuedAction.actionCtx.finalPos = queuedAction.actionCtx.movement.newPath[^1].tile.worldOccupantSpawnPos;
-
-
-
+        
 
         // First Attack
         string targetName = targetOccupantCtx?.cfg.name ?? "Empty";
         Debug.Log("Actor: " + boc.occObject.name + ", Target: " + targetName);
         selectedTarget?.ActedUponBy(queuedAction, actorTile);
-        
-        // target hit vfx
-        if(specificCfg != null && specificCfg.damagesTarg)
-            targetOccupantCtx?.occObject.Get<VFXShower>().ShowHitVFX(specificCfg.enemyHitWithVFX, actorIsPlayer);
         
         // Actual hits (times) hit count
         for (int currentHitcount = 2; currentHitcount <= queuedAction.actionCtx.cfg.hitCount; currentHitcount++)
@@ -270,7 +264,7 @@ public class BattleTracker : DesignPatterns.CreationalPatterns.Singleton<BattleT
             // TODO: delay to be dependant on a dict storing moveanims, which itself is stored on the battlerconfig
             queuedAction.actionCtx.currentHitCount = currentHitcount;
 
-            yield return new WaitForSeconds(0.11f); // delay between attack counts
+            yield return new WaitForSeconds(0.14f); // delay between attack counts
             selectedTarget?.ActedUponBy(queuedAction, actorTile);
         }
         
