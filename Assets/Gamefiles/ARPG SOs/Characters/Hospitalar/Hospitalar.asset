@@ -86,7 +86,7 @@ MonoBehaviour:
     Hospitalar About '
   startingKitActions:
   - {fileID: 11400000, guid: 1f7c6f593d887f4448be43d111697093, type: 2}
-  - {fileID: 11400000, guid: 82f1e18b7d4b5db40993decc894e53cc, type: 2}
+  - {fileID: 11400000, guid: 940c027ebb617334a97ef686f9bd1c48, type: 2}
   equippedEquipments: []
   levelData:
   - Rewards: []
@@ -111,7 +111,9 @@ MonoBehaviour:
         damage: 1
         armor: 0
         handSize: 0
-  - Rewards: []
+  - Rewards:
+    - amount: 1
+      item: {fileID: 11400000, guid: ff26070bc9ac526499d7bf4d41f767bb, type: 2}
     MaterialRequirements:
     - amount: 7
       item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
@@ -147,7 +149,9 @@ MonoBehaviour:
         damage: 0
         armor: 1
         handSize: 0
-  - Rewards: []
+  - Rewards:
+    - amount: 1
+      item: {fileID: 11400000, guid: 82f1e18b7d4b5db40993decc894e53cc, type: 2}
     MaterialRequirements:
     - amount: 26
       item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
@@ -209,7 +213,9 @@ MonoBehaviour:
         damage: 0
         armor: 0
         handSize: 0
-  - Rewards: []
+  - Rewards:
+    - amount: 1
+      item: {fileID: 11400000, guid: e19d46f0a16c01f4fab906de508de4e5, type: 2}
     MaterialRequirements:
     - amount: 96
       item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
@@ -233,7 +239,7 @@ MonoBehaviour:
         health: 0
         ap: 0
         damage: 0
-        armor: 0
+        armor: 1
         handSize: 0
   - Rewards: []
     MaterialRequirements:
@@ -244,7 +250,7 @@ MonoBehaviour:
       deltas:
         health: 0
         ap: 0
-        damage: 0
+        damage: 1
         armor: 0
         handSize: 0
   - Rewards: []
@@ -271,7 +277,9 @@ MonoBehaviour:
         damage: 0
         armor: 0
         handSize: 0
-  - Rewards: []
+  - Rewards:
+    - amount: 1
+      item: {fileID: 11400000, guid: 9f5296d7817a2d04782b6a4cc305f5ae, type: 2}
     MaterialRequirements:
     - amount: 217
       item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
@@ -283,7 +291,7 @@ MonoBehaviour:
         health: 1
         ap: 0
         damage: 0
-        armor: 0
+        armor: 1
         handSize: 0
   - Rewards: []
     MaterialRequirements:

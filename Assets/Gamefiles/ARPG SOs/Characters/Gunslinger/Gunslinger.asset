@@ -108,7 +108,9 @@ MonoBehaviour:
         damage: 0
         armor: 0
         handSize: 0
-  - Rewards: []
+  - Rewards:
+    - amount: 1
+      item: {fileID: 11400000, guid: 99f9dd62824881341a2ecc45ff95b42b, type: 2}
     MaterialRequirements:
     - amount: 7
       item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
@@ -144,7 +146,9 @@ MonoBehaviour:
         damage: 0
         armor: 1
         handSize: 0
-  - Rewards: []
+  - Rewards:
+    - amount: 1
+      item: {fileID: 11400000, guid: 342e562508852e44fb8a1b713aec01dc, type: 2}
     MaterialRequirements:
     - amount: 26
       item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
@@ -206,7 +210,9 @@ MonoBehaviour:
         damage: 0
         armor: 0
         handSize: 0
-  - Rewards: []
+  - Rewards:
+    - amount: 1
+      item: {fileID: 11400000, guid: 71ce58a25efa0184ab39173f1405e3f5, type: 2}
     MaterialRequirements:
     - amount: 96
       item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
@@ -230,7 +236,7 @@ MonoBehaviour:
         health: 0
         ap: 0
         damage: 0
-        armor: 0
+        armor: 1
         handSize: 0
   - Rewards: []
     MaterialRequirements:
@@ -265,10 +271,12 @@ MonoBehaviour:
       deltas:
         health: 0
         ap: 0
-        damage: 0
+        damage: 1
         armor: 0
         handSize: 0
-  - Rewards: []
+  - Rewards:
+    - amount: 1
+      item: {fileID: 11400000, guid: 4cea34da8d400bf429623cb761ac44de, type: 2}
     MaterialRequirements:
     - amount: 217
       item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
@@ -280,7 +288,7 @@ MonoBehaviour:
         health: 0
         ap: 0
         damage: 0
-        armor: 0
+        armor: 1
         handSize: 0
   - Rewards: []
     MaterialRequirements:

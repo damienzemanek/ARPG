@@ -20,8 +20,8 @@ MonoBehaviour:
   damage: 2
   _maxEquippableActions: 6
   equippedActions:
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: 1819e7f244b628648b08d1dd0e8f5a06, type: 2}
+  - {fileID: 11400000, guid: a79492a83d9b8bc4b94ba5ae8687f57b, type: 2}
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
@@ -101,7 +101,9 @@ MonoBehaviour:
         damage: 0
         armor: 0
         handSize: 0
-  - Rewards: []
+  - Rewards:
+    - amount: 1
+      item: {fileID: 11400000, guid: ca325b337537bcd4aa6d427d7b89b2fe, type: 2}
     MaterialRequirements:
     - amount: 4
       item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
@@ -149,7 +151,9 @@ MonoBehaviour:
         damage: 0
         armor: 1
         handSize: 0
-  - Rewards: []
+  - Rewards:
+    - amount: 1
+      item: {fileID: 11400000, guid: 411ca56112615084aa3046e194cb75d8, type: 2}
     MaterialRequirements:
     - amount: 26
       item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
@@ -211,7 +215,9 @@ MonoBehaviour:
         damage: 0
         armor: 0
         handSize: 0
-  - Rewards: []
+  - Rewards:
+    - amount: 1
+      item: {fileID: 11400000, guid: 126667b918aa30f42b0d9a33230bb8e3, type: 2}
     MaterialRequirements:
     - amount: 96
       item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
@@ -247,7 +253,7 @@ MonoBehaviour:
         health: 0
         ap: 0
         damage: 0
-        armor: 0
+        armor: 1
         handSize: 0
   - Rewards: []
     MaterialRequirements:
@@ -256,7 +262,7 @@ MonoBehaviour:
     statDeltas:
       level: 13
       deltas:
-        health: 0
+        health: 1
         ap: 0
         damage: 0
         armor: 0
@@ -268,12 +274,14 @@ MonoBehaviour:
     statDeltas:
       level: 14
       deltas:
-        health: 0
+        health: 1
         ap: 0
         damage: 0
         armor: 0
         handSize: 0
-  - Rewards: []
+  - Rewards:
+    - amount: 1
+      item: {fileID: 11400000, guid: d37294b43317c234b9434193c9643bbf, type: 2}
     MaterialRequirements:
     - amount: 217
       item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
@@ -284,7 +292,7 @@ MonoBehaviour:
       deltas:
         health: 0
         ap: 0
-        damage: 0
+        damage: 1
         armor: 0
         handSize: 0
   - Rewards: []

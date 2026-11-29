@@ -37,8 +37,6 @@
             cfg = config;
             maxHp = config.maxHP;
             maxArmor = config.maxArmor;
-            
-            // Future: Save current health for next battles in expiditions
             currentHp = maxHp;
             currentArmor = maxArmor;
             
