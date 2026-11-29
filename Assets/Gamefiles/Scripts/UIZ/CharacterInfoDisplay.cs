@@ -267,6 +267,8 @@ public class CharacterInfoDisplay : MonoBehaviour
 
     public void UseUpgrader()
     {
+        selectBtn.interactable = false;
+        SetMainBtnTxtColor("LEVEL UP", mainBtnTxtColorDisabled);
         go_upgrader.gameObject.SetActive(true);
         
         // vars
