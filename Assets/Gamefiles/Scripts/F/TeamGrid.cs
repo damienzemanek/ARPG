@@ -88,6 +88,7 @@ public class TeamGrid : MonoBehaviour
             }
             if (p.state == CharacterSelectPortraitState.Locked) continue;
             p.UpdateState(CharacterSelectPortraitState.Unselected);
+            p.go_selectedBorder.gameObject.SetActive(false);
         }
     }
     
@@ -124,6 +125,7 @@ public class TeamGrid : MonoBehaviour
             else
             {
                 currentlyEquippingPortrait.UpdateState(CharacterSelectPortraitState.Unselected);
+                currentlyEquippingPortrait.go_selectedBorder.gameObject.SetActive(false);
                 currentlyEquippingPortrait.TeamUX_Unhover();
                 currentlyEquippingPortrait = portrait;
                 currentlyEquippingPortrait.UpdateState(CharacterSelectPortraitState.Equipped);
@@ -139,6 +141,13 @@ public class TeamGrid : MonoBehaviour
     
     public void StartEquipping(CharacterSelectPortrait portrait)
     {
+        foreach (var p in allPortraits)
+        {
+            p.UpdateState(CharacterSelectPortraitState.Unselected);
+            p.go_selectedBorder.gameObject.SetActive(false);
+        }
+
+        
         currentOperation = CurrentOperation.Equipping;
         currentlyEquippingPortrait = portrait;
         lbl_moving.SetActive(false);
@@ -147,6 +156,7 @@ public class TeamGrid : MonoBehaviour
         go_btnStopMoving.gameObject.SetActive(false);
         go_btnRemove.SetActive(false);
         go_btnStopEquipping.SetActive(true);
+
 
         foreach (var sq in allSquares)
         {

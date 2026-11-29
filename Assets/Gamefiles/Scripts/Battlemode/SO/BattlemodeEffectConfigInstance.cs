@@ -259,6 +259,10 @@ public abstract class BattlemodeEffectStrategyInstance
 
     #region ------- HIT ------------
 
+    public virtual BattlemodeActionCtx TargetResolveEffectBeforeHitByActionRetargetCapable(
+        OccupantCtx occupantCtx,
+        BattlemodeActionCtx actionCtx) => actionCtx;
+    
         public virtual BattlemodeActionCtx TargetResolveEffectBeforeHitByAction(
             OccupantCtx occupantCtx,
             BattlemodeActionCtx actionCtx) => actionCtx;
@@ -310,7 +314,13 @@ public abstract class BattlemodeEffectStrategyInstance
         OccupantCtx occupantCtx,
         BattlemodeActionCtx actionCtx) => actionCtx;
     
+    public virtual BattlemodeActionCtx ResolveEffectWhenAddedBeforeAction(
+        OccupantCtx occupantCtx,
+        BattlemodeActionCtx actionCtx) => actionCtx;
     
+    public virtual BattlemodeActionCtx ResolveEffectWhenAddedAfterAction(
+        OccupantCtx occupantCtx,
+        BattlemodeActionCtx actionCtx) => actionCtx;
 }
 
 

@@ -47,6 +47,8 @@ public abstract class RoleTarget
         foreach (var bm in queuedAction.actionCtx.battleMutations)
             bm.Resolve(queuedAction.actingOccupantCtx, queuedAction.actionCtx);
         
+        
+        // pulling in effects that will be added before acting (Before Action) resolves
         if (targetTile.occupantCtx is not BattlerOccupantCtx targetBattlerCtx) // Empty Tile 
         {
             ResolveRightBeforeActingEffects(queuedAction, queuedAction.actionCtx, 
@@ -63,6 +65,7 @@ public abstract class RoleTarget
         }
         
         
+        // adding effects to ACTOR
         if (effectsToAddToActorBeforeActing != null)
             foreach (var addEffect in effectsToAddToActorBeforeActing)
             {
@@ -73,8 +76,8 @@ public abstract class RoleTarget
                     continue;
                 }
                 queuedAction.actingOccupantCtx.currentEffects.Add(addEffect);
+                addEffect.ResolveEffectWhenAddedBeforeAction(queuedAction.actingOccupantCtx, queuedAction.actionCtx);
             }
-
         if (specialEffectsToAddToActorBeforeActing != null)
             foreach (var addSpEffect in specialEffectsToAddToActorBeforeActing)
             {
@@ -85,6 +88,7 @@ public abstract class RoleTarget
                     continue;
                 }
                 queuedAction.actingOccupantCtx.specialEffects.Add(addSpEffect);
+                addSpEffect.ResolveEffectWhenAddedBeforeAction(queuedAction.actingOccupantCtx, queuedAction.actionCtx);
             }
         
         // ACTING
@@ -94,22 +98,6 @@ public abstract class RoleTarget
         && targetTile.IsEmptyTile() 
         && queuedAction.actionCtx.cfg.moveToSelectedEmptyTile)
             targetTile.TransferInOccupant(fromTile, BattleTracker.Instance.grid);
-    
-        
-        // Mabye this was needed? Switched it over to battle tracker, 
-        // pretty sure enemies dont resolve for this yet
-        // ResolveAfterActorEffects(queuedAction, queuedAction.actionCtx);
-        // AddInAdditionalEffectsToActor(queuedAction, queuedAction.actionCtx);
-        
-        // Only removes status effects, not special effects
-        queuedAction.actingOccupantCtx.currentEffects.RemoveAll(effect => effect.stacksTotal <= 0);
-        
-        if(queuedAction.actionCtx.cfg.actionQualifier.HasFlag(BattlemodeActionConfig.ActionQualifier.UnExhuastAll))
-            queuedAction.actingOccupantCtx.exhuastedActionCfgs.Clear();
-            
-        if (queuedAction.actionCtx.cfg.actionQualifier.HasFlag(BattlemodeActionConfig.ActionQualifier.Exhuast))
-            queuedAction.actingOccupantCtx.exhuastedActionCfgs.Add(queuedAction.actionCtx.cfg);
-        
     }
 
 

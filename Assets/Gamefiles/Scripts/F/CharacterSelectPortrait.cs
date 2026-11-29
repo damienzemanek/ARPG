@@ -164,6 +164,8 @@ public class CharacterSelectPortrait : MonoBehaviour
 
     public void TeamUX_ClickOnCharacter()
     {
+        teamGrid?.ResetState();
+
         if(characterCfg == null) return;
 
         if (portraitType == PortraitType.TeamGrid)

@@ -4,6 +4,7 @@ using System.Linq;
 using EMILtools.Extensions;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using static BattlemodeEffectConfigInstance.EffectTime;
 
 [Serializable]
 public sealed class BattlemodeEffectStrategy_Vulnerable : BattlemodeEffectStrategyInstance
@@ -45,17 +46,15 @@ public sealed class BattlemodeEffectStrategy_Guarded : BattlemodeEffectStrategyI
     
     public struct GuardedStrategyCtx
     {
-        public BattlerConfig guardingBattlerConfig;
         public BattlerOccupantCtx guardingBattlerCtx;
         public GuardedStrategyCtx() { }
     }
 
-    public override BattlemodeActionCtx TargetResolveEffectBeforeHitByAction(OccupantCtx occupantCtx, BattlemodeActionCtx actionCtx)
+    public override BattlemodeActionCtx TargetResolveEffectBeforeHitByActionRetargetCapable(OccupantCtx occupantCtx, BattlemodeActionCtx actionCtx)
     {
         var tiles = BattleTracker.Instance.grid.GetAllTiles();
-        BattleTile guardedByTile = tiles.FirstOrDefault(t =>
-            (t.occupantCtx.cfg as BattlerConfig == guardedStrategyCtx.guardingBattlerConfig)
-            && t.occupantCtx == guardedStrategyCtx.guardingBattlerCtx);
+        BattleTile guardedByTile = tiles.FirstOrDefault(t => ReferenceEquals(t.occupantCtx, guardedStrategyCtx.guardingBattlerCtx));
+        //BattleTile guardedByTile = tiles.FirstOrDefault(t => t.occupantCtx == guardedStrategyCtx.guardingBattlerCtx);
         
         if (guardedByTile == null) // dead, so remove all stacks of being guarded by this particular now dead char
         {
@@ -63,7 +62,8 @@ public sealed class BattlemodeEffectStrategy_Guarded : BattlemodeEffectStrategyI
             RemoveAllStacksOnLastHit(actionCtx);
             return actionCtx;
         }
-        
+
+        actionCtx.retarget = true;
         actionCtx.targetedTile = guardedByTile;
         return actionCtx;
     }
@@ -77,11 +77,42 @@ public sealed class BattlemodeEffectStrategy_Guarding : BattlemodeEffectStrategy
     public override bool isSpecial => false;
     public GuardingStrategyCtx guardingStrategyCtx;
     
+    BattlemodeEffectStrategy_Guarded newGuardedEffect => CreateInstance<BattlemodeEffectStrategy_Guarded>
+        (GetStackCtx(Turn).stacks,
+            GetStackCtx(Battle).stacks, 
+            GetStackCtx(Expedition).stacks, 
+            BattlemodeEffectConfigInstance.AddOccurance.AfterAction);
+    
     public struct GuardingStrategyCtx
     {
-        public BattlerConfig guardedBattlerConfig;
-        public BattlerConfig guardedBattlerCtx;      
+        public BattlerOccupantCtx guardedBattlerCtx;      
         public GuardingStrategyCtx() { }
+    }
+
+    public override BattlemodeActionCtx ResolveEffectWhenAddedAfterAction(OccupantCtx occupantCtx, BattlemodeActionCtx actionCtx)
+    {
+        //target will still be the ally we selected
+        if (actionCtx.targetedTile.occupantCtx is not BattlerOccupantCtx boc) return actionCtx;
+
+        if (occupantCtx is not BattlerOccupantCtx actorBoc) return actionCtx;
+
+        var _newGuardedEffect = newGuardedEffect;
+        _newGuardedEffect.guardedStrategyCtx.guardingBattlerCtx = actorBoc;
+        
+        var alreadyHasGuarding = boc.currentEffects.FirstOrDefault(e => e.effectName == "Guarding");
+        if(alreadyHasGuarding == null)
+            boc.currentEffects.Add(_newGuardedEffect);
+        else
+        {
+            alreadyHasGuarding.GetStackCtx(Turn).stacks += GetStackCtx(Turn).stacks;
+            alreadyHasGuarding.GetStackCtx(Battle).stacks += GetStackCtx(Battle).stacks;
+            alreadyHasGuarding.GetStackCtx(Expedition).stacks += GetStackCtx(Expedition).stacks;
+        }
+        
+        guardingStrategyCtx.guardedBattlerCtx = boc;
+        Debug.Log("[Guarding] Guarding Battler is now guarding");
+        
+        return actionCtx;
     }
 }
 

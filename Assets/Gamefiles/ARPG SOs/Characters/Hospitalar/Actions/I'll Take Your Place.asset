@@ -24,7 +24,8 @@ MonoBehaviour:
   moveToSelectedEmptyTile: 0
   actionIdentifier: 15
   actionQualifier: 0
-  markStrategy: {fileID: 0}
+  markStrategies: []
+  battleMutations: []
   targetedBodyPart: 0
   useActionAnim: 1
   useActionDelays: 1
@@ -35,12 +36,12 @@ MonoBehaviour:
   armorIncreasePercentage: 2
   capArmorIncrease: 0
   targetingCfg:
-    targetingPatternAdditive: 0
+    targetingPatternAdditive: 1
     usableInRowRanks: 0
     targetRowRanks: 0
     targetCurrentRow: 0
-    usableInColRanks: 0
-    targetColRanks: 0
+    usableInColRanks: 7
+    targetColRanks: 7
     targetCurrentCol: 0
   movementCfg:
     direction: 0
@@ -53,6 +54,9 @@ MonoBehaviour:
   - addOccurance: 2
     defaultEffectStrategyValues:
       rid: 5090622939719008376
+  - addOccurance: 2
+    defaultEffectStrategyValues:
+      rid: 9034069785712787578
   aoe: 0
   references:
     version: 2
@@ -62,3 +66,11 @@ MonoBehaviour:
       data:
         ctx:
           stackCtxs: []
+    - rid: 9034069785712787578
+      type: {class: BattlemodeEffectStrategy_Guarding, ns: , asm: Assembly-CSharp}
+      data:
+        ctx:
+          stackCtxs:
+          - instanceEffectTime: 0
+            stacks: 3
+            setStacksDirectly: 0

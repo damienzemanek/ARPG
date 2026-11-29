@@ -383,6 +383,16 @@ public class BattlemodeActionCtx
     public bool isBodyCompromisingAttack;
     public bool isArmorPiercing;
 
+    public bool multiAttackAlreadyAnimated = false;
+    public bool moves;
+    public bool targetMoves;
+    public BattleTracker.CalculatedMovement movement;
+    public BattleTracker.CalculatedMovement targetMovement;
+
+    public Vector3 finalPos;
+    public Vector3 targetFinalPos;
+
+    public bool retarget;
     public BattleTile targetedTile;
     public bool bodyPartAlreadyBrokenThisAction => brokenBodyPart != BattlemodeActionConfig.BodyPart.None;
     public BattlemodeActionConfig.BodyPart brokenBodyPart;
@@ -396,6 +406,9 @@ public class BattlemodeActionCtx
     
     public List<BattlemodeEffectStrategyInstance> additionalEffectsToApplyToActor;
     public List<BattlemodeEffectStrategyInstance> additionalEffectsToApplyToTarget;
+    
+    public SpriteRenderer spriteRenderer;
+    public SpriteRenderer idleSpriteRenderer;
 
     public void SetHealViaTargetMaxHealth(BattlerOccupantCtx targetBatlerCtx)
         => heal = targetBatlerCtx?.maxHp ?? 0;
