@@ -26,7 +26,6 @@
         public int maxArmor;
         public int currentArmor;
         public int currentDMG;
-        public int currentConstitution => currentHp + currentArmor;
         public List<BattlemodeActionConfig> exhuastedActionCfgs = new();
         [SerializeReference] public List<BattlemodeEffectStrategyInstance> currentEffects = new();
         [SerializeReference] public List<BattlemodeEffectStrategyInstance> specialEffects = new();
@@ -501,9 +500,21 @@
         public CharacterOccupantCtx(CharacterConfig config) : base(config)
         {
             _config = config;
-            maxHandSize = config.maxHandSize;
-            maxAP = config.maxAP;
-            currentAP = maxAP;
+            
+            var charsData = SaverService.Instance.GetData<CharactersData_SavedDataSO>(out _);
+            var myCharsData = charsData.currentCharacterConfigurations.characterConfigs[config.occupantName];
+            var curLvl = charsData.GetCharacterData(config.occupantName).level;
+            myCharsData.GetStats(curLvl, out var stats);
+            
+            maxArmor = stats.armor;
+            currentArmor = stats.armor;
+            currentDMG = stats.damage;
+            maxAP = stats.ap;
+            currentAP = stats.ap;
+            
+            // TODO: Future: Save current health for next battles in expiditions
+            maxHp = stats.health;
+            currentHp = stats.health;
         }
     }
     

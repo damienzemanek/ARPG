@@ -52362,6 +52362,7 @@ GameObject:
   - component: {fileID: 1792127553}
   - component: {fileID: 1792127552}
   - component: {fileID: 1792127554}
+  - component: {fileID: 1792127555}
   m_Layer: 0
   m_Name: Battlemode Player
   m_TagString: Untagged
@@ -52438,17 +52439,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 335d121978287fa48949d07b9abf90fa, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BattlemodeEndStateManagement
+  itemDistributor: {fileID: 1792127555}
   continueButton: {fileID: 657970011}
   dispWin: {fileID: 2011856228}
   winAnimator: {fileID: 2011856230}
   winStartAnimationName: Start
+  dispLose: {fileID: 171994428}
+  loseAnimator: {fileID: 171994430}
+  loseStartAnimationName: Start
+--- !u!114 &1792127555
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1792127550}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6be8d39093e336479ea7f8009b83e1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemDistributor
   itemHLG: {fileID: 2142554884}
   itemHolderPrefab: {fileID: 3130843351912666649, guid: eb5c3d90be198cc488dba982ac7bcee5, type: 3}
   distributionDelay:
     _time: 0.5
-  dispLose: {fileID: 171994428}
-  loseAnimator: {fileID: 171994430}
-  loseStartAnimationName: Start
 --- !u!1 &1796880315
 GameObject:
   m_ObjectHideFlags: 0
@@ -62543,7 +62557,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.0025634766, y: 0}
+  m_AnchoredPosition: {x: 0.00061035156, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2142554885

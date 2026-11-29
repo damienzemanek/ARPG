@@ -277,7 +277,7 @@ public class CharacterInfoDisplay : MonoBehaviour
         var charCfg = PersistentConfigurationDataHolder.Instance.characterConfigs.characterConfigs[selectedCharacter.occupantName];
         charCfg.GetStats(charData.level, out var stats);
         
-        upgrader.Upgrade(newLvl, stats, charCfg.levelData[newLvl].statDeltas.deltas);
+        upgrader.Upgrade(newLvl, stats, charCfg.levelData[newLvl].statDeltas.deltas, charCfg.levelData[newLvl].Rewards);
 
         charData.level++;
         saver.Save();
@@ -436,6 +436,7 @@ public class CharacterInfoDisplay : MonoBehaviour
         img_mainArt.sprite = character.mainArt;
         img_mainArt.gameObject.SetActive(true);
         selectBtn.interactable = true;
+        mainArtTransform.DOMove(characterSelectMainArtPos.position, mainArtMoveDuration);
         Debug.Log("Successfully selected character: " + character.occupantName);
     }
 

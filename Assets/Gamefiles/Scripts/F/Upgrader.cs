@@ -1,18 +1,24 @@
+using System;
 using System.Collections;
+using System.Collections.Generic;
 using EMILtools.Extensions;
+using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
 
 public class Upgrader : MonoBehaviour
 {
-    public Animator animator;
+    [Required] public Animator animator;
     public string animName = "Upgrade";
     public float mutateStatsDelay = 0.5f;
 
-    public TextMeshProUGUI txt_newLvl;
-    public GameObject go_stats;
-    public GameObject go_cont_btn;
-    public RectTransform rect_stats;
+    [Required] public TextMeshProUGUI txt_newLvl;
+    [Required] public GameObject go_stats;
+    [Required] public GameObject go_cont_btn;
+    [Required] public RectTransform rect_stats;
+
+    [Required] public GameObject go_newActions;
+    [Required]  public ItemDistributor itemDistributor;
     
     public TextMeshProUGUI txt_ap;
     public TextMeshProUGUI txt_dmg;
@@ -23,8 +29,19 @@ public class Upgrader : MonoBehaviour
     public TextMeshProUGUI txt_delta_dmg;
     public TextMeshProUGUI txt_delta_armor;
     public TextMeshProUGUI txt_delta_health;
-    
-    public void Upgrade(int newLvl, CharacterConfig.CharacterStatDeltas currStats, CharacterConfig.CharacterStatDeltas deltaStats)
+
+    void Awake() => ResetUpgrader();
+
+    public void ResetUpgrader()
+    {
+        animator.gameObject.SetActive(false);
+        go_newActions.SetActive(false);
+    }
+
+    public void Upgrade(int newLvl, 
+        CharacterConfig.CharacterStatDeltas currStats, 
+        CharacterConfig.CharacterStatDeltas deltaStats,
+        List<RewardConfigData> rewards)
     {
         rect_stats.RefreshLayoutGroupsImmediateAndRecursive();
 
@@ -47,11 +64,13 @@ public class Upgrader : MonoBehaviour
         txt_delta_health.text = deltaStats.health > 0 ? "+" + deltaStats.health : "";
         
         rect_stats.RefreshLayoutGroupsImmediateAndRecursive();
-        animator.PlayOnEnd(animName, () =>  StartCoroutine(C_Upgrade(currStats, deltaStats)));
+        animator.PlayOnEnd(animName, () =>  StartCoroutine(C_FinishUpgrade(currStats, deltaStats, rewards)));
     }
 
-    public IEnumerator C_Upgrade(CharacterConfig.CharacterStatDeltas currStats,
-        CharacterConfig.CharacterStatDeltas deltaStats)
+    public IEnumerator C_FinishUpgrade(
+        CharacterConfig.CharacterStatDeltas currStats,
+        CharacterConfig.CharacterStatDeltas deltaStats,
+        List<RewardConfigData> rewards)
     {
         go_stats.SetActive(true);
         yield return new WaitForSeconds(mutateStatsDelay);
@@ -91,7 +110,13 @@ public class Upgrader : MonoBehaviour
 
         yield return new WaitForSeconds(0.3f);
 
-        go_cont_btn.gameObject.SetActive(true);
-        
+        if (rewards.Count > 0)
+        {
+            go_newActions.SetActive(true);
+            itemDistributor.Distrubute(rewards, () => go_cont_btn.gameObject.SetActive(true));
+        }
+        else 
+            go_cont_btn.gameObject.SetActive(true);
     }
+    
 }

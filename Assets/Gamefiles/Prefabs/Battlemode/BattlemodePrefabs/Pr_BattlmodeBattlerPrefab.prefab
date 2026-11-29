@@ -543,6 +543,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BattlerDisplayGenerator
   dmgNumberDisplayPrefab: {fileID: 2774050912542419596, guid: 27748f6caa52e0b4394a072527c95327, type: 3}
   spawnpos: {fileID: 5643758078782071399}
+  showNumDelay: 0.1
   vertOffset: 3
   critPretext: Crit!
   critColor: {r: 1, g: 0.7115293, b: 0.023584902, a: 1}
@@ -611,7 +612,7 @@ MonoBehaviour:
         tweenX: 0
         tweenY: 0
         tweenZ: 0
-      opacity: 1
+      opacity: 0.2
       duration: 0.1
       toEase: 0
       onTweenCompleteCb:
@@ -702,7 +703,7 @@ MonoBehaviour:
         tweenX: 0
         tweenY: 0
         tweenZ: 0
-      opacity: 1
+      opacity: 0.2
       duration: 0.1
       toEase: 0
       onTweenCompleteCb:

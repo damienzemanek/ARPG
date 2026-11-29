@@ -26,7 +26,7 @@ public class ItemHolder : MonoBehaviour, ISingleInspectingUI
         gameObject.SetActive(false);
     }
 
-    public void Init(ItemSO item, int amount)
+    public void Init(ItemSO item, int amount, bool showAmount = true)
     {
         heldItem = item;
         dispInspectItem.gameObject.SetActive(false);
@@ -42,6 +42,8 @@ public class ItemHolder : MonoBehaviour, ISingleInspectingUI
         // Not all item holders will have an image (?)
         if (!useImage) return;
         img.sprite = item.squareIcon;
+        
+        txt_amountText.gameObject.SetActive(showAmount);
     }
 
     public void Hover()

@@ -143,13 +143,11 @@ public class OpponentAI : MonoBehaviour
         {
             // accounts for enemies that move or die
             orderCtx.myTile = FindCurrentTile(grid, orderCtx.eoc);
-
-            if (orderCtx.myTile.occupantCtx == null)
+            if (orderCtx.myTile == null || orderCtx.myTile.occupantCtx == null)  // dead or moved
             {
-                Debug.Log($"[OPP AI] Tile {orderCtx.myTile.row}, {orderCtx.myTile.col} has no OccupantCtx");
+                Debug.Log($"[OPP AI] Tile who previously had OccupantCtx has no OccupantCtx, skipping...");
                 continue;
             }
-            
             yield return StartCoroutine(C_OpponentUseAction(orderCtx, grid));
             
             grid.RefreshAllApsAndIntentions();
