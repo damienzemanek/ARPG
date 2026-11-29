@@ -141,13 +141,7 @@ MonoBehaviour:
       parameters:
       - rid: 1707157083533082739
       - rid: 1707157083533082740
-    - vTable: {fileID: 11400000, guid: 72c013637e0bcd34aab21be39c8c5642, type: 2}
-      methodName: LoadBattle
-      parameters:
-      - rid: 1707157083533082715
-      - rid: 1707157083533082716
-      - rid: 1707157083533082717
-      - rid: 1707157083533082718
+      suppliedTypes: []
   OnUndetectINSP:
     useUnityEvent: 0
     useVTable: 0
@@ -161,39 +155,12 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 1707157083533082715
-      type: {class: 'EmilEventBase/TypedParameter`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: , asm: Assembly-CSharp}
-      data:
-        name: playerObj
-        isAutoSupplied: 1
-        autoValue: {fileID: 0}
-        value: {fileID: 0}
-    - rid: 1707157083533082716
-      type: {class: 'EmilEventBase/TypedParameter`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: , asm: Assembly-CSharp}
-      data:
-        name: triggerObj
-        isAutoSupplied: 0
-        autoValue: {fileID: 0}
-        value: {fileID: 12805240432024339}
-    - rid: 1707157083533082717
-      type: {class: 'EmilEventBase/TypedParameter`1[[BattleConfig, Assembly-CSharp]]', ns: , asm: Assembly-CSharp}
-      data:
-        name: battleConfig
-        isAutoSupplied: 0
-        autoValue: {fileID: 0}
-        value: {fileID: 11400000, guid: b947f36e6c871c44cb54c2e0054b7596, type: 2}
-    - rid: 1707157083533082718
-      type: {class: 'EmilEventBase/TypedParameter`1[[ItemRewards, Assembly-CSharp]]', ns: , asm: Assembly-CSharp}
-      data:
-        name: rewards
-        isAutoSupplied: 0
-        autoValue: {fileID: 0}
-        value: {fileID: 11400000, guid: 9705f3a57f9f90a4782811d0bd0ed660, type: 2}
     - rid: 1707157083533082739
       type: {class: 'EmilEventBase/TypedParameter`1[[ARPG_ScenePersistencySO/PersistentMutation, Assembly-CSharp]]', ns: , asm: Assembly-CSharp}
       data:
         name: mutation
         isAutoSupplied: 0
+        forceNotAutoSupplied: 0
         autoValue: 0
         value: 0
     - rid: 1707157083533082740
@@ -201,6 +168,7 @@ MonoBehaviour:
       data:
         name: obj
         isAutoSupplied: 0
+        forceNotAutoSupplied: 0
         autoValue: {fileID: 0}
         value: {fileID: 12805240432024339}
 --- !u!114 &2847286103647793268

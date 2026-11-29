@@ -1,7 +1,9 @@
 ﻿using System.Collections.Generic;
 using EMILtools.Extensions;
 using UnityEngine;
+using UnityEngine.Scripting;
 
+[Preserve]
 [CreateAssetMenu(fileName = "Battle MethodVTable", menuName = "ARPG/SO/MethodVTables/Battle")]
 public class BattleSO_MethodVTable : SO_MethodVTable
 {

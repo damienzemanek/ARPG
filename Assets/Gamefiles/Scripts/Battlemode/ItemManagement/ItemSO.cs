@@ -1,6 +1,7 @@
 using System;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using UnityEngine.Scripting;
 
 [Serializable]
 [InlineEditor]
@@ -39,6 +40,7 @@ public class ItemSO : ScriptableObject
 
 
 [Serializable]
+[Preserve]
 public class RewardConfigData
 {
     public int amount = 1;
