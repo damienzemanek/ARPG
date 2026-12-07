@@ -1,6 +1,9 @@
+using System;
 using Unity.VisualScripting;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
+[Serializable]
 public class EE_BlessedRosary : BattlemodeEffectStrategyInstance
 {
     public override string effectName => "Blessed Rosary";

@@ -1,5 +1,7 @@
+using System;
 using UnityEngine;
 
+[Serializable]
 public class EE_FeverishPotion : BattlemodeEffectStrategyInstance
 {
     public override string effectName => "Feverish Potion";

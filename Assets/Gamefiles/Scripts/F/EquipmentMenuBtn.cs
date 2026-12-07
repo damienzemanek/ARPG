@@ -14,7 +14,12 @@ public class EquipmentMenuBtn : MenuUISlot<EquipmentMenuActionsDisplay, Equipmen
     void OnEnable()
     {
         Default();
-        if(cfg != null) txt_name.text = cfg.name;
+        if(cfg != null) txt_name.text = cfg.equipmentEffect.effectName;
+        else
+        {
+            txt_name.text = "";
+            SetupEmpty();
+        }
     }
 
     public override void Default()

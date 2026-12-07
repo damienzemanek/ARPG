@@ -1,5 +1,7 @@
+using System;
 using UnityEngine;
 
+[Serializable]
 public class EE_ClockworkPendant : BattlemodeEffectStrategyInstance
 {
     public override string effectName => "Clockwork Pendant";

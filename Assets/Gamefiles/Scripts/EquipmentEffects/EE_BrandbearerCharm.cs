@@ -1,6 +1,8 @@
+using System;
 using System.Linq;
 using UnityEngine;
 
+[Serializable]
 public class EE_BrandbearerCharm : BattlemodeEffectStrategyInstance
 {
     public override string effectName => "Brandbearer Charm";

@@ -1,5 +1,7 @@
+using System;
 using UnityEngine;
 
+[Serializable]
 public class EE_BloodyChalice : BattlemodeEffectStrategyInstance
 {
     public override string effectName => "Bloody Chalice";

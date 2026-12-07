@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
+[Serializable]
 public class EE_ReapersSickle : BattlemodeEffectStrategyInstance
 {
     public override string effectName => "Reaper's Sickle";

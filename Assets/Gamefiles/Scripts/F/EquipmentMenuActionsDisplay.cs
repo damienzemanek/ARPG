@@ -1,24 +1,59 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using Sirenix.OdinInspector;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class EquipmentMenuActionsDisplay : MonoBehaviour
 {
     public EquipmentMenuBtn currentlySelectedBtn = null;
     
     public GameObject go_equipDequipBtn;
+    public Button btn_equipDequip;
     public TextMeshProUGUI text_buttonLabelEquipDequip;
     
     
     public List<EquipmentDisplaySlot> equippedDisplaySlots = new();
+    public List<EquipmentMenuBtn> equipmentInventorySlots = new();
+
 
     public GameObject go_infoDisplay;
     public TextMeshProUGUI txt_currentlySelectedEquipment;
     public TextMeshProUGUI txt_currentlySelectedEquipmentDesc;
 
-    void OnEnable() => Refresh();
+    [Button]
+    public void GrabAllInvEquipmentSlots(Transform parent)
+    {
+        equipmentInventorySlots.Clear();
+        equipmentInventorySlots.AddRange(parent.GetComponentsInChildren<EquipmentMenuBtn>());
+    }
+
+    void OnEnable()
+    {
+        Refresh();
+        PullInEquippedData();
+    }
+
+    public void PullInEquippedData()
+    {
+        SaverService.Instance.GetSaverAndData<CharactersData_SavedDataSO>(out var saver, out var charData);
+        var currSelectedCharData = charData.GetCharacterData(CharacterInfoDisplay.Instance.selectedCharacter);
+        currSelectedCharData.equippedEquipment ??= new List<string>();
+        foreach (var equippedEquipment in currSelectedCharData.equippedEquipment) // max 2
+        {
+            var equipBtn = equipmentInventorySlots.FirstOrDefault(e =>
+                e.cfg.equipmentEffect.effectName == equippedEquipment);
+            if (equipBtn == null)
+            {
+                Debug.LogError("Could not find equipped equipment: " + equippedEquipment + " in equipment inventory");
+                continue;
+            }
+            if(equippedDisplaySlots.Any(e => e.currentlyEquippedBtn == equipBtn)) continue;
+            InternalEquip(equipBtn);
+        }       
+    }
 
     public void Refresh()
     {
@@ -30,14 +65,21 @@ public class EquipmentMenuActionsDisplay : MonoBehaviour
 
     public void SelectAction(EquipmentMenuBtn btn)
     {
-        if(currentlySelectedBtn != null) currentlySelectedBtn.ForceDefault();
+        if (currentlySelectedBtn != null)
+        {
+            currentlySelectedBtn.txt_name.color = currentlySelectedBtn.darkened;
+            currentlySelectedBtn.bgImg.color = currentlySelectedBtn.darkened;
+            currentlySelectedBtn.ForceDefault();
+            
+        }
         currentlySelectedBtn = btn;
         go_equipDequipBtn.gameObject.SetActive(true);
         go_infoDisplay.SetActive(true);
-        equippedDisplaySlots.ForEach(s => s.Default());
+        equippedDisplaySlots.ForEach(s => { s.Default(); });
+        btn_equipDequip.interactable = true;
         if (currentlySelectedBtn.state == BtnMenuUIState.Equipped)
         {
-            text_buttonLabelEquipDequip.text = "Dequip";
+            text_buttonLabelEquipDequip.text = "De-equip";
             equippedDisplaySlots
                 .Find(e => e.currentlyEquippedBtn == currentlySelectedBtn)
                 .SelectSlot();
@@ -45,11 +87,26 @@ public class EquipmentMenuActionsDisplay : MonoBehaviour
         else if (currentlySelectedBtn.state == BtnMenuUIState.Default)
         {
             text_buttonLabelEquipDequip.text = "Equip";
-            equippedDisplaySlots.ForEach(s => s.Default());
+            if(equippedDisplaySlots.All(s => s.isEquipped))
+            {
+                text_buttonLabelEquipDequip.text = "Cannot Equip: Max 2 Equipment";
+                btn_equipDequip.interactable = false;
+            }
         }
-        ShowEquipment(currentlySelectedBtn);
+
+        ShowEquipmentInfo(currentlySelectedBtn);
     }
 
+    void InternalEquip(EquipmentMenuBtn btn)
+    {
+        Debug.Log("Equipping : " + btn.cfg.name + "");
+        var slot = equippedDisplaySlots.First(e => !e.isEquipped);
+        slot.EquipOnSlot(btn);
+        slot.SelectSlot();
+        btn.Equip(); 
+        text_buttonLabelEquipDequip.text = "De-equip";
+    }
+    
     public void PressedEquipDequip()
     {
         Debug.Log("Pressed Equip Dequip");
@@ -57,11 +114,12 @@ public class EquipmentMenuActionsDisplay : MonoBehaviour
         {
             if(equippedDisplaySlots.All(s => s.isEquipped)) return;
             
-            Debug.Log("Equipping : " + currentlySelectedBtn.cfg.name + "");
-            var slot = equippedDisplaySlots.First(e => !e.isEquipped);
-            slot.EquipOnSlot(currentlySelectedBtn);
-            slot.SelectSlot();
-            currentlySelectedBtn.Equip();
+            InternalEquip(currentlySelectedBtn);
+            SaverService.Instance.GetSaverAndData<CharactersData_SavedDataSO>(out var saver, out var charData);
+            var currSelectedCharData = charData.GetCharacterData(CharacterInfoDisplay.Instance.selectedCharacter);
+            currSelectedCharData.equippedEquipment ??= new List<string>();
+            currSelectedCharData.equippedEquipment.Add(currentlySelectedBtn.cfg.equipmentEffect.effectName);
+            saver.Save();
         }
         else
         {
@@ -70,10 +128,15 @@ public class EquipmentMenuActionsDisplay : MonoBehaviour
             equippedDisplaySlots.Find(e => e.currentlyEquippedBtn == currentlySelectedBtn)
                 .UnequipFromSlot()
                 .Default();
+            SaverService.Instance.GetSaverAndData<CharactersData_SavedDataSO>(out var saver, out var charData);
+            var currSelectedCharData = charData.GetCharacterData(CharacterInfoDisplay.Instance.selectedCharacter);
+            currSelectedCharData.equippedEquipment.Remove(currentlySelectedBtn.cfg.equipmentEffect.effectName);
+            saver.Save();
+            text_buttonLabelEquipDequip.text = "Equip";
         }
     }
 
-    public void ShowEquipment(EquipmentMenuBtn equipBtn)
+    public void ShowEquipmentInfo(EquipmentMenuBtn equipBtn)
     {
         go_infoDisplay.SetActive(true);
         txt_currentlySelectedEquipment.text = equipBtn.cfg.name;

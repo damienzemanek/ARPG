@@ -1,6 +1,9 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
+
+[Serializable]
 public class EE_SerratedGreataxe : BattlemodeEffectStrategyInstance
 {
     public override string effectName => "Serrated Greataxe";

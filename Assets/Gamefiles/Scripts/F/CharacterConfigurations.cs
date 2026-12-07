@@ -4,6 +4,11 @@ using AYellowpaper.SerializedCollections;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
+using System;
+using System.Collections.Generic;
+using Sirenix.OdinInspector;
+using UnityEngine;
+
 
 [CreateAssetMenu(fileName = "CharacterConfigurations", menuName = "ARPG/SO/CharacterConfigurations")]
 public class CharacterConfigurations : ScriptableObject

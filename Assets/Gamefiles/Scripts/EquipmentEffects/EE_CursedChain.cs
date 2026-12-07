@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
+[Serializable]
 public class EE_CursedChain : BattlemodeEffectStrategyInstance
 {
     public override string effectName => "Cursed Chain";

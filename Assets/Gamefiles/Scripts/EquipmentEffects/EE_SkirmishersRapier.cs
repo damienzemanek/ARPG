@@ -1,5 +1,7 @@
+using System;
 using UnityEngine;
 
+[Serializable]
 public class EE_SkirmishersRapier : BattlemodeEffectStrategyInstance
 {
     public override string effectName => "Skirmisher's Rapier";

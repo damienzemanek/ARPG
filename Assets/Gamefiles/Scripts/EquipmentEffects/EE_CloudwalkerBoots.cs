@@ -1,5 +1,7 @@
+using System;
 using UnityEngine;
 
+[Serializable]
 public class EE_CloudwalkerBoots : BattlemodeEffectStrategyInstance
 {
     public override string effectName => "Cloudwalker Boots";

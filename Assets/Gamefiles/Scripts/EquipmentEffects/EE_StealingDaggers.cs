@@ -1,5 +1,7 @@
+using System;
 using UnityEngine;
 
+[Serializable]
 public class EE_StealingDaggers : BattlemodeEffectStrategyInstance
 {
     public override string effectName => "Stealing Daggers";

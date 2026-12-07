@@ -1,5 +1,7 @@
+using System;
 using UnityEngine;
 
+[Serializable]
 public class EE_TornedLeatherHat : BattlemodeEffectStrategyInstance
 {
     public override string effectName => "Torned Leather Hat";

@@ -1,5 +1,8 @@
+using System;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
+[Serializable]
 public class EE_GamblersPlayingCard : BattlemodeEffectStrategyInstance
 {
     public override string effectName => "Gambler's Playing Card";

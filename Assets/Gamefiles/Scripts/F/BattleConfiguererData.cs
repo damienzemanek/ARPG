@@ -3,6 +3,9 @@ using System.Collections.Generic;
 using Sirenix.OdinInspector;
 using UnityEditor;
 using UnityEngine;
+using Sirenix.OdinInspector;
+using UnityEditor;
+using UnityEngine;
 
 [Serializable]
 [CreateAssetMenu(fileName = "BattleConfiguererData", menuName = "ARPG/SO/BattleConfiguererData")]
@@ -12,7 +15,7 @@ public class BattleConfiguererData : ScriptableObject
     public float enemyCountExpGainScalarAdditive = 1.5f;
     public AnimationCurve levelExpGainCurve = AnimationCurve.Linear(0, 1, 1, 1);
     
-    #if UNITY_EDITOR
+#if UNITY_EDITOR
     [Button]
     public void RetrieveAllCurrentBattleConfigsInAssets()
     {
@@ -32,7 +35,7 @@ public class BattleConfiguererData : ScriptableObject
         
         Debug.Log("Retrieved " + battleConfigs.Count + " battle configs.");
     }
-    #endif
+#endif
     
 
 }

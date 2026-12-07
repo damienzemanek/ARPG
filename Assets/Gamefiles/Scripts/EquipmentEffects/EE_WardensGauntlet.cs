@@ -1,5 +1,7 @@
+using System;
 using UnityEngine;
 
+[Serializable]
 public class EE_WardensGauntlet : BattlemodeEffectStrategyInstance
 {
     public override string effectName => "Warden's Gauntlet";
@@ -26,7 +28,7 @@ public class EE_WardensGauntlet : BattlemodeEffectStrategyInstance
             {
                 return actionCtx;
             }
-            actionCtx.dmg = actionCtx.dmg * 2;
+            actionCtx.dmg *= 2;
             hasActivated = true; 
         }
         return actionCtx;

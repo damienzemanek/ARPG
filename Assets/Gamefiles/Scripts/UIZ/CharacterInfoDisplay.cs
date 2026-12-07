@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using DesignPatterns.CreationalPatterns;
 using DG.Tweening;
 using EMILtools;
 using EMILtools.Extensions;
@@ -11,7 +12,7 @@ using UnityEngine.UI;
 using static CharacterSelectPortrait;
 using static UiOrchestration;
 
-public class CharacterInfoDisplay : MonoBehaviour
+public class CharacterInfoDisplay : Singleton<CharacterInfoDisplay>
 {
     const string k_LevelFormat = "Lvl {0}/60";
     static readonly Type charSaverType = typeof(CharactersData_SavedDataSO);
@@ -81,8 +82,9 @@ public class CharacterInfoDisplay : MonoBehaviour
     // transient portrait container for portrait opertaions
     [ReadOnly] public List<CharacterSelectPortrait> characterSelectPortraits = new();
 
-    public void Awake()
+    protected override void Awake()
     {
+        base.Awake();
         selectedCharacter = null;
     }
     
