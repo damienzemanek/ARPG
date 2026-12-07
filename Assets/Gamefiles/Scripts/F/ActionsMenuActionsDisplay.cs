@@ -123,6 +123,7 @@ public class ActionsMenuActionsDisplay : MonoBehaviour
         if(currentlySelectedActionBtn != null) currentlySelectedActionBtn.ForceDefault();
         currentlySelectedActionBtn = actionBtn;
         go_equipDequipBtn.gameObject.SetActive(true);
+        rectActionsDisplay.gameObject.SetActive(true);
         if (currentlySelectedActionBtn.state == BtnMenuUIState.Equipped) text_buttonLabelEquipDequip.text = "Dequip";
         else if(currentlySelectedActionBtn.state == BtnMenuUIState.Default) text_buttonLabelEquipDequip.text = "Equip";
         ShowAction(currentlySelectedActionBtn.cfg);
@@ -181,7 +182,6 @@ public class ActionsMenuActionsDisplay : MonoBehaviour
     public void ShowAction(BattlemodeActionConfig actionCfg)
     {
         if (actionCfg == null) { Debug.Log("No action provided"); return; }
-        rectActionsDisplay.gameObject.SetActive(true);
         effectDisplayPool.ReleaseAll(); // Reset Effect Display
         
         Debug.Log("Showing action: " + actionCfg.actionName);

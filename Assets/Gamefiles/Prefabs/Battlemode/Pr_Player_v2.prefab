@@ -1434,7 +1434,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2893767170377735661
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1482,7 +1482,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: d192b62af534905468a1de317cf07d1b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 2ccd6241f31ca034f99de9f1d3eee5db, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -3540,7 +3540,7 @@ Transform:
   m_GameObject: {fileID: 1919274991888563386}
   serializedVersion: 2
   m_LocalRotation: {x: 0.4331887, y: -0, z: -0, w: 0.9013033}
-  m_LocalPosition: {x: -52.86094, y: 30, z: -51.693718}
+  m_LocalPosition: {x: 0, y: 30, z: -24}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -16862,7 +16862,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 9266c4674a3b77d4584ce3a0a6e2a4f3, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 8cda8bdb5f2ecf3428cb5062054ec8e3, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -32369,12 +32369,20 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4473482212606141014, guid: dccb5150bc3fb9047a0b5bd0ca9d673a, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: -77.645004
+      objectReference: {fileID: 0}
+    - target: {fileID: 4473482212606141014, guid: dccb5150bc3fb9047a0b5bd0ca9d673a, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: -202.70001
+      objectReference: {fileID: 0}
+    - target: {fileID: 4473482212606141014, guid: dccb5150bc3fb9047a0b5bd0ca9d673a, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 263.5
+      value: -11.177496
       objectReference: {fileID: 0}
     - target: {fileID: 4473482212606141014, guid: dccb5150bc3fb9047a0b5bd0ca9d673a, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 889.5
+      value: -197.70001
       objectReference: {fileID: 0}
     - target: {fileID: 4500859057363901648, guid: dccb5150bc3fb9047a0b5bd0ca9d673a, type: 3}
       propertyPath: m_AnchorMax.y
@@ -33226,7 +33234,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9133250839985315271, guid: dccb5150bc3fb9047a0b5bd0ca9d673a, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 441.10254
+      value: 441.83762
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

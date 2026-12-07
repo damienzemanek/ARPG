@@ -12,6 +12,9 @@ public class BattlemodeAction : MonoBehaviour
         NotEnoughAP
     }
 
+    public Color defaultColor = Color.white;
+    public Color unusableColor = Color.grey;
+    
     [ShowInInspector] public BattlemodeActionCtx actionCtx;
     [Required] [SerializeField] GameObject disp_CannotUseInThisTile;
     [Required] [SerializeField] GameObject disp_outOfRange;
@@ -44,6 +47,14 @@ public class BattlemodeAction : MonoBehaviour
         disp_outOfRange.SetActive(false);
         DefaultAction();
     }
+
+    public void ResetDisplays()
+    {
+        disp_outOfRange.SetActive(false);
+        disp_CannotUseInThisTile.SetActive(false);
+        disp_NotEnoughAP.SetActive(false);
+        if(useImage) img.color = defaultColor;
+    }
     
     public void RangeMutateAction(RangeMutateActionDisplay mutation)
     {
@@ -59,16 +70,19 @@ public class BattlemodeAction : MonoBehaviour
                 disp_outOfRange.SetActive(true);
                 disp_CannotUseInThisTile.SetActive(false);
                 disp_NotEnoughAP.SetActive(false);
+                if(useImage) img.color = unusableColor;
                 break;
             case RangeMutateActionDisplay.Unusable:
                 disp_outOfRange.SetActive(false);
                 disp_CannotUseInThisTile.SetActive(true);
                 disp_NotEnoughAP.SetActive(false);
+                if(useImage) img.color = unusableColor;
                 break;
             case RangeMutateActionDisplay.NotEnoughAP:
                 disp_NotEnoughAP.SetActive(true);
                 disp_CannotUseInThisTile.SetActive(false);
                 disp_outOfRange.SetActive(false);
+                if(useImage) img.color = unusableColor;
                 break;
         }
     }

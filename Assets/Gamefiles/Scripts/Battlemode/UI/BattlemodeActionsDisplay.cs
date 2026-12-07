@@ -398,9 +398,11 @@ public class BattlemodeActionsDisplay : MonoBehaviour
     {
         bool inRange = BattleTracker.Instance.IsInTargettableRange(actionCtx, tile, out allInRangeTiles);
         BattleTracker.Instance.GetUsableTiles(actionCtx, tile, out allInUsableTiles);
-        var apToUse = actionCtx.ap;
+        var apToUse = actionCtx.ap + actionCtx.apDelta;
         var apAmount = ((CharacterOccupantCtx)tile.occupantCtx).currentAP;
-        bool hasAp = apAmount < apToUse;
+        bool hasAp = apAmount >= apToUse;
+        
+        actionSlot.ResetDisplays();
 
         if (!hasAp) 
             { actionSlot.RangeMutateAction(BattlemodeAction.RangeMutateActionDisplay.NotEnoughAP); return; }

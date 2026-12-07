@@ -18,6 +18,7 @@ public abstract class MenuUISlot<TDependancy, TConfig> : MonoBehaviour
     protected bool markedEmpty;
     
     public Color darkened;
+    public Color reallyDarkened;
     public Color defaultColor;
 
     public BtnMenuUIState state;
@@ -51,7 +52,7 @@ public abstract class MenuUISlot<TDependancy, TConfig> : MonoBehaviour
     public void Lock()
     {
         state = BtnMenuUIState.Locked;
-        img.color = darkened;
+        img.color = reallyDarkened;
         bgImg.sprite = defaultSprite;
         go_check.SetActive(false);
         go_lock.SetActive(true);
