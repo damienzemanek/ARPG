@@ -29,18 +29,20 @@ public class BattlerConfig : OccupantCfg
     [ShowInInspector] public int maxEquippableActions
     {
         get => _maxEquippableActions;
-        set
-        {
-            if (value < 0) return;
-            if (value == _maxEquippableActions) return;
-            _maxEquippableActions = value;
-            var old = equippedActions;
-            equippedActions = new BattlemodeActionConfig[value];
-            Array.Copy(old, equippedActions, Mathf.Min(old.Length, value));
-        }
+        set => PropagateMaxEquippableActions(value);
     }
 
-    [ReadOnly] public BattlemodeActionConfig[] equippedActions = Array.Empty<BattlemodeActionConfig>();
+    void PropagateMaxEquippableActions(int v)
+    {
+        if (v < 0) return;
+        if (v == _maxEquippableActions && equippedActions.Length == v) return;
+        _maxEquippableActions = v;
+        var old = equippedActions;
+        equippedActions = new BattlemodeActionConfig[v];
+        Array.Copy(old, equippedActions, Mathf.Min(old.Length, v));
+    }
+
+    public BattlemodeActionConfig[] equippedActions = Array.Empty<BattlemodeActionConfig>();
     [SerializeField, ShowInInspector] List<BattlerSpecificActionConfig> allAvaliableActions = new();
     public List<BattlerSpecificActionConfig> AllAvaliableActions
     {
@@ -48,9 +50,7 @@ public class BattlerConfig : OccupantCfg
         set
         {
             allAvaliableActions = value;
-            allAvaliableActionNames = new List<string>(allAvaliableActions.Count);
-            foreach (var action in allAvaliableActions)
-                allAvaliableActionNames.Add(action.cfg.name);
+            PropagateActionNames();
         }
     }
 
@@ -73,7 +73,11 @@ public class BattlerConfig : OccupantCfg
 
     public bool TryEquipActionOnNextAvaliableSlot(BattlemodeActionConfig actionCfg)
     {
-        if(equippedActions.Contains(actionCfg)) return false;
+        if (equippedActions.Contains(actionCfg))
+        {
+            Debug.Log("Action is already equipped");
+            return false;
+        }
         
         for (int i = 0; i < equippedActions.Length; i++)
         {
@@ -83,6 +87,7 @@ public class BattlerConfig : OccupantCfg
                 return true;
             }
         }
+        Debug.Log("No more slots available");
         return false;
     }
 
@@ -96,5 +101,18 @@ public class BattlerConfig : OccupantCfg
                 return;
             }
         }
+    }
+
+    void OnValidate()
+    {
+        PropagateActionNames();
+        PropagateMaxEquippableActions(_maxEquippableActions);
+    }
+
+    void PropagateActionNames()
+    {
+        allAvaliableActionNames = new List<string>(allAvaliableActions.Count);
+        foreach (var action in allAvaliableActions)
+            allAvaliableActionNames.Add(action.cfg.name);
     }
 }

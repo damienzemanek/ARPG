@@ -15,7 +15,8 @@ public abstract class MenuUISlot<TDependancy, TConfig> : MonoBehaviour
     where TDependancy : class
     where TConfig : class
 {
-
+    protected bool markedEmpty;
+    
     public Color darkened;
     public Color defaultColor;
 
@@ -25,6 +26,7 @@ public abstract class MenuUISlot<TDependancy, TConfig> : MonoBehaviour
     [Required] public Image bgImg;
     [Required] public Image img;
     [Required] public Sprite defaultSprite;
+    [Required] public Sprite emptyBg;
     [FormerlySerializedAs("hoverSprite")] [Required] public Sprite selectSprite;
     [Required] public GameObject go_lock;
     [Required] public GameObject go_check;
@@ -34,6 +36,14 @@ public abstract class MenuUISlot<TDependancy, TConfig> : MonoBehaviour
         this.cfg = actionCfg;
         InjectAndSetupImplementation(actionCfg);
         ForceDefault();
+    }
+
+    public void SetupEmpty()
+    {
+        ResetSlot();
+        markedEmpty = true;
+        bgImg.sprite = emptyBg;
+        img.gameObject.SetActive(false);
     }
 
     protected abstract void InjectAndSetupImplementation(TConfig actionCfg);
@@ -56,8 +66,8 @@ public abstract class MenuUISlot<TDependancy, TConfig> : MonoBehaviour
 
     public void ForceDefault()
     {
-        bgImg.sprite = defaultSprite;
-        bgImg.color = darkened;
+        if (markedEmpty) return;
+         bgImg.sprite = defaultSprite;
         img.color = darkened;
     }
 

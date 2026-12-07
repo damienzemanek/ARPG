@@ -6,15 +6,18 @@ using Sirenix.OdinInspector;
 using Sirenix.Utilities;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 using static ActionsMenuActionBtn;
 
 public class ActionsMenuActionsDisplay : MonoBehaviour
 {
+    public int defaultAmountOfActionSlots = 20;
     [ReadOnly] public CharacterConfig inspectingCharacterActions;
     [ReadOnly] public ActionsMenuActionBtn currentlySelectedActionBtn = null;
     [Required] public GameObject go_equipDequipBtn;
     [Required] public TextMeshProUGUI text_buttonLabelEquipDequip;
     
+    [BoxGroup("Action Info Display")] [Required] public ScrollRect scroll_actions;
     [BoxGroup("Action Info Display")] [Required] public RectTransform rectActionsDisplay;
     [BoxGroup("Action Info Display")] [Required] public Transform parent_roleTargetInfo;
     [BoxGroup("Action Info Display")] [Required] public GameObject pr_hlg_infoDetail;
@@ -73,8 +76,12 @@ public class ActionsMenuActionsDisplay : MonoBehaviour
 
         for (int i = 0; i < inspectingCharacterActions.equippedActions.Length; i++)
             inspectingCharacterActions.equippedActions[i] = null;
+
+        var amountToDisplay = inspectingCharacterActions.allAvaliableActionNames.Count;
+        scroll_actions.enabled = amountToDisplay >= defaultAmountOfActionSlots;
         
-        for (int i = 0; i < inspectingCharacterActions.AllAvaliableActions.Count; i++)
+        Debug.Log("Displaying Slots with Something: " + amountToDisplay);
+        for (int i = 0; i < amountToDisplay; i++)
         {
             actionBtns[i].gameObject.SetActive(true);
             actionBtns[i].InjectAndSetup(inspectingCharacterActions.AllAvaliableActions[i].cfg);
@@ -99,8 +106,15 @@ public class ActionsMenuActionsDisplay : MonoBehaviour
                 this.Log("Locking action: " + thisActionsName + " its value is " + actionData.amount);
                 actionBtns[i].Lock();
             }
-            
         }
+
+        Debug.Log("Displaying Slots with Nothing: " + (defaultAmountOfActionSlots - amountToDisplay));
+        if (defaultAmountOfActionSlots > amountToDisplay)
+            for (int i = amountToDisplay; i < defaultAmountOfActionSlots; i++)
+            {
+                actionBtns[i].SetupEmpty();
+                actionBtns[i].gameObject.SetActive(true);
+            }
     }
 
     
@@ -135,7 +149,11 @@ public class ActionsMenuActionsDisplay : MonoBehaviour
     {
         this.Log("Trying to equip action: " + actionCfg.name);
         bool successfullyEquipped = inspectingCharacterActions.TryEquipActionOnNextAvaliableSlot(actionCfg);
-        if (!successfullyEquipped) return;
+        if (!successfullyEquipped) 
+        {
+            this.Log("Failed to equip action: " + actionCfg.name);
+            return;
+        }
         actionBtn.Equip();
         text_buttonLabelEquipDequip.text = "De-equip";
         this.Log("Equipped action: " + actionCfg.name);

@@ -8,12 +8,14 @@ public class BattlemodeAction : MonoBehaviour
     {
         None,
         Unusable,
-        OutOfRange
+        OutOfRange,
+        NotEnoughAP
     }
 
     [ShowInInspector] public BattlemodeActionCtx actionCtx;
     [Required] [SerializeField] GameObject disp_CannotUseInThisTile;
     [Required] [SerializeField] GameObject disp_outOfRange;
+    [Required] [SerializeField] GameObject disp_NotEnoughAP;
     public bool useImage = true;
     [Required] [ShowIf("useImage")] public Image bgImg;
     [Required] [ShowIf("useImage")] public Image img;
@@ -45,16 +47,28 @@ public class BattlemodeAction : MonoBehaviour
     
     public void RangeMutateAction(RangeMutateActionDisplay mutation)
     {
-        if(disp_CannotUseInThisTile == null || disp_outOfRange == null) return;
+        if (disp_CannotUseInThisTile == null || disp_outOfRange == null || disp_NotEnoughAP == null)
+        {
+            Debug.LogError("Cannot mutate action without display objects");
+            return;
+        }
+        
         switch (mutation)
         {
             case RangeMutateActionDisplay.OutOfRange: 
                 disp_outOfRange.SetActive(true);
                 disp_CannotUseInThisTile.SetActive(false);
+                disp_NotEnoughAP.SetActive(false);
                 break;
             case RangeMutateActionDisplay.Unusable:
                 disp_outOfRange.SetActive(false);
                 disp_CannotUseInThisTile.SetActive(true);
+                disp_NotEnoughAP.SetActive(false);
+                break;
+            case RangeMutateActionDisplay.NotEnoughAP:
+                disp_NotEnoughAP.SetActive(true);
+                disp_CannotUseInThisTile.SetActive(false);
+                disp_outOfRange.SetActive(false);
                 break;
         }
     }

@@ -20,8 +20,8 @@ MonoBehaviour:
   damage: 2
   _maxEquippableActions: 6
   equippedActions:
-  - {fileID: 11400000, guid: 82f1e18b7d4b5db40993decc894e53cc, type: 2}
-  - {fileID: 11400000, guid: 1f7c6f593d887f4448be43d111697093, type: 2}
+  - {fileID: 0}
+  - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
@@ -64,7 +64,13 @@ MonoBehaviour:
     enemyHitWithVFX: 4
     cfg: {fileID: 11400000, guid: ff26070bc9ac526499d7bf4d41f767bb, type: 2}
   specialEffects: []
-  allAvaliableActionNames: []
+  allAvaliableActionNames:
+  - Auxilium
+  - Blessed Strike
+  - Cleansing Reflect
+  - I'll Take Your Place
+  - Holy Aura
+  - Surgical Precision
   maxAP: 5
   maxHandSize: 6
   portraitArt: {fileID: 21300000, guid: dc51acad1fdf6a74c8cdb61eab4e68fa, type: 3}
