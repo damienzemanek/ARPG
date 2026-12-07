@@ -22,7 +22,11 @@ public class ActionsMenuActionBtn : MenuUISlot<ActionsMenuActionsDisplay, Battle
     public override void Hover()
     {
         if (markedEmpty) return;
-        if (state == BtnMenuUIState.Locked) return;
+        if (state == BtnMenuUIState.Locked)
+        {
+            img.color = reallyDarkened;
+            return;
+        }
         img.color = defaultColor;
     }
 

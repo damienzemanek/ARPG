@@ -31,10 +31,10 @@ public class BattlemodeAction : MonoBehaviour
         actionCtx = null;
         img.sprite = null;
         gameObject.SetActive(false);
-        if(disp_CannotUseInThisTile == null || disp_outOfRange == null) return;
-        disp_CannotUseInThisTile.SetActive(false);
-        disp_outOfRange.SetActive(false);
         DefaultAction();
+        if(disp_CannotUseInThisTile == null || disp_outOfRange == null) return;
+        disp_CannotUseInThisTile?.SetActive(false);
+        disp_outOfRange?.SetActive(false);
     }
 
     public void InitAction(BattlemodeActionCtx actionCtx)
@@ -42,46 +42,41 @@ public class BattlemodeAction : MonoBehaviour
         this.actionCtx = actionCtx;
         if(!useImage) return;
         if(actionCtx != null) img.sprite = actionCtx.cfg.icon;
-        if(disp_CannotUseInThisTile == null || disp_outOfRange == null) return;
-        disp_CannotUseInThisTile.SetActive(false);
-        disp_outOfRange.SetActive(false);
         DefaultAction();
+        if(disp_CannotUseInThisTile == null || disp_outOfRange == null) return;
+        disp_CannotUseInThisTile?.SetActive(false);
+        disp_outOfRange?.SetActive(false);
     }
 
     public void ResetDisplays()
     {
-        disp_outOfRange.SetActive(false);
-        disp_CannotUseInThisTile.SetActive(false);
-        disp_NotEnoughAP.SetActive(false);
+        if(disp_outOfRange != null) disp_outOfRange?.SetActive(false);
+        if(disp_CannotUseInThisTile != null) disp_CannotUseInThisTile?.SetActive(false);
+        if(disp_NotEnoughAP != null) disp_NotEnoughAP?.SetActive(false);
         if(useImage) img.color = defaultColor;
     }
     
     public void RangeMutateAction(RangeMutateActionDisplay mutation)
     {
-        if (disp_CannotUseInThisTile == null || disp_outOfRange == null || disp_NotEnoughAP == null)
-        {
-            Debug.LogError("Cannot mutate action without display objects");
-            return;
-        }
         
         switch (mutation)
         {
             case RangeMutateActionDisplay.OutOfRange: 
-                disp_outOfRange.SetActive(true);
-                disp_CannotUseInThisTile.SetActive(false);
-                disp_NotEnoughAP.SetActive(false);
+                disp_outOfRange?.SetActive(true);
+                disp_CannotUseInThisTile?.SetActive(false);
+                disp_NotEnoughAP?.SetActive(false);
                 if(useImage) img.color = unusableColor;
                 break;
             case RangeMutateActionDisplay.Unusable:
-                disp_outOfRange.SetActive(false);
-                disp_CannotUseInThisTile.SetActive(true);
-                disp_NotEnoughAP.SetActive(false);
+                disp_outOfRange?.SetActive(false);
+                disp_CannotUseInThisTile?.SetActive(true);
+                disp_NotEnoughAP?.SetActive(false);
                 if(useImage) img.color = unusableColor;
                 break;
             case RangeMutateActionDisplay.NotEnoughAP:
-                disp_NotEnoughAP.SetActive(true);
-                disp_CannotUseInThisTile.SetActive(false);
-                disp_outOfRange.SetActive(false);
+                disp_NotEnoughAP?.SetActive(true);
+                disp_CannotUseInThisTile?.SetActive(false);
+                disp_outOfRange?.SetActive(false);
                 if(useImage) img.color = unusableColor;
                 break;
         }

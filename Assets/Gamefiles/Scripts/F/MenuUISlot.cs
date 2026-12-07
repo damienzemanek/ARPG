@@ -68,8 +68,8 @@ public abstract class MenuUISlot<TDependancy, TConfig> : MonoBehaviour
     public void ForceDefault()
     {
         if (markedEmpty) return;
-         bgImg.sprite = defaultSprite;
-        img.color = darkened;
+        bgImg.sprite = defaultSprite;
+        img.color = state == BtnMenuUIState.Locked ? reallyDarkened : darkened;
     }
 
     public abstract void Default();

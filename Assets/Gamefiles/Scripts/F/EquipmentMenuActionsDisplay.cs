@@ -68,14 +68,14 @@ public class EquipmentMenuActionsDisplay : MonoBehaviour
         if (currentlySelectedBtn != null)
         {
             currentlySelectedBtn.txt_name.color = currentlySelectedBtn.darkened;
-            currentlySelectedBtn.bgImg.color = currentlySelectedBtn.darkened;
+            currentlySelectedBtn.img.color = currentlySelectedBtn.darkened;
             currentlySelectedBtn.ForceDefault();
-            
         }
         currentlySelectedBtn = btn;
         go_equipDequipBtn.gameObject.SetActive(true);
         go_infoDisplay.SetActive(true);
         equippedDisplaySlots.ForEach(s => { s.Default(); });
+        equipmentInventorySlots.ForEach(s => { s.Default(); });
         btn_equipDequip.interactable = true;
         if (currentlySelectedBtn.state == BtnMenuUIState.Equipped)
         {

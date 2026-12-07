@@ -1,14 +1,20 @@
 ﻿using AYellowpaper.SerializedCollections;
 using Sirenix.OdinInspector;
 using Sirenix.Utilities;
+
+#if UNITY_EDITOR
 using UnityEditor;
+#endif
+
 using UnityEngine;
+
 
 [CreateAssetMenu(fileName = "EquipmentsData", menuName = "ARPG/SO/EquipmentsData")]
 public class EquipmentsData : ScriptableObject
 {
     public SerializedDictionary<string, EquipmentConfig> equipments = new();
 
+    #if UNITY_EDITOR
     [Button]
     public void PopulateEquipments()
     {
@@ -30,5 +36,6 @@ public class EquipmentsData : ScriptableObject
             equipments.Add(cfg.equipmentEffect.effectName, cfg);
         });
     }
+    #endif
     
 }

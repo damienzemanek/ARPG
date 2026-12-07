@@ -135,6 +135,7 @@ public class CharacterSelectPortrait : MonoBehaviour
                 break;
             case CharacterSelectPortraitState.Selected:
                 bgImg.sprite = spr_selectedBg;
+                iconImg.color = reg;
                 go_selectedBorder.SetActive(true);
                 break;
             case CharacterSelectPortraitState.Equipped:
@@ -159,7 +160,7 @@ public class CharacterSelectPortrait : MonoBehaviour
     {
         Debug.Log("CharacterSelectPortrait " + name + " selected");
         infoDisplay.PreviewCharacter(characterCfg);
-        UpdateState(CharacterSelectPortraitState.Selected);
+        UpdateState(CharacterSelectPortraitState.Selected, true);
     }
 
     public void TeamUX_ClickOnCharacter()

@@ -43,6 +43,7 @@ public class Upgrader : MonoBehaviour
         CharacterConfig.CharacterStatDeltas deltaStats,
         List<RewardConfigData> rewards)
     {
+        go_newActions.SetActive(false);
         itemDistributor.itemHLG.Children().DestroyAll();
         rect_stats.RefreshLayoutGroupsImmediateAndRecursive();
 

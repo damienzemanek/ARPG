@@ -26,7 +26,7 @@ public class EquipmentMenuBtn : MenuUISlot<EquipmentMenuActionsDisplay, Equipmen
     {
         if (dependancy.currentlySelectedBtn == this) return;
         ForceDefault();
-        bgImg.color = darkened;
+        img.color = darkened;
         txt_name.color = darkened;
     }
 
@@ -34,7 +34,6 @@ public class EquipmentMenuBtn : MenuUISlot<EquipmentMenuActionsDisplay, Equipmen
     {
         if (state == BtnMenuUIState.Locked) return;
         img.color = defaultColor;
-        bgImg.color = defaultColor;
         txt_name.color = defaultColor;
     }
 
@@ -44,7 +43,6 @@ public class EquipmentMenuBtn : MenuUISlot<EquipmentMenuActionsDisplay, Equipmen
         if (state == BtnMenuUIState.Locked) return;
         bgImg.sprite = selectSprite;
         img.color = defaultColor;
-        bgImg.color = defaultColor;
         txt_name.color = defaultColor;
         dependancy.SelectAction(this);
     }
