@@ -1866,7 +1866,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 185.089, y: -20.04}
-  m_SizeDelta: {x: 0, y: 40.08}
+  m_SizeDelta: {x: 35.91, y: 40.08}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7479730257279224419
 CanvasRenderer:
@@ -3614,13 +3614,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1919274991888563386}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.4331887, y: -0, z: -0, w: 0.9013033}
+  m_LocalRotation: {x: 0.43318874, y: 0, z: 0, w: 0.90130323}
   m_LocalPosition: {x: 0, y: 30, z: -24}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4240738850830509599}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 45, y: 0, z: 0}
 --- !u!20 &10917346278362838
 Camera:
   m_ObjectHideFlags: 0
@@ -4963,37 +4963,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.ContentSizeFitter
   m_HorizontalFit: 2
   m_VerticalFit: 0
---- !u!1 &3134891569513675283
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 3883436048152536042}
-  m_Layer: 0
-  m_Name: Particles
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &3883436048152536042
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3134891569513675283}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1558062754104758939}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3206378865274605281
 GameObject:
   m_ObjectHideFlags: 0
@@ -5586,7 +5555,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 3883436048152536042}
   - {fileID: 2345066985673405815}
   m_Father: {fileID: 6239002638929970966}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -13454,7 +13422,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 185.089, y: -20.04}
-  m_SizeDelta: {x: 0, y: 40.08}
+  m_SizeDelta: {x: 35.91, y: 40.08}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3773368107415700203
 CanvasRenderer:
@@ -13891,7 +13859,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 185.089, y: -20.04}
-  m_SizeDelta: {x: 0, y: 40.08}
+  m_SizeDelta: {x: 35.91, y: 40.08}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3147458608478887921
 CanvasRenderer:
@@ -24017,7 +23985,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 185.089, y: -20.04}
-  m_SizeDelta: {x: 0, y: 40.08}
+  m_SizeDelta: {x: 35.91, y: 40.08}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6020921419676704103
 CanvasRenderer:
@@ -24328,7 +24296,7 @@ ParticleSystem:
   m_GameObject: {fileID: 9036036236422242128}
   serializedVersion: 8
   lengthInSec: 5
-  simulationSpeed: 2
+  simulationSpeed: 2.5
   stopAction: 0
   cullingMode: 0
   ringBufferMode: 0
@@ -24890,7 +24858,7 @@ ParticleSystem:
         m_RotationOrder: 4
     randomizeRotationDirection: 0
     gravitySource: 0
-    maxNumParticles: 1000
+    maxNumParticles: 2000
     customEmitterVelocity: {x: 0, y: 0, z: 0}
     size3D: 0
     rotation3D: 0
@@ -28078,7 +28046,7 @@ ParticleSystem:
     radiusScale: 1
     collidesWith:
       serializedVersion: 2
-      m_Bits: 4294967295
+      m_Bits: 247
     maxCollisionShapes: 256
     quality: 0
     voxelSize: 0.5
@@ -30774,8 +30742,16 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9166135360962746431, guid: 4a0dfcbd5de5dd741ab074fbe5551ef2, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9166135360962746431, guid: 4a0dfcbd5de5dd741ab074fbe5551ef2, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 4.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9166135360962746431, guid: 4a0dfcbd5de5dd741ab074fbe5551ef2, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -5.6
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
