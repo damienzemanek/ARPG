@@ -54,9 +54,9 @@ public class CharacterSelectPortraitSquare : MonoBehaviour
                 return;
             
             case CharacterSelectPortraitSquareState.Unselected:
-                image.sprite = currentlyEquippedPortrait.characterCfg.portraitArtUnselected; break;
+                image.sprite = currentlyEquippedPortrait.characterCfg.portraitArtSquare; break;
             case CharacterSelectPortraitSquareState.Selected:
-                image.sprite = currentlyEquippedPortrait.characterCfg.portraitArtSelected; break;
+                image.sprite = currentlyEquippedPortrait.characterCfg.portraitArtSquare; break;
 
             
             default: Debug.LogError("Invalid Character Select Portrait Square State: " + state); break;
@@ -110,9 +110,10 @@ public class CharacterSelectPortraitSquare : MonoBehaviour
             teamGrid.currentlyEquippingPortrait != null)
         {
             Debug.Log("Selected Square Portrait with currently equipping: " + teamGrid.currentlyEquippingPortrait.name + "");
+            teamGrid.EquipCharacter(this);
             currentlyEquippedPortrait = teamGrid.currentlyEquippingPortrait;
             UpdateSquareState(CharacterSelectPortraitSquareState.Selected);
-            teamGrid.EquipCharacter(this);
+            teamGrid.ResetState();
         }
     }
 }

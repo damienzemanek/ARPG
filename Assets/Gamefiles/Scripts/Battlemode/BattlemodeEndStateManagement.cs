@@ -5,6 +5,7 @@ using Sirenix.OdinInspector;
 using Unity.VisualScripting;
 using UnityEngine;
 
+[RequireComponent(typeof(ItemDistributor))]
 public class BattlemodeEndStateManagement : MonoBehaviour
 {
     public enum EndStates
@@ -13,19 +14,17 @@ public class BattlemodeEndStateManagement : MonoBehaviour
         Lose,
     }
 
-    public GameObject continueButton;
-
+    [Required] public ItemDistributor itemDistributor;
+    [Required] public GameObject continueButton;
     
-    public GameObject dispWin;
-    public Animator winAnimator;
+    [Required] public GameObject dispWin;
+    [Required] public Animator winAnimator;
     public string winStartAnimationName;
-    public Transform itemHLG;
-    public GameObject itemHolderPrefab;
-    public WaitSeconds distributionDelay;
     
-    public GameObject dispLose;
-    public Animator loseAnimator;
+    [Required] public GameObject dispLose;
+    [Required] public Animator loseAnimator;
     public string loseStartAnimationName;
+    
 
     void Awake()
     {
@@ -48,26 +47,10 @@ public class BattlemodeEndStateManagement : MonoBehaviour
     {
         dispWin.SetActive(true);
         SessionData.Instance.currentPlayerEvent = PlayerEvents.PlayerEvent.MostRecentPosition;
-        winAnimator.PlayOnEnd(winStartAnimationName, () => StartCoroutine(C_DistributeRewards()));
-    }
-
-    IEnumerator C_DistributeRewards()
-    {
-        var rewards = SessionData.Instance.currentBattlemodePotentialRewards != null
-            ? SessionData.Instance.currentBattlemodePotentialRewards.rewards
-            : SessionData.Instance.defaultRewards.rewards;
-        
-        
-        foreach (var reward in rewards)
+        winAnimator.PlayOnEnd(winStartAnimationName, () =>
         {
-            yield return distributionDelay.Delay;
-            var newItemHolder = Instantiate(itemHolderPrefab, itemHLG);
-            //newItemHolder.Get<ItemHolder>().Init(reward.ProvideReward());
-            // play a sound
-        }
-        
-        yield return distributionDelay.Delay;
-        continueButton.gameObject.SetActive(true);
+            itemDistributor.Distrubute(SessionData.Instance.currentBattlemodePotentialRewards, () => continueButton.gameObject.SetActive(true));
+        });
     }
 
     void Lose()

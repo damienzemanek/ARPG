@@ -21,6 +21,7 @@ public class ActionUserViewer : MonoBehaviour
     {
         Transform actorLoc = leftLoc;
         Transform targetLoc = rightLoc;
+        
         if(!leftIsActor) 
         {
             actorLoc = rightLoc;
@@ -34,6 +35,7 @@ public class ActionUserViewer : MonoBehaviour
         }
         
         Sequence sequence = DOTween.Sequence();
+        
 
         if (actor == target)
         {
@@ -57,6 +59,8 @@ public class ActionUserViewer : MonoBehaviour
                     else RightAttacksLeft(actor.transform, target.transform);
                 });
         }
+        
+        
 
         yield return sequence.WaitForCompletion();
     }
@@ -65,15 +69,9 @@ public class ActionUserViewer : MonoBehaviour
         GameObject actor, Vector3 actorFinishLoc,
         GameObject target, Vector3 targetFinishLoc)
     {
-        if (actor == null || target == null)
-        {
-            Debug.LogError("No actor or target given to ActionUserViewer.");
-            yield break;
-        }
-
         Sequence sequence = DOTween.Sequence();
 
-        if (actor == target)
+        if (actor != null && (actor == target || target == null))
         {
             sequence
                 .Append(actor.transform.DOMove(actorFinishLoc, tweenDuration))
@@ -84,13 +82,13 @@ public class ActionUserViewer : MonoBehaviour
                         DefaultAll(actor.transform, null);
                 });
         }
-        else
+        else if(actor != null && target != null)
         {
             sequence
-                .Append(actor.transform.DOMove(actorFinishLoc, tweenDuration))
-                .Join(actor.transform.DORotate(Vector3.zero, tweenDuration))
-                .Join(target.transform.DOMove(targetFinishLoc, tweenDuration))
-                .Join(target.transform.DORotate(Vector3.zero, tweenDuration))
+                .Append(actor.transform.DOMove(actorFinishLoc, tweenDuration)).SetLink(actor)
+                .Join(actor.transform.DORotate(Vector3.zero, tweenDuration)).SetLink(actor)
+                .Join(target.transform.DOMove(targetFinishLoc, tweenDuration)).SetLink(target)
+                .Join(target.transform.DORotate(Vector3.zero, tweenDuration)).SetLink(target)
                 .JoinCallback(() =>
                 {
                     Transform actorTransform = actor != null ? actor.transform : null;

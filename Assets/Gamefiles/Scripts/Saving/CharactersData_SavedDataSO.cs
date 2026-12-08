@@ -3,7 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using UnityEngine.Scripting;
 
+[Preserve]
 [CreateAssetMenu(fileName = "Characters Saved Data", menuName = "ARPG/SO/SavedData/Characters")]
 public class CharactersData_SavedDataSO : SavedDataSO
 {
@@ -24,6 +26,7 @@ public class CharactersData_SavedDataSO : SavedDataSO
         AddCharacterFromConfigurations(currentCharacterConfigurations);
     }
 
+    [Preserve]
     [Serializable]
     public class CharacterData
     {
@@ -32,6 +35,7 @@ public class CharactersData_SavedDataSO : SavedDataSO
         [ReadOnly] public int level = 1;
         [ReadOnly] public bool equipped;
         [ReadOnly] public List<string> equippedActions;
+        [ReadOnly] public List<string> equippedEquipment;
         public int col, row;
 
         public CharacterConfig GetConfig(string characterName)
@@ -40,6 +44,7 @@ public class CharactersData_SavedDataSO : SavedDataSO
             if(get == null) Debug.LogError($"No character config found for {characterName}"); return get;
         }
     }
+
 
     [ReadOnly, SerializeField] public CharacterConfigurations currentCharacterConfigurations;
     public List<CharacterData> charactersData = new();

@@ -15,31 +15,852 @@ MonoBehaviour:
   occupantName: Hospitalar
   icon: {fileID: 21300000, guid: 80d570c0b4d0dee47911d1eecf134ba5, type: 3}
   prefab: {fileID: 1493016372842288641, guid: 65488a59614fca048bc8385f66bfeb12, type: 3}
-  currentLevel: 1
   maxHP: 10
-  maxArmor: 8
+  maxArmor: 5
   damage: 2
-  _maxEquippableActions: 3
+  _maxEquippableActions: 6
   equippedActions:
-  - {fileID: 11400000, guid: bd27536b08a340140af87d5ef1e54eb0, type: 2}
-  - {fileID: 11400000, guid: 86768059b9e4bad4ca66841b4a912691, type: 2}
-  - {fileID: 11400000, guid: 618276a262dcd0949894737a9e7fb973, type: 2}
-  AllAvaliableActions:
-  - {fileID: 11400000, guid: 618276a262dcd0949894737a9e7fb973, type: 2}
-  - {fileID: 11400000, guid: 1b434529582f0704fa4aae88ea0b7da0, type: 2}
-  - {fileID: 11400000, guid: 86768059b9e4bad4ca66841b4a912691, type: 2}
-  - {fileID: 11400000, guid: bd27536b08a340140af87d5ef1e54eb0, type: 2}
-  ForcedActions: []
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  allAvaliableActions:
+  - useActionSprite: {fileID: 21300000, guid: 0731f5e66c53c4d4a96a13fc47cca059, type: 3}
+    damagesTarg: 0
+    flashType: 2
+    useBloodVFX: 1
+    enemyHitWithVFX: 0
+    cfg: {fileID: 11400000, guid: 82f1e18b7d4b5db40993decc894e53cc, type: 2}
+  - useActionSprite: {fileID: 21300000, guid: 48b5244366450a14ca9020bd2d56bfb6, type: 3}
+    damagesTarg: 1
+    flashType: 1
+    useBloodVFX: 1
+    enemyHitWithVFX: 4
+    cfg: {fileID: 11400000, guid: 1f7c6f593d887f4448be43d111697093, type: 2}
+  - useActionSprite: {fileID: 21300000, guid: e4475b7014e989c46aa44b653ad37a9e, type: 3}
+    damagesTarg: 0
+    flashType: 2
+    useBloodVFX: 1
+    enemyHitWithVFX: 0
+    cfg: {fileID: 11400000, guid: 9f5296d7817a2d04782b6a4cc305f5ae, type: 2}
+  - useActionSprite: {fileID: 21300000, guid: f124afc100bad0444b663fe1831e90f4, type: 3}
+    damagesTarg: 0
+    flashType: 0
+    useBloodVFX: 1
+    enemyHitWithVFX: 0
+    cfg: {fileID: 11400000, guid: e19d46f0a16c01f4fab906de508de4e5, type: 2}
+  - useActionSprite: {fileID: 21300000, guid: e4475b7014e989c46aa44b653ad37a9e, type: 3}
+    damagesTarg: 0
+    flashType: 2
+    useBloodVFX: 1
+    enemyHitWithVFX: 0
+    cfg: {fileID: 11400000, guid: 940c027ebb617334a97ef686f9bd1c48, type: 2}
+  - useActionSprite: {fileID: 21300000, guid: 48b5244366450a14ca9020bd2d56bfb6, type: 3}
+    damagesTarg: 1
+    flashType: 1
+    useBloodVFX: 1
+    enemyHitWithVFX: 4
+    cfg: {fileID: 11400000, guid: ff26070bc9ac526499d7bf4d41f767bb, type: 2}
   specialEffects: []
-  maxAP: 666
+  allAvaliableActionNames:
+  - Auxilium
+  - Blessed Strike
+  - Cleansing Reflect
+  - I'll Take Your Place
+  - Holy Aura
+  - Surgical Precision
+  maxAP: 5
   maxHandSize: 6
-  portraitArtSelected: {fileID: 21300000, guid: 7aca4f7ed91b801428676ad243d95084, type: 3}
-  portraitArtUnselected: {fileID: 21300000, guid: 51c921c8282cc9d4988180591c8c0ed3, type: 3}
-  portraitArtSquareSelected: {fileID: 0}
-  portraitArtSquareUnselected: {fileID: 0}
-  portraitArtLocked: {fileID: 21300000, guid: 8d87717dec6f53440809836762472a7b, type: 3}
-  mainArt: {fileID: 21300000, guid: 80d570c0b4d0dee47911d1eecf134ba5, type: 3}
-  specialEffectName: 
+  portraitArt: {fileID: 21300000, guid: dc51acad1fdf6a74c8cdb61eab4e68fa, type: 3}
+  portraitArtSquare: {fileID: 21300000, guid: 06222c96a8c63e94283e4b1deada7c0d, type: 3}
+  portraitArtLocked: {fileID: 21300000, guid: d80f13d965d37c04cbf54dcd844ea6a1, type: 3}
+  mainArt: {fileID: 21300000, guid: 29a27469da76d854fb46dad82bf2144a, type: 3}
+  specialEffectName: SOLEMNITY
+  desc_tactics: "Hospitalar supports her allies from the backline, keeping her team
+    alive as long as she stays breathing. She has trouble targeting enemies at the
+    front. Her Blessed Strike damages the enemy from a far and heals herself for
+    a small amount, as well as granting her a stack of Solemnity. Her signature Auxilium
+    heals an ally, grants Resilient as well as Critical Available to them. Auxilium
+    consumes all stacks of Solemnity, its healing amount is increased for each Solemnity
+    stack she had. Hospitalar has Holy Aura to heal her entire team based on her
+    attack damage, and Cleansing Reflect to cleanse an ally from Mark and Deep Wound.
+    I\u2019ll Take Your Place will have her take damage for an ally, while giving
+    herself Armor, Critical Available and Solemnity. Surgical Precision deals more
+    damage to Marked targets, as well as a chance to Stun them. Combo those two together
+    and she ensures to Stun an enemy, as Surgical Precision is guaranteed to Stun
+    while she is Guarding. Be careful not to overuse her Guard due to her low Max
+    HP. "
+  desc_about: 'Hospitalar About Hospitalar About Hospitalar About Hospitalar About
+    Hospitalar About '
+  startingKitActions:
+  - {fileID: 11400000, guid: 1f7c6f593d887f4448be43d111697093, type: 2}
+  - {fileID: 11400000, guid: 940c027ebb617334a97ef686f9bd1c48, type: 2}
+  equippedEquipments: []
+  levelData:
+  - Rewards: []
+    MaterialRequirements: []
+    statDeltas:
+      level: 0
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 4
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 1
+      deltas:
+        health: 0
+        ap: 0
+        damage: 1
+        armor: 0
+        handSize: 0
+  - Rewards:
+    - amount: 1
+      item: {fileID: 11400000, guid: ff26070bc9ac526499d7bf4d41f767bb, type: 2}
+    MaterialRequirements:
+    - amount: 7
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 2
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 1
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 11
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 3
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 17
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 4
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 1
+        handSize: 0
+  - Rewards:
+    - amount: 1
+      item: {fileID: 11400000, guid: 82f1e18b7d4b5db40993decc894e53cc, type: 2}
+    MaterialRequirements:
+    - amount: 26
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    - amount: 5
+      item: {fileID: 11400000, guid: 1f2c97ce89752bf4bab794fdcfa4d9c2, type: 2}
+    statDeltas:
+      level: 5
+      deltas:
+        health: 1
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 36
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 6
+      deltas:
+        health: 1
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 48
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 7
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 62
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 8
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 1
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 78
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 9
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards:
+    - amount: 1
+      item: {fileID: 11400000, guid: e19d46f0a16c01f4fab906de508de4e5, type: 2}
+    MaterialRequirements:
+    - amount: 96
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    - amount: 9
+      item: {fileID: 11400000, guid: 1f2c97ce89752bf4bab794fdcfa4d9c2, type: 2}
+    statDeltas:
+      level: 10
+      deltas:
+        health: 0
+        ap: 0
+        damage: 1
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 116
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 11
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 1
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 138
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 12
+      deltas:
+        health: 0
+        ap: 0
+        damage: 1
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 162
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 13
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 188
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 14
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards:
+    - amount: 1
+      item: {fileID: 11400000, guid: 9f5296d7817a2d04782b6a4cc305f5ae, type: 2}
+    MaterialRequirements:
+    - amount: 217
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    - amount: 12
+      item: {fileID: 11400000, guid: 1f2c97ce89752bf4bab794fdcfa4d9c2, type: 2}
+    statDeltas:
+      level: 15
+      deltas:
+        health: 1
+        ap: 0
+        damage: 0
+        armor: 1
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 247
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 16
+      deltas:
+        health: 0
+        ap: 0
+        damage: 1
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 280
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 17
+      deltas:
+        health: 1
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 315
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 18
+      deltas:
+        health: 0
+        ap: 0
+        damage: 1
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 352
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 19
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 392
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    - amount: 17
+      item: {fileID: 11400000, guid: 1f2c97ce89752bf4bab794fdcfa4d9c2, type: 2}
+    statDeltas:
+      level: 20
+      deltas:
+        health: 1
+        ap: 0
+        damage: 0
+        armor: 1
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 433
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 21
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 477
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 22
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 524
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 23
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 572
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 24
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 624
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    - amount: 21
+      item: {fileID: 11400000, guid: 1f2c97ce89752bf4bab794fdcfa4d9c2, type: 2}
+    statDeltas:
+      level: 25
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 677
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 26
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 733
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 27
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 792
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 28
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 852
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 29
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 916
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    - amount: 25
+      item: {fileID: 11400000, guid: 1f2c97ce89752bf4bab794fdcfa4d9c2, type: 2}
+    statDeltas:
+      level: 30
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 978
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 31
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 1036
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 32
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 1089
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 33
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 1139
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 34
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 1184
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    - amount: 29
+      item: {fileID: 11400000, guid: 1f2c97ce89752bf4bab794fdcfa4d9c2, type: 2}
+    statDeltas:
+      level: 35
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 1225
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 36
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 1263
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 37
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 1297
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 38
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 1327
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 39
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 1355
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    - amount: 33
+      item: {fileID: 11400000, guid: 1f2c97ce89752bf4bab794fdcfa4d9c2, type: 2}
+    statDeltas:
+      level: 40
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 1379
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 41
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 1401
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 42
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 1420
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 43
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 1436
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 44
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 1450
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    - amount: 38
+      item: {fileID: 11400000, guid: 1f2c97ce89752bf4bab794fdcfa4d9c2, type: 2}
+    statDeltas:
+      level: 45
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 1462
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 46
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 1472
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 47
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 1480
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 48
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 1487
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 49
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 1492
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    - amount: 42
+      item: {fileID: 11400000, guid: 1f2c97ce89752bf4bab794fdcfa4d9c2, type: 2}
+    statDeltas:
+      level: 50
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 1496
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 51
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 1498
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 52
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 1500
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 53
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 1501
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 54
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 1501
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    - amount: 46
+      item: {fileID: 11400000, guid: 1f2c97ce89752bf4bab794fdcfa4d9c2, type: 2}
+    statDeltas:
+      level: 55
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 1501
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 56
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 1501
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 57
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 1500
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 58
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 1500
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    statDeltas:
+      level: 59
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
+  - Rewards: []
+    MaterialRequirements:
+    - amount: 1500
+      item: {fileID: 11400000, guid: fc4121384427b0a4a884036676f2b0d0, type: 2}
+    - amount: 50
+      item: {fileID: 11400000, guid: 1f2c97ce89752bf4bab794fdcfa4d9c2, type: 2}
+    statDeltas:
+      level: 60
+      deltas:
+        health: 0
+        ap: 0
+        damage: 0
+        armor: 0
+        handSize: 0
   references:
     version: 2
     RefIds: []

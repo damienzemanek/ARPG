@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9cbabeae1a39497386ffc9b91d77e364, type: 3}
+  m_Name: EQ_ SinisterTome
+  m_EditorClassIdentifier: Assembly-CSharp::EquipmentConfig
+  itemData:
+    itemName: Sinister Tome
+    amount: 0
+  itemType: 2
+  description: Test Desc_Test Desc_Test Desc_Test Desc_Test Desc_Test Desc_
+  icon: {fileID: 21300000, guid: f7f0f5222e42b1d4aa4b7194ebc1d0fe, type: 3}
+  squareIcon: {fileID: 21300000, guid: f7f0f5222e42b1d4aa4b7194ebc1d0fe, type: 3}
+  equipmentEffect:
+    addOccurance: 0
+    defaultEffectStrategyValues:
+      rid: 1565592572468920475
+  references:
+    version: 2
+    RefIds:
+    - rid: 1565592572468920475
+      type: {class: EE_SinisterTome, ns: , asm: Assembly-CSharp}
+      data:
+        ctx:
+          stackCtxs:
+          - instanceEffectTime: 0
+            stacks: 0
+            setStacksDirectly: 0

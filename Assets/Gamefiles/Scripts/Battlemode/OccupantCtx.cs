@@ -3,20 +3,16 @@
  using System;
  using System.Collections.Generic;
  using System.Linq;
+ using EMILtools.Extensions;
  using Sirenix.OdinInspector;
  using UnityEngine;
  using static BattleTracker;
+ using static GridWorld.BattlefieldSection;
 
  public abstract class OccupantCtx
     {
-        public GameObject obj;
+        public OccupantObject occObject;
         BattlerDisplayGenerator _battlerDisplayGenerator;
-        public BattlerDisplayGenerator battlerDisplayGenerator {
-            get
-            {
-                if(_battlerDisplayGenerator == null) _battlerDisplayGenerator = obj.GetComponent<BattlerDisplayGenerator>();
-                return _battlerDisplayGenerator;
-            } }
         
         public abstract OccupantCfg cfg { get; set; }
         public BattleTile newTilePosition = null;
@@ -32,7 +28,6 @@
         public int maxArmor;
         public int currentArmor;
         public int currentDMG;
-        public int currentConstitution => currentHp + currentArmor;
         public List<BattlemodeActionConfig> exhuastedActionCfgs = new();
         [SerializeReference] public List<BattlemodeEffectStrategyInstance> currentEffects = new();
         [SerializeReference] public List<BattlemodeEffectStrategyInstance> specialEffects = new();
@@ -44,8 +39,6 @@
             cfg = config;
             maxHp = config.maxHP;
             maxArmor = config.maxArmor;
-            
-            // Future: Save current health for next battles in expiditions
             currentHp = maxHp;
             currentArmor = maxArmor;
             
@@ -61,9 +54,10 @@
         {
             attackersActionCtx.status = BattlemodeActionCtx.Status.BeingHit;
             
+            
+            // this code prepars the effect lists
             List<BattlemodeEffectStrategyInstance> effectsToAddBeforeResolve = null;
             List<BattlemodeEffectStrategyInstance> effectsToAddAfterResolve = null;
-            
             if(queuedActorAction.actionCtx == null) Debug.LogError("[TARGET] No action context to be targeted with.");
             Debug.Log("[HIT] Amount of effects to apply: " + queuedActorAction.actionCtx.cfg.effectsToApplyToTarget.Count);
             foreach (var effectToApply in queuedActorAction.actionCtx.cfg.effectsToApplyToTarget)
@@ -83,17 +77,77 @@
                     Debug.Log("[HIT] Queuing Adding AfterAction effect: " + newEffectCtx.GetType().Name);
                 }
                 else Debug.LogError("[HIT] Unknown AddOccurance: " + effectToApply.addOccurance);
-
             }
-            
-            
+
             TargetResolveBeforeHitEffects(attackersActionCtx, effectsToAddBeforeResolve);
+            
+            // Retargetting
+            if (attackersActionCtx.retarget)
+            {
+                // Re - Attack w/ retargetted Tile
+                attackersActionCtx.retarget = false;
+                (attackersActionCtx.targetedTile.occupantCtx as BattlerOccupantCtx)
+                    .ActedUponByAction(queuedActorAction, attackersActionCtx);
+                
+                return;
+            }
+
+            if (!queuedActorAction.actionCtx.multiAttackAlreadyAnimated)
+            {
+                // Sprite getting
+                var specificCfg = ((BattlerConfig)queuedActorAction.actingOccupantCtx.cfg)
+                    .GetSpecificActionCfg(queuedActorAction
+                        .actionCtx.cfg);
+                queuedActorAction.actorTile.GetSpriteRenderers(specificCfg?.useActionSprite,
+                    out queuedActorAction.actionCtx.idleSpriteRenderer, 
+                    out queuedActorAction.actionCtx.spriteRenderer);
+                
+                // target hit vfx
+                if (specificCfg != null)
+                {
+                    if(specificCfg.damagesTarg)
+                        queuedActorAction.actionCtx.targetedTile.occupantCtx?.occObject.Get<VFXShower>().ShowHitVFX(specificCfg.enemyHitWithVFX,  queuedActorAction.actingOccupantCtx is CharacterOccupantCtx);
+                    queuedActorAction.actionCtx.targetedTile.occupantCtx?.occObject.flasher.Flash(specificCfg.flashType);
+                }
+                
+                // Pre Movement Calculations
+                queuedActorAction.actionCtx.targetMovement = new();
+                var preventedTargetMovementSection = queuedActorAction.actionCtx.targetedTile.occupantCtx is CharacterOccupantCtx ? Right : Left;
+                queuedActorAction.actionCtx.targetMoves = BattleTracker.Instance.DoesPrepareMovement(queuedActorAction.actionCtx.targetedTile, preventedTargetMovementSection, queuedActorAction.actionCtx.targetMovementCfgInstanced, queuedActorAction.actionCtx.targetMovement);   
+                
+                // Pre Movement Animations Location Destinations
+                queuedActorAction.actionCtx.targetFinalPos = queuedActorAction.actionCtx.targetedTile.worldOccupantSpawnPos;
+                if (queuedActorAction.actionCtx.targetMoves) queuedActorAction.actionCtx.targetFinalPos = queuedActorAction.actionCtx.targetMovement.newPath[^1].tile.worldOccupantSpawnPos;
+                
+                // Movement Animations
+                if (queuedActorAction.actionCtx.cfg.useActionAnim)
+                {
+                    attackersActionCtx.spriteRenderer.gameObject.SetActive(true);
+                    attackersActionCtx.idleSpriteRenderer.gameObject.SetActive(false);
+                    BattleTracker.Instance.StartCoroutine(BattleTracker.Instance.C_FadeInActionViewer(
+                        queuedActorAction.actingOccupantCtx.occObject.gameObject,
+                        queuedActorAction.actionCtx.targetedTile.occupantCtx.occObject.gameObject,
+                        queuedActorAction.actingOccupantCtx is CharacterOccupantCtx));
+                }
+            }
+
             MutateValues(attackersActionCtx);
             TargetResolveAfterHitEffects(attackersActionCtx, effectsToAddAfterResolve);
             TargetAddAdditionalEffects(attackersActionCtx);
             
-            // Removing marked for removal, Only removes status effects, not special effects
+            // target effect removals
             currentEffects.RemoveAll(e => e.stacksTotal <= 0);
+            
+            // actor effect removals
+            queuedActorAction.actingOccupantCtx.currentEffects.RemoveAll(effect => effect.stacksTotal <= 0);
+        
+            if(queuedActorAction.actionCtx.cfg.actionQualifier.HasFlag(BattlemodeActionConfig.ActionQualifier.UnExhuastAll))
+                queuedActorAction.actingOccupantCtx.exhuastedActionCfgs.Clear();
+            
+            if (queuedActorAction.actionCtx.cfg.actionQualifier.HasFlag(BattlemodeActionConfig.ActionQualifier.Exhuast))
+                queuedActorAction.actingOccupantCtx.exhuastedActionCfgs.Add(queuedActorAction.actionCtx.cfg);
+
+            queuedActorAction.actionCtx.multiAttackAlreadyAnimated = true;
         }
         
 
@@ -220,6 +274,7 @@
             
             effectsToAddToActorAfterActing = new List<BattlemodeEffectStrategyInstance>();
             
+            // pul in the effects from the cfg
             foreach(var effectCfg in queuedActionCtx.actionCtx.cfg.effectsToApplyToSelf)
                 if (effectCfg.addOccurance == BattlemodeEffectConfigInstance.AddOccurance.AfterAction)
                 {
@@ -237,6 +292,7 @@
                 }
             
             
+            // actualyy= add the effect
             if (effectsToAddToActorAfterActing != null)
                 foreach (var addEffect in effectsToAddToActorAfterActing)
                 {
@@ -247,8 +303,10 @@
                         continue;
                     }
                     queuedActionCtx.actingOccupantCtx.currentEffects.Add(addEffect);
+                    addEffect.ResolveEffectWhenAddedAfterAction(queuedActionCtx.actingOccupantCtx, queuedActionCtx.actionCtx);
                 }
         
+            // actually add the sp effect
             if (specialEffectsToAddToActorAfterActing != null)
             {
                 Debug.Log("[ACTOR] Adding Special Effects: " + specialEffectsToAddToActorAfterActing.Count);
@@ -262,6 +320,7 @@
                         continue;
                     }
                     queuedActionCtx.actingOccupantCtx.specialEffects.Add(addSpEffect);
+                    addSpEffect.ResolveEffectWhenAddedAfterAction(queuedActionCtx.actingOccupantCtx, queuedActionCtx.actionCtx);
                 }
             }
         }
@@ -299,7 +358,18 @@
             List<BattlemodeEffectStrategyInstance> effectsToAddBeforeResolve)
         {
             var occupantCtx = this;
+            
+            // before hit by action ------------
+            // Resolve Effects that resolve before mutation
+            foreach (var effect in currentEffects)
+                effect.TargetResolveEffectBeforeHitByActionRetargetCapable(occupantCtx, battleActionCtx);
+            
+            // Resolve SP Effects that resolve before mutation
+            foreach (var spEffect in specialEffects)
+                spEffect.TargetResolveEffectBeforeHitByActionRetargetCapable(occupantCtx, battleActionCtx);
 
+            if (battleActionCtx.retarget) return;
+            
             // Adding effects before resolve
             if (effectsToAddBeforeResolve != null)
                 foreach (var effectToAdd in effectsToAddBeforeResolve)
@@ -308,8 +378,12 @@
                         occupantCtx.MutateStacksToAlreadyExistingEffect(effectToAdd);
                     else 
                         occupantCtx.currentEffects.Add(effectToAdd);
+                    
+                    effectToAdd.ResolveEffectWhenAddedBeforeAction(occupantCtx, battleActionCtx);
                 }
             
+            
+            // before hit by action ------------
             // Resolve Effects that resolve before mutation
             foreach (var effect in currentEffects)
                 effect.TargetResolveEffectBeforeHitByAction(occupantCtx, battleActionCtx);
@@ -318,7 +392,8 @@
             foreach (var spEffect in specialEffects)
                 spEffect.TargetResolveEffectBeforeHitByAction(occupantCtx, battleActionCtx);
         }
-
+        
+        
         void TargetResolveAfterHitEffects(
             BattlemodeActionCtx battleActionCtx, 
             List<BattlemodeEffectStrategyInstance> effectsToAddAfterResolve)
@@ -362,10 +437,14 @@
                             occupantCtx.MutateStacksToAlreadyExistingEffect(effectToAdd);
                             Debug.Log("[HIT] Special Effect already exists, Mutated:" + effectToAdd.GetType().Name);
                         }
+                        
                     }
+                    effectToAdd.ResolveEffectWhenAddedAfterAction(occupantCtx, battleActionCtx);
                 }
             }
         }
+        
+        
         
         public void TargetAddAdditionalEffects(BattlemodeActionCtx actionCtx)
         {
@@ -394,7 +473,7 @@
         
         #endregion
         
-        
+
         
         void MutateValues(BattlemodeActionCtx ctx)
         {
@@ -451,7 +530,7 @@
             var amount = dmg > 0 ? dmg :
                             heal > 0 ? heal :
                             armor > 0 ? armor : 0;
-            battlerDisplayGenerator.GenerateNumberDisplay(amount, ctx.critHit, ctx.cfg.actionIdentifier);    
+            occObject.battlerDisplayGenerator.GenerateNumberDisplay(amount, ctx.critHit, ctx.cfg.actionIdentifier);    
 
             // Apply healing and clamp to max HP
             currentHp += heal;
@@ -507,9 +586,21 @@
         public CharacterOccupantCtx(CharacterConfig config) : base(config)
         {
             _config = config;
-            maxHandSize = config.maxHandSize;
-            maxAP = config.maxAP;
-            currentAP = maxAP;
+            
+            var charsData = SaverService.Instance.GetData<CharactersData_SavedDataSO>(out _);
+            var myCharsData = charsData.currentCharacterConfigurations.characterConfigs[config.occupantName];
+            var curLvl = charsData.GetCharacterData(config.occupantName).level;
+            myCharsData.GetStats(curLvl, out var stats);
+            
+            maxArmor = stats.armor;
+            currentArmor = stats.armor;
+            currentDMG = stats.damage;
+            maxAP = stats.ap;
+            currentAP = stats.ap;
+            
+            // TODO: Future: Save current health for next battles in expiditions
+            maxHp = stats.health;
+            currentHp = stats.health;
         }
     }
     

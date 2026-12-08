@@ -50,10 +50,8 @@ public class BattleTile : MonoBehaviour
     [BoxGroup("Transient State")] [ShowInInspector] public OccupantCtx occupantCtx;
     
     [BoxGroup("Settings")] public Vector3 occupantSpawnOffset = new Vector3(3.5f, 0, -3.5f);
-    [BoxGroup("Settings")] public float maxHPBarScale = 3.5f;
 
     [BoxGroup("References")] [Required] public GameObject display;
-    [BoxGroup("References")] [Required] public GameObject hpBar;
     [BoxGroup("References")] [Required] public GameObject display_AP;
     [BoxGroup("References")] [Required] public GameObject display_Armor;
     [BoxGroup("References")] [Required] public TextMeshPro lblTxt_ApOrIntention;
@@ -68,7 +66,10 @@ public class BattleTile : MonoBehaviour
     [BoxGroup("References")] [Required] public GameObject hover;
     [BoxGroup("References")] [Required] public GameObject selected;
     [BoxGroup("References")] [Required] public GameObject inRange;
+    [BoxGroup("References")] [Required] public Alerter tileAlerter;
+    [BoxGroup("References")] [Required] public SliderWorld hpSlider;
 
+    
     [BoxGroup("References")] [Required] public Sprite actionIdentifier_Move;
     [BoxGroup("References")] [Required] public Sprite actionIdentifier_Attack;
     [BoxGroup("References")] [Required] public Sprite actionIdentifier_AttackBuff;
@@ -114,6 +115,22 @@ public class BattleTile : MonoBehaviour
 
         Spawn(occupantCfg);
         display_AP.SetActive(occupantCfg is BattlerConfig);
+        var boo = occupantCtx.occObject.Get<BattlerOccupantObject>();
+        boo.SetAllActionSpritesToFalse();
+        boo.spriteRenderer.gameObject.SetActive(true);
+        
+    }
+
+    public void GetSpriteRenderers(Sprite action,
+        out SpriteRenderer idleSprRenderer, out SpriteRenderer actionSprRenderer)
+    {
+        idleSprRenderer = null;
+        actionSprRenderer = null;
+        if (action == null) return;
+        if (occupantCtx == null) return;
+        var boo = occupantCtx.occObject.Get<BattlerOccupantObject>();
+        idleSprRenderer = boo.spriteRenderer;
+        actionSprRenderer = boo.actionSprites[action];
     }
 
     public void Clear()
@@ -127,7 +144,7 @@ public class BattleTile : MonoBehaviour
         alreadySelected = false;
         tileCanBeSelectedOveride = false;
         display.SetActive(occupantCtx != null);
-        occupantCtx?.obj.Get<BattlerOccupantObject>().SetSpriteColor(SpriteColorType.Regular);
+        occupantCtx?.occObject.Get<BattlerOccupantObject>().SetSpriteColor(SpriteColorType.Regular);
     }
     
     public void HideDisplay() => display.SetActive(false);
@@ -138,7 +155,7 @@ public class BattleTile : MonoBehaviour
         DefaultOrContestedSetActive(false);
         contested.SetActive(false);
         unselectable = true;
-        occupantCtx?.obj.Get<BattlerOccupantObject>().SetSpriteColor(SpriteColorType.Faded);
+        occupantCtx?.occObject.Get<BattlerOccupantObject>().SetSpriteColor(SpriteColorType.Faded);
     }
     
     public void SetUnselectable(bool v) => unselectable = v;
@@ -229,16 +246,14 @@ public class BattleTile : MonoBehaviour
 
     public void SetHealth(int current, float max)
     {
-        var frac = (current / max);
-        Vector3 prev = hpBar.transform.localScale;
-        hpBar.transform.localScale = new Vector3(frac * maxHPBarScale, prev.y, prev.z);
+        var frac = max > 0 
+            ? Mathf.Clamp01(current / max) 
+            : 0;     
         txt_remainingHP.text = "" + current.ToString();
-        if (current <= 0)
-        {
-            hpBar.transform.localScale = new Vector3(0, prev.y, prev.z);
-            txt_remainingHP.text = "0";
-            TestKill();
-        }
+        hpSlider.SetSlider(frac);
+        if (current > 0) return;
+        txt_remainingHP.text = "0";
+        TestKill();
     }
 
     public void SetArmor(int current)
@@ -272,13 +287,13 @@ public class BattleTile : MonoBehaviour
         Debug.Log($"{occupantCtx.cfg.name}'s tile: Set intentions amount to " + intentions);
     }
     
-    public void DisplayIntentionToBattleTile(int intentionIndex, ActionIdentifier actionIdentifier)
+    public void DisplayIntentionToBattleTile(int intentionIndex, ActionIdentifier actionIdentifier, bool animateTween)
     {
         Debug.Log("[BattleTile: Opponent] Setting Intention: " + actionIdentifier + " at " + intentionIndex + " row size is [" + intentionsGrid.GetRow(0).rowPositions.Count + "]");
         var rowPos = intentionsGrid.GetRow(0).rowPositions;
         if (intentionIndex < 0 || intentionIndex >= rowPos.Count) return;
         var spriteRenderer = rowPos[intentionIndex].created.Get<SpriteRenderer>();
-        spriteRenderer.sprite = actionIdentifier switch
+        var newSpr = actionIdentifier switch
         {
             ActionIdentifier.Move => actionIdentifier_Move,
             ActionIdentifier.Attack => actionIdentifier_Attack,
@@ -297,17 +312,19 @@ public class BattleTile : MonoBehaviour
             ActionIdentifier.ArmorBuff => actionIdentifier_ArmorBuff,
             ActionIdentifier.ArmorDebuff => actionIdentifier_ArmorDebuff,
             ActionIdentifier.ArmorMove => actionIdentifier_ArmorMove,
-            _ => intentionsGrid.GetRow(0).rowPositions[intentionIndex].created.Get<SpriteRenderer>().sprite
+            _ => throw new NotImplementedException("ActionIdentifier not implemented")
         };
+        spriteRenderer.sprite = newSpr;
+        if(animateTween) spriteRenderer.Get<WorldTweener>().PlaySequence(0.5f);
     }
 
-    public void TryDisplayIntentions()
+    public void TryDisplayIntentions(bool tweenAnimate)
     {
         if (occupantCtx is not EnemyOccupantCtx eoc)
         {
             if (occupantCtx is CharacterOccupantCtx coc)
             {
-                lblTxt_ApOrIntention.text = "AP";
+                lblTxt_ApOrIntention.text = "CURRENT AP";
                 txt_AP.text = coc.currentAP.ToString();
             }
             RegenerateAndDisplayGrid(0);
@@ -315,14 +332,16 @@ public class BattleTile : MonoBehaviour
         }
         int amountOfActualActions = eoc.queuedActions.Count;
         RegenerateAndDisplayGrid(amountOfActualActions);
-        lblTxt_ApOrIntention.text = "IN";
-        txt_AP.text = (eoc.queuedActions.Count - eoc.currentIntentUsageCtx.removedIntentions).ToString();
+        lblTxt_ApOrIntention.text = "INTENTIONS";
+        var intentionsAmount = (eoc.queuedActions.Count - eoc.currentIntentUsageCtx.removedIntentions);
+        if (intentionsAmount < 0) intentionsAmount = 0;
+        txt_AP.text = intentionsAmount.ToString();
         
         // For each intention
         for (int intentionsIndex = 0; intentionsIndex < amountOfActualActions; intentionsIndex++)
         {
             var actionIdentifier = eoc.queuedActions.ElementAt(intentionsIndex).actionCtx.cfg.actionIdentifier;
-            DisplayIntentionToBattleTile(intentionsIndex, actionIdentifier);
+            DisplayIntentionToBattleTile(intentionsIndex, actionIdentifier, tweenAnimate);
         }
     }
     
@@ -339,11 +358,10 @@ public class BattleTile : MonoBehaviour
             return;
         }
 
-        occupantCtx.obj = Instantiate(
-            config.prefab,
-            transform.position + occupantSpawnOffset,
-            Quaternion.identity);
-        occupantCtx.obj.name = config.name;
+        occupantCtx.occObject = Instantiate(
+            config.prefab, transform.position + occupantSpawnOffset, Quaternion.identity)
+            .Get<OccupantObject>();
+        occupantCtx.occObject.name = config.name;
         display.SetActive(true);
         UpdateTransientStats();
         Debug.Log("Spawned " + config.name + " at [" + col + ", " + row + "]");
@@ -396,10 +414,10 @@ public class BattleTile : MonoBehaviour
     public void ResetTileOccupancy(bool destroy)
     {
         display.SetActive(false);
-        if (occupantCtx.obj != null)
+        if (occupantCtx.occObject != null)
         {
-            if (destroy && Application.isPlaying) Destroy(occupantCtx.obj);
-            else if (destroy) DestroyImmediate(occupantCtx.obj);
+            if (destroy && Application.isPlaying) Destroy(occupantCtx.occObject.gameObject);
+            else if (destroy) DestroyImmediate(occupantCtx.occObject.gameObject);
         }
         occupantCtx = null;
         Debug.Assert(occupantCtx == null, "OccupantCtx should be null after destroying");
@@ -417,12 +435,12 @@ public class BattleTile : MonoBehaviour
             { Debug.LogError($"Previous tile [{previousTile.col} , {previousTile.row}] does not have an occupant"); return; }
         occupantCtx = previousTile.occupantCtx;
         occupantCtx.newTilePosition = this;
-        previousTile.occupantCtx.obj.transform.position = transform.position + occupantSpawnOffset;
+        previousTile.occupantCtx.occObject.transform.position = transform.position + occupantSpawnOffset;
         Clear();
         display.SetActive(true);
         previousTile.ResetTileOccupancy(false);
         grid.UpdateGrid();
-        TryDisplayIntentions();
+        TryDisplayIntentions(false);
         if(occupantCtx != null && occupantCtx.cfg != null)
             Debug.Log($"Transferred occupant [{occupantCtx.cfg.occupantName}] from " + previousTile.col + ", " + previousTile.row + " to " + col + ", " + row);
     }
@@ -442,15 +460,15 @@ public class BattleTile : MonoBehaviour
         occupantCtx.newTilePosition = this;
         previousTile.occupantCtx.newTilePosition = previousTile;
 
-        occupantCtx.obj.transform.position = transform.position + occupantSpawnOffset;
-        previousTile.occupantCtx.obj.transform.position = previousTile.transform.position + previousTile.occupantSpawnOffset;
+        occupantCtx.occObject.transform.position = transform.position + occupantSpawnOffset;
+        previousTile.occupantCtx.occObject.transform.position = previousTile.transform.position + previousTile.occupantSpawnOffset;
         
         Clear();
         previousTile.Clear();
         grid.UpdateGrid();
         
-        previousTile.TryDisplayIntentions();
-        TryDisplayIntentions();
+        previousTile.TryDisplayIntentions(false);
+        TryDisplayIntentions(false);
 
         Debug.Log($"Swapped occupants between [{col}, {row}] and [{previousTile.col}, {previousTile.row}]");
     }

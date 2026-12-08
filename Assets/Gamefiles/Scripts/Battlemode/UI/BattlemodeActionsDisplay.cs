@@ -76,6 +76,8 @@ public class BattlemodeActionsDisplay : MonoBehaviour
     [BoxGroup("BattleInfo: Info")] [Required] public TextMeshProUGUI txt_CharacterArmorNum;
     [BoxGroup("BattleInfo: Info")] [Required] public TextMeshProUGUI txt_CharacterMaxArmorNum;
     [BoxGroup("BattleInfo: Info")] [Required] public TextMeshProUGUI txt_CharacterDmgNum;
+    [BoxGroup("BattleInfo: Info")] [Required] public GameObject displ_Equipment;
+
     
     [BoxGroup("BattleInfo: Action")] [Required] public TextMeshProUGUI txt_ActionName;
     [BoxGroup("BattleInfo: Action")] [Required] public TextMeshProUGUI txt_PlayerAPnum;
@@ -85,7 +87,7 @@ public class BattlemodeActionsDisplay : MonoBehaviour
     // Future: Button For Disabling Attacks
     [BoxGroup("BattleInfo: Enemy")] [Required] public TextMeshProUGUI txt_EnemyActionIntentionsNum;
     [BoxGroup("BattleInfo: Enemy")] [Required] public TextMeshProUGUI txt_EnemyPredictedsNum;
-    [BoxGroup("BattleInfo: Enemy")] [Required] public GameObject displ_IntentionsVLG;
+    [FormerlySerializedAs("displ_IntentionsVLG")] [BoxGroup("BattleInfo: Enemy")] [Required] public GameObject displ_Intentions;
     [BoxGroup("BattleInfo: Enemy")] [Required] public GameObject displ_IntentionsNumGO;
     [BoxGroup("BattleInfo: Enemy")] [Required] public GameObject displ_PredictedNumGO;
     [BoxGroup("BattleInfo: Enemy")] [Required] public EnemyIntentions enemyIntentions;
@@ -242,7 +244,9 @@ public class BattlemodeActionsDisplay : MonoBehaviour
 
         // Info
         txt_CharacterName.text = battlerConfig.occupantName;
-        txt_CharacterLevel.text = string.Format(k_LevelFormat, battlerConfig.currentLevel);
+        txt_CharacterLevel.text = battlerConfig is EnemyConfig
+            ? string.Format(k_LevelFormat, SessionData.Instance.currentBattleConfig.GetLevelOfEnemy(battlerConfig.occupantName))
+            : string.Format(k_LevelFormat, SaverService.Instance.GetData<CharactersData_SavedDataSO>(out _).GetCharacterData(battlerConfig.occupantName).level);
         txt_CharacterDmgNum.text = battlerConfig.damage.ToString();
         if (tile.occupantCtx is CharacterOccupantCtx characterCtx)
         {
@@ -257,7 +261,8 @@ public class BattlemodeActionsDisplay : MonoBehaviour
             characterCtx.PreResolveBeforeActingEffectsPlayer(actionSlots);
             ShowCurrentStatusEffectsFromOccupantCtx(characterCtx);
             
-            displ_IntentionsVLG.SetActive(false);
+            displ_Intentions.SetActive(false);
+            displ_Equipment.SetActive(true);
             displ_IntentionsNumGO.SetActive(false);
             displ_PredictedNumGO.SetActive(false);
             moveAction.gameObject.SetActive(true);
@@ -277,7 +282,8 @@ public class BattlemodeActionsDisplay : MonoBehaviour
             enemyIntentions.HideUnpredictedIntentions(enemyOccupantCtx.currentIntentUsageCtx.intentionsAmount, enemyOccupantCtx.currentPredicteds);
             txt_EnemyActionIntentionsNum.text = enemyOccupantCtx.currentIntentUsageCtx.intentionsAmount.ToString();
             txt_EnemyPredictedsNum.text = enemyOccupantCtx.currentPredicteds.ToString();
-            displ_IntentionsVLG.SetActive(true);
+            displ_Intentions.SetActive(true);
+            displ_Equipment.SetActive(false);
             displ_IntentionsNumGO.SetActive(true);
             displ_PredictedNumGO.SetActive(true);
             moveAction.gameObject.SetActive(false);
@@ -298,6 +304,9 @@ public class BattlemodeActionsDisplay : MonoBehaviour
         // Recently Selected Action Setup
         if(firstAction != null && firstAction.actionCtx != null)
             ShowAction(tile, firstAction);
+        
+        combatDisplayRect.RefreshLayoutGroupsImmediateAndRecursive();
+        
     }
 
     void ClearExhuastedActionSlots()
@@ -309,6 +318,7 @@ public class BattlemodeActionsDisplay : MonoBehaviour
 
     public void ShowAction(BattleTile tile, BattlemodeAction actionSlot)
     {
+
         var actionCtx = actionSlot.actionCtx;
         if (actionCtx == null) { Debug.Log("No action context provided"); return; }
         
@@ -321,18 +331,12 @@ public class BattlemodeActionsDisplay : MonoBehaviour
 
         txt_ActionName.text = actionCtx.cfg.actionName;
         
-        // Note: Targeting Details before effects
-        // hardocoding this avoiding desctruction bc o well need to just ge it working
-        foreach (var child in parent_roleTargetInfo.Children())
-        {
-            child.gameObject.SetActive(false);
-            Destroy(child);
-        }
-        
-        CreateRoleTargetInfoAndDetails();
-        
         ShowEffects(actionCtx?.cfg);
         currentlySelectedAction = actionCtx;
+ 
+        // hardocoding this avoiding desctruction bc o well need to just ge it working
+        foreach (var child in parent_roleTargetInfo.Children()) Destroy(child);
+        CreateRoleTargetInfoAndDetails();
         
         
         CheckRangeMutation(actionCtx, tile, actionSlot, 
@@ -358,17 +362,13 @@ public class BattlemodeActionsDisplay : MonoBehaviour
         }
         
         combatDisplayRect.RefreshLayoutGroupsImmediateAndRecursive();
+ 
+
+        //actionInfoRect.RefreshLayoutGroupsImmediateAndRecursive();
 
         void CreateRoleTargetInfoAndDetails()
         {
             var newRoleTargetInfo = Instantiate(pr_vlg_roleTargetInfo, parent_roleTargetInfo);
-            foreach (var targInfoChild in newRoleTargetInfo.transform.Children())
-            {
-                if (newRoleTargetInfo.transform.GetChild(0).gameObject == targInfoChild) continue;
-                targInfoChild.gameObject.SetActive(false);
-                Destroy(targInfoChild.gameObject);
-            }
-            
             var stringTargetingDetails = actionCtx.cfg.GetTargetDetails();
             foreach (var targDetail in stringTargetingDetails)
             {
@@ -381,13 +381,6 @@ public class BattlemodeActionsDisplay : MonoBehaviour
             var stringSelfDetails = actionCtx.cfg.GetSelfDetails();
             if(stringSelfDetails.Count == 0) return;
             var newSelfInfo = Instantiate(pr_vlg_roleTargetInfo, parent_roleTargetInfo);
-            foreach (var selfInfoChild in newSelfInfo.transform.Children())
-            {
-                if(newSelfInfo.transform.GetChild(0).gameObject == selfInfoChild) continue;
-                selfInfoChild.gameObject.SetActive(false);
-                Destroy(selfInfoChild.gameObject);
-            }
-            
             foreach (var selfDetail in stringSelfDetails)
             {
                 var newSelfDetail = Instantiate(pr_hlg_infoDetail, newSelfInfo.transform);
@@ -395,6 +388,7 @@ public class BattlemodeActionsDisplay : MonoBehaviour
             }
             newSelfInfo.Get<BattlemodeRoleTargetInfo>().SetRoleName("Self:");
             
+            combatDisplayRect.RefreshLayoutGroupsImmediateAndRecursive();
         }
     }
 
@@ -404,13 +398,21 @@ public class BattlemodeActionsDisplay : MonoBehaviour
     {
         bool inRange = BattleTracker.Instance.IsInTargettableRange(actionCtx, tile, out allInRangeTiles);
         BattleTracker.Instance.GetUsableTiles(actionCtx, tile, out allInUsableTiles);
+        var apToUse = actionCtx.ap + actionCtx.apDelta;
+        var apAmount = ((CharacterOccupantCtx)tile.occupantCtx).currentAP;
+        bool hasAp = apAmount >= apToUse;
+        
+        actionSlot.ResetDisplays();
+
+        if (!hasAp) 
+            { actionSlot.RangeMutateAction(BattlemodeAction.RangeMutateActionDisplay.NotEnoughAP); return; }
         
         if (BattleTracker.Instance.IsInUsableTile(actionCtx, tile))
         {
-            if(!inRange) 
+            if(!inRange)
                 actionSlot.RangeMutateAction(BattlemodeAction.RangeMutateActionDisplay.OutOfRange);
         }
-        else 
+        else
             actionSlot.RangeMutateAction(BattlemodeAction.RangeMutateActionDisplay.Unusable);
     }
 
@@ -441,6 +443,9 @@ public class BattlemodeActionsDisplay : MonoBehaviour
         
         for (int i = 0; i < actionConfig.effectsToApplyToSelf.Count; i++)
             effectDisplayPool.Get().PopulateEffect(actionConfig.effectsToApplyToSelf[i].CreateNewEffectInstance());
+        
+        combatDisplayRect.RefreshLayoutGroupsImmediateAndRecursive();
+
     }
 
     public void ShowCurrentStatusEffectsFromOccupantCtx(BattlerOccupantCtx battlerOccupantCtx)
@@ -466,16 +471,9 @@ public class BattlemodeActionsDisplay : MonoBehaviour
 
     public void ShowSpecialEffects(BattlerOccupantCtx battlerOccupantCtx)
     {
-        bool hasSpecialEffects = battlerOccupantCtx.specialEffects.Count > 0;
         specialEffectDisplayPool.ReleaseAll();
-        if (hasSpecialEffects)
-        {
-            specialEffectDisplayParent.gameObject.SetActive(true);
-            foreach (var effect in battlerOccupantCtx.specialEffects)
-                specialEffectDisplayPool.Get().PopulateEffect(effect);
-        }
-        else
-            specialEffectDisplayParent.gameObject.SetActive(false);
+        foreach (var effect in battlerOccupantCtx.specialEffects)
+            specialEffectDisplayPool.Get().PopulateEffect(effect);
         combatDisplayRect.RefreshLayoutGroupsImmediateAndRecursive();
     }
 

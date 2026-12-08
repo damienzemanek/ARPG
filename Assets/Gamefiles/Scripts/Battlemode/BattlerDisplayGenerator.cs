@@ -1,3 +1,4 @@
+using System.Collections;
 using EMILtools.Extensions;
 using Sirenix.OdinInspector;
 using TMPro;
@@ -9,6 +10,7 @@ public class BattlerDisplayGenerator : MonoBehaviour
     [Required] public GameObject dmgNumberDisplayPrefab;
     [Required] public Transform spawnpos;
 
+    public float showNumDelay = 0.1f;
     public int vertOffset = 3;
     public string critPretext = "Crit!";
     public Color critColor;
@@ -19,8 +21,12 @@ public class BattlerDisplayGenerator : MonoBehaviour
     public Color debuffColor => Color.mediumPurple;
     
     [Button]
-    public void GenerateNumberDisplay(int amount, bool crit, ActionIdentifier actionIdentifier)
+    public void GenerateNumberDisplay(int amount, bool crit, ActionIdentifier actionIdentifier) 
+        => StartCoroutine(C_SpawnNumberDisplay(amount, crit, actionIdentifier));
+
+    IEnumerator C_SpawnNumberDisplay(int amount, bool crit, ActionIdentifier actionIdentifier)
     {
+        yield return new WaitForSeconds(showNumDelay);
         var color = actionIdentifier switch
         {
             ActionIdentifier.Attack 
@@ -40,7 +46,7 @@ public class BattlerDisplayGenerator : MonoBehaviour
             ActionIdentifier.Debuff
                 or ActionIdentifier.DebuffMove => debuffColor
         };
-        if (color == buffColor || color == debuffColor) return;
+        if (color == buffColor || color == debuffColor) yield break;
         var display = Instantiate(dmgNumberDisplayPrefab, transform);
         display.transform.position = spawnpos.position;
         var text = display.GetComponentInChildren<TextMeshPro>();

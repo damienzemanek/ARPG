@@ -44,7 +44,12 @@ public class TeamGrid : MonoBehaviour
     
     void OnEnable()
     {
-        allSquares.ForEach(s => s.InitFromTeamGrid());
+        if(allPortraits.Any(p => p == null)) InitGrid();
+        allSquares.ForEach(s =>
+        {
+            s.InitFromTeamGrid();
+        });
+        
         ResetState();
         OpenTeamGrid();
     }
@@ -73,6 +78,18 @@ public class TeamGrid : MonoBehaviour
             if(sq.currentlyEquippedPortrait == null)
                 sq.UpdateSquareState(CharacterSelectPortraitSquareState.None);
         }
+        
+        foreach (var p  in allPortraits)
+        {
+            if (p.state == CharacterSelectPortraitState.Equipped)
+            {
+                p.go_selectedBorder.gameObject.SetActive(false);
+                continue;
+            }
+            if (p.state == CharacterSelectPortraitState.Locked) continue;
+            p.UpdateState(CharacterSelectPortraitState.Unselected);
+            p.go_selectedBorder.gameObject.SetActive(false);
+        }
     }
     
     public void OpenTeamGrid()
@@ -93,12 +110,27 @@ public class TeamGrid : MonoBehaviour
             sqaure.currentlyEquippedPortrait = matchingPortrait;
             sqaure.UpdateSquareState(CharacterSelectPortraitSquareState.Unselected);
         }
+        
+        foreach (var p in allPortraits)
+            p.TeamUX_Unhover();
     }
 
     public void InteractWithCharacterSelectPortrait(CharacterSelectPortrait portrait)
     {
         if (currentOperation == CurrentOperation.None) StartEquipping(portrait);
-        else if(currentOperation == CurrentOperation.Equipping) ResetState();
+        else if (currentOperation == CurrentOperation.Equipping)
+        {
+            if (portrait == currentlyEquippingPortrait)
+                ResetState();
+            else
+            {
+                currentlyEquippingPortrait.UpdateState(CharacterSelectPortraitState.Unselected);
+                currentlyEquippingPortrait.go_selectedBorder.gameObject.SetActive(false);
+                currentlyEquippingPortrait.TeamUX_Unhover();
+                currentlyEquippingPortrait = portrait;
+                currentlyEquippingPortrait.UpdateState(CharacterSelectPortraitState.Equipped);
+            }
+        }
     }
 
     public void InteractWithCharacterSelectPortraitSquare(CharacterSelectPortraitSquare square)
@@ -109,6 +141,13 @@ public class TeamGrid : MonoBehaviour
     
     public void StartEquipping(CharacterSelectPortrait portrait)
     {
+        foreach (var p in allPortraits)
+        {
+            p.UpdateState(CharacterSelectPortraitState.Unselected);
+            p.go_selectedBorder.gameObject.SetActive(false);
+        }
+
+        
         currentOperation = CurrentOperation.Equipping;
         currentlyEquippingPortrait = portrait;
         lbl_moving.SetActive(false);
@@ -117,6 +156,7 @@ public class TeamGrid : MonoBehaviour
         go_btnStopMoving.gameObject.SetActive(false);
         go_btnRemove.SetActive(false);
         go_btnStopEquipping.SetActive(true);
+
 
         foreach (var sq in allSquares)
         {
@@ -136,6 +176,8 @@ public class TeamGrid : MonoBehaviour
         go_btnStopMoving.gameObject.SetActive(true);
         go_btnRemove.SetActive(true);     
         go_btnStopEquipping.SetActive(false);
+        square.currentlyEquippedPortrait.UpdateState(CharacterSelectPortraitState.Selected);
+        square.currentlyEquippedPortrait.go_selectedBorder.gameObject.SetActive(true);
         
         foreach (var sq in allSquares)
         {
@@ -146,6 +188,12 @@ public class TeamGrid : MonoBehaviour
     
     public void EquipCharacter(CharacterSelectPortraitSquare square)
     {
+        if (allSquares.Any(s => s.currentlyEquippedPortrait == currentlyEquippingPortrait))
+        {
+            var alreadyEquippedLoc = allSquares.First(s => s.currentlyEquippedPortrait == currentlyEquippingPortrait);
+            alreadyEquippedLoc.UpdateSquareState(CharacterSelectPortraitSquareState.None);
+        }
+        
         Debug.Log("Equipping Character" + currentlyEquippingPortrait.characterCfg.occupantName + " to square " + square.row + ", " + square.col + "");
         currentlyEquippingPortrait.UpdateState(CharacterSelectPortraitState.Equipped, true);
         SaverService.Instance.GetSaverAndData<CharactersData_SavedDataSO>(out var charSaver, out var charData);
@@ -155,7 +203,6 @@ public class TeamGrid : MonoBehaviour
         matchingChar.row = square.row;
         matchingChar.col = square.col;
         charSaver.Save();
-        ResetState();
     }
 
     private List<CharacterSelectPortrait> characterPortraitsBuffer = new List<CharacterSelectPortrait>();

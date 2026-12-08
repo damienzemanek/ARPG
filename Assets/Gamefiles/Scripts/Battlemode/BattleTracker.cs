@@ -49,7 +49,6 @@ public class BattleTracker : DesignPatterns.CreationalPatterns.Singleton<BattleT
         public BattlemodeActionCtx actionCtx;
         public BattlerOccupantCtx actingOccupantCtx;
         public BattleTile actorTile;
-        public BattleTile targetTile;
         public Role lookingForTarget;  
         
         public SelfRoleTarget targSelfSlot;
@@ -139,7 +138,7 @@ public class BattleTracker : DesignPatterns.CreationalPatterns.Singleton<BattleT
         else // Normal Select Target Tile
         {
             // actor tile already selected during Queue
-            queuedPlayerAction.targetTile = targetTile;
+            queuedPlayerAction.actionCtx.targetedTile = targetTile;
             StartCoroutine(C_PlayerUseActionOnTargetTile(queuedPlayerAction, queuedPlayerAction.lookingForTarget));
         }
     }
@@ -155,7 +154,7 @@ public class BattleTracker : DesignPatterns.CreationalPatterns.Singleton<BattleT
         isUsingAnAction = true;
         bool isEmptyTileTargeted = false;
         RoleTarget selectedTarget = null;
-        BattleTile targetTile = queuedAction.targetTile;
+        BattleTile targetTile = queuedAction.actionCtx.targetedTile;
         
         switch (targetRole)
         {
@@ -188,7 +187,7 @@ public class BattleTracker : DesignPatterns.CreationalPatterns.Singleton<BattleT
         }
         
         BattlerOccupantCtx actingOccupantCtx = queuedAction.actingOccupantCtx;
-        BattlerOccupantCtx targetOccupantCtx = !isEmptyTileTargeted ? queuedAction.targetTile.occupantCtx as BattlerOccupantCtx : null;
+        BattlerOccupantCtx targetOccupantCtx = !isEmptyTileTargeted ? queuedAction.actionCtx.targetedTile.occupantCtx as BattlerOccupantCtx : null;
         
         grid.HideAllDisplays();
 
@@ -202,6 +201,20 @@ public class BattleTracker : DesignPatterns.CreationalPatterns.Singleton<BattleT
         isUsingAnAction = false;
     }
 
+    public IEnumerator C_FadeInActionViewer(GameObject actor, GameObject target, bool leftIsActor)
+    {
+        yield return CoroutineRunner.Instance.RunAllMethodsAtOnce(
+            FadeEX.C_FadeToAlphaValueOf(usingActionFadeSettings, usingActionFadeTarg, usingActionFadeAlpha),
+            actionUserViewer.C_ZoomIn(actor, target, leftIsActor));
+    }
+    
+    public IEnumerator C_FadeOutActionViewer(GameObject actor, GameObject target, Vector3 actorFinalPos, Vector3 targetFinalPos)
+    {
+        yield return CoroutineRunner.Instance.RunAllMethodsAtOnce(
+            FadeEX.C_FadeToAlphaValueOf(usingActionFadeSettings, usingActionFadeTarg, 0f),
+            actionUserViewer.C_ZoomOut(actor, actorFinalPos, target, targetFinalPos));
+    }
+
     public IEnumerator C_UseAction(
         BattlerOccupantCtx boc,
         BattlerOccupantCtx targetOccupantCtx,
@@ -210,11 +223,11 @@ public class BattleTracker : DesignPatterns.CreationalPatterns.Singleton<BattleT
         bool leftIsActor)
     {
         BattleTile actorTile = queuedAction.actorTile;
-        BattleTile targetTile = queuedAction.targetTile;
-
-
+        BattleTile targetTile = queuedAction.actionCtx.targetedTile;
+        bool actorIsPlayer = false;
         if (boc is CharacterOccupantCtx coc)
         {
+            actorIsPlayer = true;
             bool free = false;
             if (queuedAction.actionCtx.cfg.actionName == "Move")
             {
@@ -227,32 +240,22 @@ public class BattleTracker : DesignPatterns.CreationalPatterns.Singleton<BattleT
             if (!free) coc.currentAP -= actionsDisplay.GetCurrentlySelectedAPCost();
         }
 
-
-
         
-        // Pre Movement Calculations
-        CalculatedMovement calcMovement = new();
-        CalculatedMovement targetCalcMovement = new();
-        var preventedSelfMovementSection = boc is CharacterOccupantCtx ? BattlefieldSection.Right :  BattlefieldSection.Left;
-        var preventedTargetMovementSection = targetOccupantCtx is CharacterOccupantCtx ? BattlefieldSection.Right : BattlefieldSection.Left;
-        bool moves = DoesPrepareMovement(actorTile, preventedSelfMovementSection, queuedAction.actionCtx.movementCfgInstanced, ref calcMovement);
-        bool targetMoves = DoesPrepareMovement(targetTile, preventedTargetMovementSection, queuedAction.actionCtx.targetMovementCfgInstanced, ref targetCalcMovement);   
+        
+        // Movement Animation Setup 
+        BattlerConfig battlerCfg = boc.cfg as BattlerConfig;
+        var specificCfg = battlerCfg?.GetSpecificActionCfg(queuedAction.actionCtx.cfg);
 
-        // Pre Movement Animations Location Destinations
-        Vector3 actorFinalPos = boc.obj.transform.position;
-        Vector3 targetFinalPos = targetTile.worldOccupantSpawnPos;
-        if (moves) actorFinalPos = calcMovement.newPath[^1].tile.worldOccupantSpawnPos;
-        if (targetMoves) targetFinalPos = targetCalcMovement.newPath[^1].tile.worldOccupantSpawnPos;
-
-        // Movement Animations
-        if (queuedAction.actionCtx.cfg.useActionAnim)
-            yield return CoroutineRunner.Instance.RunAllMethodsAtOnce(
-                FadeEX.C_FadeToAlphaValueOf(usingActionFadeSettings, usingActionFadeTarg, usingActionFadeAlpha),
-                actionUserViewer.C_ZoomIn(boc.obj, targetOccupantCtx.obj, leftIsActor));
+        queuedAction.actionCtx.movement = new();
+        var preventedSelfMovementSection = queuedAction.actingOccupantCtx is CharacterOccupantCtx ? BattlefieldSection.Right :  BattlefieldSection.Left;
+        queuedAction.actionCtx.moves = DoesPrepareMovement(queuedAction.actorTile, preventedSelfMovementSection, queuedAction.actionCtx.movementCfgInstanced, queuedAction.actionCtx.movement);
+        queuedAction.actionCtx.finalPos = queuedAction.actingOccupantCtx.occObject.transform.position;
+        if (queuedAction.actionCtx.moves) queuedAction.actionCtx.finalPos = queuedAction.actionCtx.movement.newPath[^1].tile.worldOccupantSpawnPos;
+        
 
         // First Attack
         string targetName = targetOccupantCtx?.cfg.name ?? "Empty";
-        Debug.Log("Actor: " + boc.obj.name + ", Target: " + targetName);
+        Debug.Log("Actor: " + boc.occObject.name + ", Target: " + targetName);
         selectedTarget?.ActedUponBy(queuedAction, actorTile);
         
         // Actual hits (times) hit count
@@ -261,7 +264,7 @@ public class BattleTracker : DesignPatterns.CreationalPatterns.Singleton<BattleT
             // TODO: delay to be dependant on a dict storing moveanims, which itself is stored on the battlerconfig
             queuedAction.actionCtx.currentHitCount = currentHitcount;
 
-            yield return new WaitForSeconds(0.11f); // delay between attack counts
+            yield return new WaitForSeconds(0.14f); // delay between attack counts
             selectedTarget?.ActedUponBy(queuedAction, actorTile);
         }
         
@@ -269,16 +272,53 @@ public class BattleTracker : DesignPatterns.CreationalPatterns.Singleton<BattleT
         if(queuedAction.actionCtx.cfg.useActionDelays)
             yield return new WaitForSeconds(1f); // finish attacking
         
+        if(specificCfg != null && specificCfg.damagesTarg)
+            targetOccupantCtx?.occObject.Get<VFXShower>().StopShowingHitVFX();
+
+        
         // Post Movements
-        if (moves) HandleMovement(queuedAction.actionCtx.movementCfgInstanced, ref calcMovement);
-        if (targetMoves) HandleMovement(queuedAction.actionCtx.targetMovementCfgInstanced, ref targetCalcMovement);
+        if (queuedAction.actionCtx.moves)
+        {
+            HandleMovement(queuedAction.actionCtx.movementCfgInstanced, queuedAction.actionCtx.movement);
+            queuedAction.actorTile = queuedAction.actionCtx.movement.newPath[^1].tile;
+
+            if (ReferenceEquals(targetOccupantCtx, boc))
+                queuedAction.actionCtx.targetedTile = queuedAction.actorTile;
+        }
         
-        // delay for fade back in
+
+        if (queuedAction.actionCtx.targetMoves && !ReferenceEquals(targetOccupantCtx, boc))
+        {
+            HandleMovement(queuedAction.actionCtx.targetMovementCfgInstanced, queuedAction.actionCtx.targetMovement);
+            queuedAction.actionCtx.targetedTile = queuedAction.actionCtx.targetMovement.newPath[^1].tile;
+        }
+        
+        
+
         if (queuedAction.actionCtx.cfg.useActionAnim)
-            yield return CoroutineRunner.Instance.RunAllMethodsAtOnce(
-                FadeEX.C_FadeToAlphaValueOf(usingActionFadeSettings, usingActionFadeTarg, 0f),
-                actionUserViewer.C_ZoomOut(boc.obj, actorFinalPos, targetOccupantCtx.obj, targetFinalPos));
-        
+        {
+            Debug.Log(
+                $"Actor Tile: {queuedAction.actorTile}, " +
+                $"Actor Occupant: {queuedAction.actorTile?.occupantCtx}, " +
+                $"Actor Object: {queuedAction.actorTile?.occupantCtx?.occObject}, " +
+                $"Target Tile: {queuedAction.actionCtx.targetedTile}, " +
+                $"Target Occupant: {queuedAction.actionCtx.targetedTile?.occupantCtx}, " +
+                $"Target Object: {queuedAction.actionCtx.targetedTile?.occupantCtx?.occObject}"
+            );
+            
+            GameObject actorObject = boc.occObject.gameObject;
+            GameObject targetObject = targetOccupantCtx?.occObject?.gameObject;
+            
+            yield return C_FadeOutActionViewer(
+                actorObject,
+                targetObject,
+                queuedAction.actionCtx.finalPos,
+                queuedAction.actionCtx.targetFinalPos);
+            
+            queuedAction.actionCtx.idleSpriteRenderer?.gameObject.SetActive(true);
+            queuedAction.actionCtx.spriteRenderer?.gameObject.SetActive(false);
+        }
+
         // delay for status effects to resolve, eventually also for status add anims
         if(queuedAction.actionCtx.cfg.useActionDelays)
             yield return new WaitForSeconds(0.1f);
@@ -306,13 +346,13 @@ public class BattleTracker : DesignPatterns.CreationalPatterns.Singleton<BattleT
     
 
     
-    record struct MovementPathPoint
+    public record struct MovementPathPoint
     {
         public BattleTile tile;
         public OccupantCtx occupantCtx;
     }
 
-    struct CalculatedMovement
+    public class CalculatedMovement
     {
         public List<MovementPathPoint> savePath;
         public MovementPathPoint[] newPath;
@@ -321,7 +361,7 @@ public class BattleTracker : DesignPatterns.CreationalPatterns.Singleton<BattleT
         public TileDirection dir;
     }
     
-    bool DoesPrepareMovement(BattleTile forTile, BattlefieldSection preventMovementIntoSection, MovementCfg move, ref CalculatedMovement calcMovement)
+    public bool DoesPrepareMovement(BattleTile forTile, BattlefieldSection preventMovementIntoSection, MovementCfg move, CalculatedMovement calcMovement)
     {
         if (move.direction == MovementDirection.None) return false;
         if (move.amount <= 0) return false;
@@ -394,7 +434,7 @@ public class BattleTracker : DesignPatterns.CreationalPatterns.Singleton<BattleT
         return true;
     }
     
-    void HandleMovement(MovementCfg move, ref CalculatedMovement calcMovement)
+    void HandleMovement(MovementCfg move, CalculatedMovement calcMovement)
     {
         if (move.direction == MovementDirection.None) return;
         if (move.amount <= 0) return;
@@ -449,7 +489,7 @@ public class BattleTracker : DesignPatterns.CreationalPatterns.Singleton<BattleT
 
             point.tile.occupantCtx = point.occupantCtx;
             point.occupantCtx.newTilePosition = point.tile;
-            point.occupantCtx.obj.transform.position =
+            point.occupantCtx.occObject.transform.position =
                 point.tile.transform.position + point.tile.occupantSpawnOffset;
 
             point.tile.display.SetActive(true);
@@ -458,7 +498,7 @@ public class BattleTracker : DesignPatterns.CreationalPatterns.Singleton<BattleT
         grid.UpdateGrid();
 
         foreach (var point in calcMovement.savePath)
-            point.tile.TryDisplayIntentions();
+            point.tile.TryDisplayIntentions(false);
     }
         
     public void UnSelectAll()

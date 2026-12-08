@@ -1207,24 +1207,32 @@ MonoBehaviour:
     hasCharacter: 0
     level: 1
     equipped: 0
+    equippedActions: []
+    equippedEquipment: []
     col: 0
     row: 0
   - characterConfigName: Gunslinger
     hasCharacter: 0
     level: 1
     equipped: 0
+    equippedActions: []
+    equippedEquipment: []
     col: 0
     row: 0
   - characterConfigName: Hospitalar
     hasCharacter: 0
     level: 1
     equipped: 0
+    equippedActions: []
+    equippedEquipment: []
     col: 0
     row: 0
   - characterConfigName: Whisper
     hasCharacter: 0
     level: 1
     equipped: 0
+    equippedActions: []
+    equippedEquipment: []
     col: 0
     row: 0
 --- !u!1 &360720251
@@ -2031,8 +2039,6 @@ MonoBehaviour:
     hash: D6A35E4A4FF50834809E45CDDFD1D87B1A5B97B0F2BC35CE7F6A794A86B799D6
     version: 0
   returningPlayer: 0
-  goldAmount: 0
-  crystalAmount: 0
   currentCharacterWorldLocation:
     position: {x: 0, y: 0, z: 0}
     rotation: {x: 0, y: 0, z: 0}
@@ -2166,6 +2172,7 @@ MonoBehaviour:
       parameters:
       - rid: 9097403826883788917
       - rid: 9097403826883788918
+      suppliedTypes: []
   references:
     version: 2
     RefIds:
@@ -2174,6 +2181,7 @@ MonoBehaviour:
       data:
         name: playerGO
         isAutoSupplied: 1
+        forceNotAutoSupplied: 0
         autoValue: {fileID: 0}
         value: {fileID: 0}
     - rid: 9097403826883788918
@@ -2181,6 +2189,7 @@ MonoBehaviour:
       data:
         name: playerEvent
         isAutoSupplied: 1
+        forceNotAutoSupplied: 0
         autoValue: 0
         value: 0
 --- !u!4 &881710281
@@ -3099,13 +3108,7 @@ MonoBehaviour:
       parameters:
       - rid: 1707157083533082741
       - rid: 1707157083533082742
-    - vTable: {fileID: 11400000, guid: 72c013637e0bcd34aab21be39c8c5642, type: 2}
-      methodName: LoadBattle
-      parameters:
-      - rid: 1707157083533082730
-      - rid: 1707157083533082731
-      - rid: 1707157083533082732
-      - rid: 1707157083533082733
+      suppliedTypes: []
   OnUndetectINSP:
     useUnityEvent: 0
     useVTable: 0
@@ -3119,39 +3122,12 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 1707157083533082730
-      type: {class: 'EmilEventBase/TypedParameter`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: , asm: Assembly-CSharp}
-      data:
-        name: playerObj
-        isAutoSupplied: 1
-        autoValue: {fileID: 0}
-        value: {fileID: 0}
-    - rid: 1707157083533082731
-      type: {class: 'EmilEventBase/TypedParameter`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: , asm: Assembly-CSharp}
-      data:
-        name: triggerObj
-        isAutoSupplied: 0
-        autoValue: {fileID: 0}
-        value: {fileID: 1190495878}
-    - rid: 1707157083533082732
-      type: {class: 'EmilEventBase/TypedParameter`1[[BattleConfig, Assembly-CSharp]]', ns: , asm: Assembly-CSharp}
-      data:
-        name: battleConfig
-        isAutoSupplied: 0
-        autoValue: {fileID: 0}
-        value: {fileID: 11400000, guid: 1cbe1f3e72185b74f89aff8dec2782a0, type: 2}
-    - rid: 1707157083533082733
-      type: {class: 'EmilEventBase/TypedParameter`1[[ItemRewards, Assembly-CSharp]]', ns: , asm: Assembly-CSharp}
-      data:
-        name: rewards
-        isAutoSupplied: 0
-        autoValue: {fileID: 0}
-        value: {fileID: 11400000, guid: 9705f3a57f9f90a4782811d0bd0ed660, type: 2}
     - rid: 1707157083533082741
       type: {class: 'EmilEventBase/TypedParameter`1[[ARPG_ScenePersistencySO/PersistentMutation, Assembly-CSharp]]', ns: , asm: Assembly-CSharp}
       data:
         name: mutation
         isAutoSupplied: 0
+        forceNotAutoSupplied: 0
         autoValue: 0
         value: 0
     - rid: 1707157083533082742
@@ -3159,6 +3135,7 @@ MonoBehaviour:
       data:
         name: obj
         isAutoSupplied: 0
+        forceNotAutoSupplied: 0
         autoValue: {fileID: 0}
         value: {fileID: 1190495878}
 --- !u!65 &1190495881
@@ -3513,13 +3490,7 @@ MonoBehaviour:
       parameters:
       - rid: 1707157083533082741
       - rid: 1707157083533082742
-    - vTable: {fileID: 11400000, guid: 72c013637e0bcd34aab21be39c8c5642, type: 2}
-      methodName: LoadBattle
-      parameters:
-      - rid: 1707157083533082730
-      - rid: 1707157083533082731
-      - rid: 1707157083533082732
-      - rid: 1707157083533082733
+      suppliedTypes: []
   OnUndetectINSP:
     useUnityEvent: 0
     useVTable: 0
@@ -3533,39 +3504,12 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 1707157083533082730
-      type: {class: 'EmilEventBase/TypedParameter`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: , asm: Assembly-CSharp}
-      data:
-        name: playerObj
-        isAutoSupplied: 1
-        autoValue: {fileID: 0}
-        value: {fileID: 0}
-    - rid: 1707157083533082731
-      type: {class: 'EmilEventBase/TypedParameter`1[[UnityEngine.GameObject, UnityEngine.CoreModule]]', ns: , asm: Assembly-CSharp}
-      data:
-        name: triggerObj
-        isAutoSupplied: 0
-        autoValue: {fileID: 0}
-        value: {fileID: 1318979871}
-    - rid: 1707157083533082732
-      type: {class: 'EmilEventBase/TypedParameter`1[[BattleConfig, Assembly-CSharp]]', ns: , asm: Assembly-CSharp}
-      data:
-        name: battleConfig
-        isAutoSupplied: 0
-        autoValue: {fileID: 0}
-        value: {fileID: 11400000, guid: 9d811f696da008f4883c04cdb83f2e5e, type: 2}
-    - rid: 1707157083533082733
-      type: {class: 'EmilEventBase/TypedParameter`1[[ItemRewards, Assembly-CSharp]]', ns: , asm: Assembly-CSharp}
-      data:
-        name: rewards
-        isAutoSupplied: 0
-        autoValue: {fileID: 0}
-        value: {fileID: 11400000, guid: 9705f3a57f9f90a4782811d0bd0ed660, type: 2}
     - rid: 1707157083533082741
       type: {class: 'EmilEventBase/TypedParameter`1[[ARPG_ScenePersistencySO/PersistentMutation, Assembly-CSharp]]', ns: , asm: Assembly-CSharp}
       data:
         name: mutation
         isAutoSupplied: 0
+        forceNotAutoSupplied: 0
         autoValue: 0
         value: 0
     - rid: 1707157083533082742
@@ -3573,6 +3517,7 @@ MonoBehaviour:
       data:
         name: obj
         isAutoSupplied: 0
+        forceNotAutoSupplied: 0
         autoValue: {fileID: 0}
         value: {fileID: 1318979871}
 --- !u!65 &1318979874

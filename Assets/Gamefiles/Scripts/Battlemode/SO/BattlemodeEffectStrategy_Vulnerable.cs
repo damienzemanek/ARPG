@@ -4,6 +4,7 @@ using System.Linq;
 using EMILtools.Extensions;
 using Sirenix.OdinInspector;
 using UnityEngine;
+using static BattlemodeEffectConfigInstance.EffectTime;
 
 [Serializable]
 public sealed class BattlemodeEffectStrategy_Vulnerable : BattlemodeEffectStrategyInstance
@@ -19,6 +20,102 @@ public sealed class BattlemodeEffectStrategy_Vulnerable : BattlemodeEffectStrate
         return actionCtx;
     }
 }
+
+[Serializable]
+public sealed class BattlemodeEffectStrategy_Stun : BattlemodeEffectStrategyInstance
+{
+    public override string effectName => "Stun";
+    public override int priority => 1;
+    public override bool isSpecial => false;
+
+    public override BattlemodeActionCtx ResolveEffectPreBeforeActing(OccupantCtx occupantCtx, BattlemodeActionCtx actionCtx)
+    {
+        actionCtx.stunned = true;
+        return actionCtx;
+    }
+}
+
+
+[Serializable]
+public sealed class BattlemodeEffectStrategy_Guarded : BattlemodeEffectStrategyInstance
+{
+    public override string effectName => "Guarded";
+    public override int priority => 10; // higher => evaluated first
+    public override bool isSpecial => false;
+    public GuardedStrategyCtx guardedStrategyCtx;
+    
+    public struct GuardedStrategyCtx
+    {
+        public BattlerOccupantCtx guardingBattlerCtx;
+        public GuardedStrategyCtx() { }
+    }
+
+    public override BattlemodeActionCtx TargetResolveEffectBeforeHitByActionRetargetCapable(OccupantCtx occupantCtx, BattlemodeActionCtx actionCtx)
+    {
+        var tiles = BattleTracker.Instance.grid.GetAllTiles();
+        BattleTile guardedByTile = tiles.FirstOrDefault(t => ReferenceEquals(t.occupantCtx, guardedStrategyCtx.guardingBattlerCtx));
+        //BattleTile guardedByTile = tiles.FirstOrDefault(t => t.occupantCtx == guardedStrategyCtx.guardingBattlerCtx);
+        
+        if (guardedByTile == null) // dead, so remove all stacks of being guarded by this particular now dead char
+        {
+            Debug.Log("[Guarded] Guarding Battler is dead, removing all stacks");
+            RemoveAllStacksOnLastHit(actionCtx);
+            return actionCtx;
+        }
+
+        actionCtx.retarget = true;
+        actionCtx.targetedTile = guardedByTile;
+        return actionCtx;
+    }
+}
+
+[Serializable]
+public sealed class BattlemodeEffectStrategy_Guarding : BattlemodeEffectStrategyInstance
+{
+    public override string effectName => "Guarding";
+    public override int priority => 10; // higher => evaluated first
+    public override bool isSpecial => false;
+    public GuardingStrategyCtx guardingStrategyCtx;
+    
+    BattlemodeEffectStrategy_Guarded newGuardedEffect => CreateInstance<BattlemodeEffectStrategy_Guarded>
+        (GetStackCtx(Turn).stacks,
+            GetStackCtx(Battle).stacks, 
+            GetStackCtx(Expedition).stacks, 
+            BattlemodeEffectConfigInstance.AddOccurance.AfterAction);
+    
+    public struct GuardingStrategyCtx
+    {
+        public BattlerOccupantCtx guardedBattlerCtx;      
+        public GuardingStrategyCtx() { }
+    }
+
+    public override BattlemodeActionCtx ResolveEffectWhenAddedAfterAction(OccupantCtx occupantCtx, BattlemodeActionCtx actionCtx)
+    {
+        //target will still be the ally we selected
+        if (actionCtx.targetedTile.occupantCtx is not BattlerOccupantCtx boc) return actionCtx;
+
+        if (occupantCtx is not BattlerOccupantCtx actorBoc) return actionCtx;
+
+        var _newGuardedEffect = newGuardedEffect;
+        _newGuardedEffect.guardedStrategyCtx.guardingBattlerCtx = actorBoc;
+        
+        var alreadyHasGuarding = boc.currentEffects.FirstOrDefault(e => e.effectName == "Guarding");
+        if(alreadyHasGuarding == null)
+            boc.currentEffects.Add(_newGuardedEffect);
+        else
+        {
+            alreadyHasGuarding.GetStackCtx(Turn).stacks += GetStackCtx(Turn).stacks;
+            alreadyHasGuarding.GetStackCtx(Battle).stacks += GetStackCtx(Battle).stacks;
+            alreadyHasGuarding.GetStackCtx(Expedition).stacks += GetStackCtx(Expedition).stacks;
+        }
+        
+        guardingStrategyCtx.guardedBattlerCtx = boc;
+        Debug.Log("[Guarding] Guarding Battler is now guarding");
+        
+        return actionCtx;
+    }
+}
+
 
 [Serializable]
 public sealed class BattlemodeEffectStrategy_Swift : BattlemodeEffectStrategyInstance
@@ -273,9 +370,10 @@ public sealed class BattlemodeEffectStrategy_Mark : BattlemodeEffectStrategyInst
         if (!actionCtx.cfg.actionQualifier.HasFlag(BattlemodeActionConfig.ActionQualifier.MarkHit)) return actionCtx;
         if (stacksTotal <= 0) return actionCtx;
         
-        if (actionCtx.markStrategy != null)
+        if (actionCtx.markStrategies != null && actionCtx.markStrategies.Count > 0)
         {
-            actionCtx.markStrategy.ResolveMarkStrategy(occupantCtx, actionCtx);
+            foreach (var strat in actionCtx.markStrategies)
+                strat.Resolve(occupantCtx, actionCtx);
 
             if (actionCtx.currentHitCount < actionCtx.maxHitCount) return actionCtx;
             if (actionCtx.cfg.actionQualifier.HasFlag(BattlemodeActionConfig.ActionQualifier.ConsumeMark))
@@ -299,7 +397,7 @@ public sealed class BattlemodeEffectStrategy_Bleed : BattlemodeEffectStrategyIns
     public override void ResolveEffectAfterTurnEndsImplementation(OccupantCtx occupantCtx, BattleTile tile)
     {
         if (occupantCtx is not BattlerOccupantCtx boc) return;
-        boc.battlerDisplayGenerator.GenerateNumberDisplay(stacksTotal, false, BattlemodeActionConfig.ActionIdentifier.Attack);
+        boc.occObject.battlerDisplayGenerator.GenerateNumberDisplay(stacksTotal, false, BattlemodeActionConfig.ActionIdentifier.Attack);
         boc.currentHp -= stacksTotal;
         tile.UpdateTransientStats();
     }
@@ -316,7 +414,7 @@ public sealed class BattlemodeEffectStrategy_Decay : BattlemodeEffectStrategyIns
     public override void ResolveEffectAfterTurnEndsImplementation(OccupantCtx occupantCtx, BattleTile tile)
     {
         if (occupantCtx is not BattlerOccupantCtx boc) return;
-        boc.battlerDisplayGenerator.GenerateNumberDisplay(stacksTotal, false, BattlemodeActionConfig.ActionIdentifier.Attack);
+        boc.occObject.battlerDisplayGenerator.GenerateNumberDisplay(stacksTotal, false, BattlemodeActionConfig.ActionIdentifier.Attack);
         boc.currentHp -= stacksTotal;
         tile.UpdateTransientStats();
     }
