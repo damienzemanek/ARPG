@@ -1,10 +1,13 @@
 using System;
+using System.Collections.Generic;
+using DesignPatterns.CreationalPatterns;
+using EMILtools.Systems;
 using UnityEngine;
 using ProArchitecture;
 using ProArchitecture.Data;
 using ProSM;
 using Sirenix.OdinInspector;
-using static ProArchitecture.Data.BlittableReference<UnityEngine.CharacterController>;
+using static Interactable;
 
 
 [Serializable]
@@ -22,21 +25,23 @@ public struct PlayerData
     [ReadOnly] public Vector2 walkInput;
     [ReadOnly] public ByteBool interactionInput;
     [ReadOnly] public BlittableReference<CharacterController> controller;
+    [ReadOnly] public BlittableReference<List<InteractionCtx>> currAvaliableInteractions;
 }
 
 public enum PlayerStates { Idle, Walk, }
 
-public class TopDownPlayer : MonoBehaviour
+public class TopDownPlayer : Singleton<TopDownPlayer>
 {
     public PlayerData data;
     ProSM<PlayerData> sm;
     
     public CharacterController controller;
     public UiOrchestration uiOrchestration;
-    
 
-    public void Awake()
+
+    protected override void Awake()
     {
+        base.Awake();
         sm.Initialize(1);
         sm.InitLayer(0, PlayerStates.Idle);
         
@@ -45,7 +50,7 @@ public class TopDownPlayer : MonoBehaviour
         sm.AddDirectTransition(0, PlayerStates.Idle, PlayerStates.Walk, PlayerPredicates.IsMoveInput);
         sm.AddDirectTransition(0, PlayerStates.Walk, PlayerStates.Idle, PlayerPredicates.IsNotMoveInput);
         
-        data.controller = Allocate(controller);
+        data.controller = BlittableReference<CharacterController>.Allocate(controller);
     }
 
     void Start() => sm.Entry(ref data);

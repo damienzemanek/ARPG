@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using EMILtools.Extensions;
+using EMILtools.Systems;
 using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Events;
@@ -9,41 +10,56 @@ using UnityEngine.Events;
 
 public class Interactable : MonoBehaviour
 {
-    //Detector detector;
-    [ShowInInspector] public DetectionGate canInteractGate;
-    [Required] public DetectorTrigger withinTrigger;
-    [Required] public DetectorMouseOver mouseOver;
+    [ReadOnly] public bool isInteractable;
+    [ReadOnly] public bool isWithinRange;
+    [ReadOnly] public bool isMouseOver;
+    public InteractionCtx ctx;
 
-    [ShowInInspector] public DetectionGate clickGate;
-    [Required] public DetectorMouseClick mouseClick;
-    
-    [SerializeField] List<EmilEvent> canInteractEvents = new();
-    [SerializeField] List<EmilEvent> canNoLongerInteract = new();
-    [SerializeField] List<EmilEvent<GameObject>> localInteractions = new();
-    [SerializeField] List<EmilEvent<GameObject>> globalInteractions = new();
+    public EmilEvent onAvaliableInteract;
+    public EmilEvent onNotAvaliableInteract;
+    public InterfaceCasted<IRePollable> RePollableUpdated;
 
     void Awake()
     {
-        canInteractGate.AddDetector(withinTrigger);
-        canInteractGate.AddDetector(mouseOver);
-        canInteractGate.OnDetect += CanInteract;
-        canInteractGate.OnUndetect += CanNoLongerInteract;
-        
-        clickGate.AddDetector(mouseClick);
-        clickGate.OnDetect += Interact;
+        ctx ??= new InteractionCtx();
+        ctx.interactedWith = this;
     }
 
-    void CanInteract(GameObject go) => canInteractEvents.ForEach(e => e?.Invoke(go));
-    void CanNoLongerInteract(GameObject go) => canNoLongerInteract.ForEach(e => e?.Invoke(go));
-
-    void Interact(GameObject go)
+    [Serializable]
+    public class InteractionCtx
     {
-        if (!canInteractGate.hasDetected) return;
-        var interactor = canInteractGate.currentlyDetected.First();
-        Debug.Log("Interacting with " + gameObject.name);
-        foreach (var interaction in localInteractions) interaction?.Invoke(interactor);
-        foreach (var interaction in globalInteractions) interaction?.Invoke(interactor);
-        canInteractGate.ForceUnDetect(interactor);
+        [ReadOnly] public Interactable interactedWith;
+        public List<EmilEvent<Interactable>> interactions = new();
+        public void PerformInteracts() => interactions.ForEach(e => e.Invoke(this.interactedWith));
     }
     
+    public void SetWithinRange(bool v)
+    {
+        isWithinRange = v;
+        UpdateInteractability();
+    }
+    
+    public void SetMouseOver(bool v)
+    {
+        isMouseOver = v;
+        UpdateInteractability();
+    }
+
+    void UpdateInteractability()
+    {
+        var prev = isInteractable;
+        isInteractable = isWithinRange && isMouseOver;
+        if (prev != isInteractable)
+        {
+            if (isInteractable) onAvaliableInteract.Invoke(gameObject);
+            else onNotAvaliableInteract?.Invoke(gameObject);
+        }
+        RePollableUpdated.GetCasted.RePoll();
+    }
+
+    public void TryInteract()
+    {
+        if (!isInteractable) return;
+        ctx.PerformInteracts();
+    }
 }

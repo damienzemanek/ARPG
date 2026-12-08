@@ -8,7 +8,7 @@ using UnityEngine;
 [Serializable]
 public struct MaterialSetter
 {
-    [SerializeField] Material[] mats;
+    [SerializeField] public Material[] mats;
     [SerializeField] public Renderer obj;
 
     public void SetRandMat()
@@ -24,5 +24,10 @@ public struct MaterialSetter
     public void SetMatToIndex(int indx)
     {
         obj.material = mats[indx];
+    }
+
+    public void GetMaterials()
+    {
+        mats = obj.materials;
     }
 }
