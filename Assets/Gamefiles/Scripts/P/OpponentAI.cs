@@ -64,7 +64,7 @@ public class OpponentAI : MonoBehaviour
                 Debug.Log("[OPP AI] Queued Intention : " + newQueuedAction.actionCtx.cfg.actionName);
             }
             
-            orderCtx.myTile.TryDisplayIntentions();
+            orderCtx.myTile.TryDisplayIntentions(true);
         }
     }
 //Intention Queue Now At: " + eoc.queuedActions.Count + " out of currentMaxIntentions: " + currentMaxIntentions
@@ -125,6 +125,12 @@ public class OpponentAI : MonoBehaviour
         return actionCfg;
     }
     
+    BattleTile FindCurrentTile(GridWorld grid, EnemyOccupantCtx eoc)
+    {
+        grid.GetBattlerTiles(out var opponentTiles, out _);
+        return opponentTiles.FirstOrDefault(t => t.occupantCtx == eoc);
+    }
+    
     public void AttackAll(GridWorld grid, Action onAttackComplete)
     {
         if(battlerAttackOrder == null || battlerAttackOrder.Count == 0) Debug.LogError("Opponent Attack Order is empty");
@@ -135,12 +141,13 @@ public class OpponentAI : MonoBehaviour
     {
         foreach (var orderCtx in attackOrder)
         {
-            if (orderCtx.myTile.occupantCtx == null)
+            // accounts for enemies that move or die
+            orderCtx.myTile = FindCurrentTile(grid, orderCtx.eoc);
+            if (orderCtx.myTile == null || orderCtx.myTile.occupantCtx == null)  // dead or moved
             {
-                Debug.Log($"[OPP AI] Tile {orderCtx.myTile.row}, {orderCtx.myTile.col} has no OccupantCtx");
+                Debug.Log($"[OPP AI] Tile who previously had OccupantCtx has no OccupantCtx, skipping...");
                 continue;
             }
-            
             yield return StartCoroutine(C_OpponentUseAction(orderCtx, grid));
             
             grid.RefreshAllApsAndIntentions();
@@ -176,8 +183,8 @@ public class OpponentAI : MonoBehaviour
 
             // action attempts max reached
             if (eoc.currentIntentUsageCtx.currentIntentionIndexCurrentAttempt > queuedAction.actionCtx.cfg.maxEocTargetingAttempts)
-                { MoveOntoTryingNextAction(); continue; }
-
+                { yield return MoveOntoTryingNextAction(); continue; }
+            
             // Usable Range Check
             RoleTarget selectedTarget = null;
             bool usable = grid.IsActionUsable(queuedAction.actionCtx.targetingCfgInstanced, orderCtx.myTile);
@@ -212,15 +219,21 @@ public class OpponentAI : MonoBehaviour
             
             // If no target at all was found (nothing in range in any action), and were not already defending or moving
             if (selectedTarget == null)
-                { MoveOntoTryingNextAction(); continue; }
+            { yield return MoveOntoTryingNextAction(); continue; }
             
             var actingOccupantCtx = queuedAction.actingOccupantCtx;
-            var targetOccupantCtx = (BattlerOccupantCtx)queuedAction.targetTile.occupantCtx; // can be null for empty tile
+            var targetOccupantCtx = (BattlerOccupantCtx)queuedAction.actionCtx.targetedTile.occupantCtx; // can be null for empty tile
             
             eoc.PreResolveBeforeActingEffectsOpponent(queuedAction);
             CheckForIntentionsDelta();
             eoc.queuedActions.RemoveFirst();
-            
+
+            // stun happens here so resolves can still occur
+            if (queuedAction.actionCtx.stunned)
+            {
+                yield return queuedAction.actorTile.tileAlerter.C_SendAlert("Stunned! Cannot act");
+                continue;
+            }
             
             yield return BattleTracker.Instance.C_UseAction(
                 actingOccupantCtx,
@@ -231,29 +244,33 @@ public class OpponentAI : MonoBehaviour
             
             RefreshTile();
             CheckForIntentionsDelta();
-            if(altAction == AltAction.None) orderCtx.myTile.TryDisplayIntentions(); // needs to happen after rmeovefirst
+            if(altAction == AltAction.None) orderCtx.myTile.TryDisplayIntentions(false); // needs to happen after rmeovefirst
             
 
             yield return new WaitForSeconds(proto_delayBetweenAttackFinishing + proto_delayBetweenAttacks);
 
             
-            void MoveOntoTryingNextAction()
+            IEnumerator MoveOntoTryingNextAction()
             {
                 eoc.currentIntentUsageCtx.currentIntentionIndexCurrentAttempt = 1; // resets to 1
+                eoc.queuedActions.RemoveFirst();
                 if (eoc.hasFreeRequeue) 
                 //if the enemy cannot target anything at all, it has 1 free re-queue, if it hasn't already repostioned once
                 {
-                    QueueNewAction();
                     eoc.hasFreeRequeue = false;
+                    yield return queuedAction.actorTile.tileAlerter.C_SendAlert("Queueing Next Move, No Valid Targets");
+                    QueueNewAction();
+                    orderCtx.myTile.TryDisplayIntentions(true);
                     Debug.Log($"[OPP AI] Free Intent Used: Re-Queued A new move: {eoc.queuedActions.Last().actionCtx.cfg.actionName} for last action");
                 }
                 else
                 {
                     Debug.Log("[OPP AI] Removed an Intentions on action: " + queuedAction.actionCtx.cfg.actionName);
                     orderCtx.eoc.currentIntentUsageCtx.removedIntentions++;
+                    orderCtx.myTile.TryDisplayIntentions(true);
+                    yield return queuedAction.actorTile.tileAlerter.C_SendAlert("Skipping Move, No Valid Targets");
                 }
                 Debug.Log("[OPP AI] Moving on from " + queuedAction.actionCtx.cfg.actionName + " to next action");
-                eoc.queuedActions.RemoveFirst();
             }
 
             void RefreshTile()
@@ -274,11 +291,19 @@ public class OpponentAI : MonoBehaviour
 
             void CheckForIntentionsDelta()
             {
-                if (queuedAction.actionCtx.intentionsDelta <= 0) return;
+                if (queuedAction.actionCtx.intentionsDelta == 0) return;
+                if (queuedAction.actionCtx.intentionsDelta < 0)
+                {
+                    eoc.currentIntentUsageCtx.removedIntentions += queuedAction.actionCtx.intentionsDelta;
+                    queuedAction.actionCtx.intentionsDelta = 0;
+                    return;
+                }
+                
                 for (int i = 0; i < queuedAction.actionCtx.intentionsDelta; i++)
                     QueueNewAction();
 
-                queuedAction.actionCtx.intentionsDelta--;
+                queuedAction.actionCtx.intentionsDelta = 0; // changed from -- to set to 0, don't know why it was --, 
+                // may have adverse consequences
             }
         }
     }
@@ -291,7 +316,7 @@ public class OpponentAI : MonoBehaviour
         var newDefendActionCtx = GenerateOpponentQueuedAction(orderCtx, armorActionCfg);
         // Target: SELF for defending
         var targetTile = orderCtx.myTile;   
-        newDefendActionCtx.targetTile = targetTile;
+        newDefendActionCtx.actionCtx.targetedTile = targetTile;
         newDefendActionCtx.targSelfSlot.selfTile = targetTile;
         eoc.queuedActions.AddFirst(newDefendActionCtx);
         
@@ -316,7 +341,7 @@ public class OpponentAI : MonoBehaviour
         if (targetMoveTile == null) return null;
         altAction = AltAction.Move;
         
-        newQueuedMoveAction.targetTile = targetMoveTile;
+        newQueuedMoveAction.actionCtx.targetedTile = targetMoveTile;
         newQueuedMoveAction.targEmptyTileSlot.emptyTile = targetMoveTile;
         eoc.queuedActions.AddFirst(newQueuedMoveAction);
         Debug.Log($"[OPP AI] Queued Move from [{orderCtx.myTile.col},{orderCtx.myTile.row}] "
@@ -334,7 +359,7 @@ public class OpponentAI : MonoBehaviour
         switch (queuedAction.lookingForTarget)
         {
             case BattlemodeActionConfig.Role.Self:
-                queuedAction.targetTile = orderCtx.myTile; 
+                queuedAction.actionCtx.targetedTile = orderCtx.myTile; 
                 queuedAction.targSelfSlot.selfTile = orderCtx.myTile;
                 Debug.Log("[OPP AI] Self Target Selected : " + queuedAction.targSelfSlot.selfTile.occupantCtx.cfg.occupantName);
                 return queuedAction.targSelfSlot;
@@ -343,9 +368,9 @@ public class OpponentAI : MonoBehaviour
                 // target = queuedAction.targAlly;
                 break;
             case BattlemodeActionConfig.Role.Enemy:
-                queuedAction.targetTile = TryFindATarget();
-                queuedAction.targEnemySlot.enemyTile = queuedAction.targetTile;
-                if(queuedAction.targetTile != null) Debug.Log("[OPP AI] Tile to be attacked is :" + queuedAction.targEnemySlot.enemyTile.occupantCtx.cfg.occupantName + " at " + "position " + queuedAction.targEnemySlot.enemyTile.col + " , " +  queuedAction.targEnemySlot.enemyTile.row);
+                queuedAction.actionCtx.targetedTile = TryFindATarget();
+                queuedAction.targEnemySlot.enemyTile = queuedAction.actionCtx.targetedTile;
+                if(queuedAction.actionCtx.targetedTile != null) Debug.Log("[OPP AI] Tile to be attacked is :" + queuedAction.targEnemySlot.enemyTile.occupantCtx.cfg.occupantName + " at " + "position " + queuedAction.targEnemySlot.enemyTile.col + " , " +  queuedAction.targEnemySlot.enemyTile.row);
                 else
                 {
                     Debug.Log("[OPP AI] No Tile to be attacked found");
@@ -362,7 +387,7 @@ public class OpponentAI : MonoBehaviour
                 break;
             case BattlemodeActionConfig.Role.EmptyTile:
                 // happens during range check
-                queuedAction.targetTile = null;
+                queuedAction.actionCtx.targetedTile = null;
                 return queuedAction.targEmptyTileSlot;
         }
         

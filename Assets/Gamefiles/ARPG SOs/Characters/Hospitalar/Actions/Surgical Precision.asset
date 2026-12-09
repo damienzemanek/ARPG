@@ -15,14 +15,18 @@ MonoBehaviour:
   itemData:
     itemName: Surgical Precision
     amount: 0
+  itemType: 1
   description: Surgical Precision Description
-  icon: {fileID: 21300000, guid: 0d88f449bb516c144acaa6406fe50174, type: 3}
+  icon: {fileID: 21300000, guid: 640af5dd69faa2f4a93b6b2b458e7a3e, type: 3}
+  squareIcon: {fileID: 21300000, guid: 640af5dd69faa2f4a93b6b2b458e7a3e, type: 3}
   apCost: 3
   roleTarget: 2
   moveToSelectedEmptyTile: 0
   actionIdentifier: 2
   actionQualifier: 12
-  markStrategy: {fileID: 0}
+  markStrategies:
+  - {fileID: 11400000, guid: 037c53b4818894e4ebd7b07a84c1d5e6, type: 2}
+  battleMutations: []
   targetedBodyPart: 1
   useActionAnim: 1
   useActionDelays: 1
@@ -37,7 +41,7 @@ MonoBehaviour:
     usableInRowRanks: 0
     targetRowRanks: 0
     targetCurrentRow: 1
-    usableInColRanks: 0
+    usableInColRanks: 3
     targetColRanks: 0
     targetCurrentCol: 0
   movementCfg:

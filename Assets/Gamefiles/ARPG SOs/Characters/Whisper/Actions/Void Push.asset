@@ -15,8 +15,10 @@ MonoBehaviour:
   itemData:
     itemName: Void Push
     amount: 0
+  itemType: 1
   description: Void Push Description
-  icon: {fileID: 21300000, guid: 0d88f449bb516c144acaa6406fe50174, type: 3}
+  icon: {fileID: 21300000, guid: c28d328dae23aea49a9d5732e34b7021, type: 3}
+  squareIcon: {fileID: 21300000, guid: c28d328dae23aea49a9d5732e34b7021, type: 3}
   apCost: 2
   roleTarget: 2
   moveToSelectedEmptyTile: 0
@@ -47,8 +49,16 @@ MonoBehaviour:
     direction: 1
     amount: 2
   effectsToApplyToTarget: []
-  effectsToApplyToSelf: []
+  effectsToApplyToSelf:
+  - addOccurance: 0
+    defaultEffectStrategyValues:
+      rid: 189241388021055492
   aoe: 0
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 189241388021055492
+      type: {class: SE_Psiosis, ns: , asm: Assembly-CSharp}
+      data:
+        ctx:
+          stackCtxs: []

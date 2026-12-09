@@ -22,8 +22,9 @@ MonoBehaviour:
   m_AdditionalPlatformBuildSettings: []
   m_OverrideGlobalSceneList: 0
   m_Scenes: []
-  m_HasScriptingDefines: 0
-  m_ScriptingDefines: []
+  m_HasScriptingDefines: 1
+  m_ScriptingDefines:
+  - MOREMOUNTAINS_NICEVIBRATIONS_INSTALLED
   m_PlayerSettingsYaml:
     m_Settings:
     - line: '| PlayerSettings:'
@@ -37,18 +38,18 @@ MonoBehaviour:
     - line: '|   targetDevice: 2'
     - line: '|   useOnDemandResources: 0'
     - line: '|   accelerometerFrequency: 60'
-    - line: '|   companyName: DefaultCompany'
-    - line: '|   productName: ARPG'
+    - line: '|   companyName: LCADGames x Starnight Studios'
+    - line: '|   productName: PENANCE'
     - line: '|   defaultCursor: {instanceID: 0}'
     - line: '|   cursorHotspot: {x: 0, y: 0}'
-    - line: '|   m_SplashScreenBackgroundColor: {r: 0.13725491, g: 0.12156863, b:
-        0.1254902, a: 1}'
+    - line: '|   m_SplashScreenBackgroundColor: {r: 0.09411765, g: 0.09411765, b:
+        0.09411765, a: 1}'
     - line: '|   m_ShowUnitySplashScreen: 1'
     - line: '|   m_ShowUnitySplashLogo: 1'
     - line: '|   m_SplashScreenOverlayOpacity: 1'
     - line: '|   m_SplashScreenAnimation: 1'
     - line: '|   m_SplashScreenLogoStyle: 1'
-    - line: '|   m_SplashScreenDrawMode: 0'
+    - line: '|   m_SplashScreenDrawMode: 1'
     - line: '|   m_SplashScreenBackgroundAnimationZoom: 1'
     - line: '|   m_SplashScreenLogoAnimationZoom: 1'
     - line: '|   m_SplashScreenBackgroundLandscapeAspect: 1'
@@ -65,7 +66,13 @@ MonoBehaviour:
     - line: '|     y: 0'
     - line: '|     width: 1'
     - line: '|     height: 1'
-    - line: '|   m_SplashScreenLogos: []'
+    - line: '|   m_SplashScreenLogos:'
+    - line: '|   - logo: {fileID: 10404, guid: 0000000000000000f000000000000000,
+        type: 0}'
+    - line: '|     duration: 2'
+    - line: '|   - logo: {fileID: 21300000, guid: 0e1632e75fe33cd47a8ae6238f510b33,
+        type: 3}'
+    - line: '|     duration: 2'
     - line: '|   m_VirtualRealitySplashScreen: {instanceID: 0}'
     - line: '|   defaultScreenWidth: 1024'
     - line: '|   defaultScreenHeight: 768'
@@ -174,7 +181,7 @@ MonoBehaviour:
     - line: '|   loadStoreDebugModeEnabled: 0'
     - line: '|   visionOSBundleVersion: 1.0'
     - line: '|   tvOSBundleVersion: 1.0'
-    - line: '|   bundleVersion: 0.1.5'
+    - line: '|   bundleVersion: 0.1.7.1'
     - line: '|   preloadedAssets: []'
     - line: '|   metroInputSource: 0'
     - line: '|   wsaTransparentSwapchain: 0'
@@ -329,7 +336,7 @@ MonoBehaviour:
     - line: '|   - m_BuildTarget: '
     - line: '|     m_Icons:'
     - line: '|     - serializedVersion: 2'
-    - line: '|       m_Icon: {fileID: 2800000, guid: 927c140387c42cd418e33afe5f984b7e,
+    - line: '|       m_Icon: {fileID: 2800000, guid: 35c1999c18cd0b2418fcbf1ffb0132db,
         type: 3}'
     - line: '|       m_Width: 128'
     - line: '|       m_Height: 128'
@@ -881,24 +888,24 @@ MonoBehaviour:
     - line: '|   webWasm2023: 1'
     - line: '|   webEnableSubmoduleStrippingCompatibility: 0'
     - line: '|   scriptingDefineSymbols:'
-    - line: '|     Android: DOTWEEN;DOTWEEN_DEAUDIO;DOTWEEN_DEUNITYEXTENDED;DOTWEEN_TEXTMESHPRO'
-    - line: '|     EmbeddedLinux: DOTWEEN;DOTWEEN_DEAUDIO;DOTWEEN_DEUNITYEXTENDED;DOTWEEN_TEXTMESHPRO'
-    - line: '|     GameCoreScarlett: DOTWEEN;DOTWEEN_DEAUDIO;DOTWEEN_DEUNITYEXTENDED;DOTWEEN_TEXTMESHPRO'
-    - line: '|     GameCoreXboxOne: DOTWEEN;DOTWEEN_DEAUDIO;DOTWEEN_DEUNITYEXTENDED;DOTWEEN_TEXTMESHPRO'
-    - line: '|     Kepler: DOTWEEN;DOTWEEN_DEAUDIO;DOTWEEN_DEUNITYEXTENDED;DOTWEEN_TEXTMESHPRO'
-    - line: '|     LinuxHeadlessSimulation: DOTWEEN;DOTWEEN_DEAUDIO;DOTWEEN_DEUNITYEXTENDED;DOTWEEN_TEXTMESHPRO'
-    - line: '|     Nintendo Switch: DOTWEEN;DOTWEEN_DEAUDIO;DOTWEEN_DEUNITYEXTENDED;DOTWEEN_TEXTMESHPRO'
-    - line: '|     Nintendo Switch 2: DOTWEEN;DOTWEEN_DEAUDIO;DOTWEEN_DEUNITYEXTENDED;DOTWEEN_TEXTMESHPRO'
-    - line: '|     PS4: DOTWEEN;DOTWEEN_DEAUDIO;DOTWEEN_DEUNITYEXTENDED;DOTWEEN_TEXTMESHPRO'
-    - line: '|     PS5: DOTWEEN;DOTWEEN_DEAUDIO;DOTWEEN_DEUNITYEXTENDED;DOTWEEN_TEXTMESHPRO'
-    - line: '|     QNX: DOTWEEN;DOTWEEN_DEAUDIO;DOTWEEN_DEUNITYEXTENDED;DOTWEEN_TEXTMESHPRO'
-    - line: '|     Standalone: ODIN_INSPECTOR;ODIN_INSPECTOR_3;ODIN_INSPECTOR_3_1;ODIN_INSPECTOR_3_2;ODIN_INSPECTOR_3_3;ODIN_VALIDATOR;ODIN_VALIDATOR_3_1;ODIN_VALIDATOR_3_2;ODIN_VALIDATOR_3_3;DOTWEEN;DOTWEEN_DEAUDIO;DOTWEEN_DEUNITYEXTENDED;DOTWEEN_TEXTMESHPRO'
-    - line: '|     VisionOS: DOTWEEN;DOTWEEN_DEAUDIO;DOTWEEN_DEUNITYEXTENDED;DOTWEEN_TEXTMESHPRO'
-    - line: '|     WebGL: DOTWEEN;DOTWEEN_DEAUDIO;DOTWEEN_DEUNITYEXTENDED;DOTWEEN_TEXTMESHPRO;ODIN_VALIDATOR;ODIN_VALIDATOR_3_1;ODIN_VALIDATOR_3_2;ODIN_VALIDATOR_3_3;ODIN_INSPECTOR;ODIN_INSPECTOR_3;ODIN_INSPECTOR_3_1;ODIN_INSPECTOR_3_2;ODIN_INSPECTOR_3_3'
+    - line: '|     Android: DOTWEEN;DOTWEEN_DEAUDIO;DOTWEEN_DEUNITYEXTENDED;DOTWEEN_TEXTMESHPRO;UNITY_POST_PROCESSING_STACK_V2'
+    - line: '|     EmbeddedLinux: DOTWEEN;DOTWEEN_DEAUDIO;DOTWEEN_DEUNITYEXTENDED;DOTWEEN_TEXTMESHPRO;UNITY_POST_PROCESSING_STACK_V2'
+    - line: '|     GameCoreScarlett: DOTWEEN;DOTWEEN_DEAUDIO;DOTWEEN_DEUNITYEXTENDED;DOTWEEN_TEXTMESHPRO;UNITY_POST_PROCESSING_STACK_V2'
+    - line: '|     GameCoreXboxOne: DOTWEEN;DOTWEEN_DEAUDIO;DOTWEEN_DEUNITYEXTENDED;DOTWEEN_TEXTMESHPRO;UNITY_POST_PROCESSING_STACK_V2'
+    - line: '|     Kepler: DOTWEEN;DOTWEEN_DEAUDIO;DOTWEEN_DEUNITYEXTENDED;DOTWEEN_TEXTMESHPRO;UNITY_POST_PROCESSING_STACK_V2'
+    - line: '|     LinuxHeadlessSimulation: DOTWEEN;DOTWEEN_DEAUDIO;DOTWEEN_DEUNITYEXTENDED;DOTWEEN_TEXTMESHPRO;UNITY_POST_PROCESSING_STACK_V2'
+    - line: '|     Nintendo Switch: DOTWEEN;DOTWEEN_DEAUDIO;DOTWEEN_DEUNITYEXTENDED;DOTWEEN_TEXTMESHPRO;UNITY_POST_PROCESSING_STACK_V2'
+    - line: '|     Nintendo Switch 2: DOTWEEN;DOTWEEN_DEAUDIO;DOTWEEN_DEUNITYEXTENDED;DOTWEEN_TEXTMESHPRO;UNITY_POST_PROCESSING_STACK_V2'
+    - line: '|     PS4: DOTWEEN;DOTWEEN_DEAUDIO;DOTWEEN_DEUNITYEXTENDED;DOTWEEN_TEXTMESHPRO;UNITY_POST_PROCESSING_STACK_V2'
+    - line: '|     PS5: DOTWEEN;DOTWEEN_DEAUDIO;DOTWEEN_DEUNITYEXTENDED;DOTWEEN_TEXTMESHPRO;UNITY_POST_PROCESSING_STACK_V2'
+    - line: '|     QNX: DOTWEEN;DOTWEEN_DEAUDIO;DOTWEEN_DEUNITYEXTENDED;DOTWEEN_TEXTMESHPRO;UNITY_POST_PROCESSING_STACK_V2'
+    - line: '|     Standalone: ODIN_INSPECTOR;ODIN_INSPECTOR_3;ODIN_INSPECTOR_3_1;ODIN_INSPECTOR_3_2;ODIN_INSPECTOR_3_3;ODIN_VALIDATOR;ODIN_VALIDATOR_3_1;ODIN_VALIDATOR_3_2;ODIN_VALIDATOR_3_3;DOTWEEN;DOTWEEN_DEAUDIO;DOTWEEN_DEUNITYEXTENDED;DOTWEEN_TEXTMESHPRO;UNITY_POST_PROCESSING_STACK_V2'
+    - line: '|     VisionOS: DOTWEEN;DOTWEEN_DEAUDIO;DOTWEEN_DEUNITYEXTENDED;DOTWEEN_TEXTMESHPRO;UNITY_POST_PROCESSING_STACK_V2'
+    - line: '|     WebGL: DOTWEEN;DOTWEEN_DEAUDIO;DOTWEEN_DEUNITYEXTENDED;DOTWEEN_TEXTMESHPRO;ODIN_VALIDATOR;ODIN_VALIDATOR_3_1;ODIN_VALIDATOR_3_2;ODIN_VALIDATOR_3_3;ODIN_INSPECTOR;ODIN_INSPECTOR_3;ODIN_INSPECTOR_3_1;ODIN_INSPECTOR_3_2;ODIN_INSPECTOR_3_3;UNITY_POST_PROCESSING_STACK_V2'
     - line: '|     Windows Store Apps: DOTWEEN;DOTWEEN_DEAUDIO;DOTWEEN_DEUNITYEXTENDED;DOTWEEN_TEXTMESHPRO'
-    - line: '|     XboxOne: DOTWEEN;DOTWEEN_DEAUDIO;DOTWEEN_DEUNITYEXTENDED;DOTWEEN_TEXTMESHPRO'
+    - line: '|     XboxOne: DOTWEEN;DOTWEEN_DEAUDIO;DOTWEEN_DEUNITYEXTENDED;DOTWEEN_TEXTMESHPRO;UNITY_POST_PROCESSING_STACK_V2'
     - line: '|     iPhone: DOTWEEN;DOTWEEN_DEAUDIO;DOTWEEN_DEUNITYEXTENDED;DOTWEEN_TEXTMESHPRO'
-    - line: '|     tvOS: DOTWEEN;DOTWEEN_DEAUDIO;DOTWEEN_DEUNITYEXTENDED;DOTWEEN_TEXTMESHPRO'
+    - line: '|     tvOS: DOTWEEN;DOTWEEN_DEAUDIO;DOTWEEN_DEUNITYEXTENDED;DOTWEEN_TEXTMESHPRO;UNITY_POST_PROCESSING_STACK_V2'
     - line: '|   additionalCompilerArguments: {}'
     - line: '|   platformArchitecture: {}'
     - line: '|   scriptingBackend:'

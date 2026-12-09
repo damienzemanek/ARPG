@@ -12,15 +12,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9e9e6a6a9e35fa345a34e9c8389a12b7, type: 3}
   m_Name: Howl
   m_EditorClassIdentifier: Assembly-CSharp::BattlemodeActionConfig
-  itemName: Howl
+  itemData:
+    itemName: Howl
+    amount: 0
+  itemType: 0
   description: Howl Description
-  icon: {fileID: 21300000, guid: 4e2371ef4305f0744a79045ea68b7864, type: 3}
+  icon: {fileID: 21300000, guid: 08d895eeff646fb41903f123949a8113, type: 3}
+  squareIcon: {fileID: 0}
   apCost: 1
   roleTarget: 1
   moveToSelectedEmptyTile: 0
   actionIdentifier: 10
   actionQualifier: 0
-  markStrategy: {fileID: 0}
+  markStrategies: []
+  battleMutations: []
   targetedBodyPart: 0
   useActionAnim: 1
   useActionDelays: 1
@@ -28,8 +33,8 @@ MonoBehaviour:
   maxEocTargetingAttempts: 2
   dmgMultiplier: 0
   healPercentage: 0
-  armorIncreasePercentage: 0
-  capArmorIncrease: 0
+  armorIncreasePercentage: 10
+  capArmorIncrease: 1
   targetingCfg:
     targetingPatternAdditive: 1
     usableInRowRanks: 0

@@ -5,6 +5,7 @@ using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Serialization;
 
+
 [Serializable]
 [CreateAssetMenu(fileName = "BattlemodeActionConfig", menuName = "ARPG/SO/BattlemodeActionConfig")]
 public class BattlemodeActionConfig : ItemSO
@@ -109,7 +110,8 @@ public class BattlemodeActionConfig : ItemSO
     [BoxGroup("Settings")] [ShowIf("isEmptyRoleTarget")] public bool moveToSelectedEmptyTile = false;
     [BoxGroup("Settings")] public ActionIdentifier actionIdentifier;
     [BoxGroup("Settings")] public ActionQualifier actionQualifier;
-    [BoxGroup("Settings")] [ShowIf("isMarkHitting")] public MarkStrategy markStrategy;
+    [BoxGroup("Settings")] [ShowIf("isMarkHitting")] public List<BattleMutation> markStrategies;
+    [BoxGroup("Settings")] public List<BattleMutation> battleMutations;
     [BoxGroup("Settings")] public BodyPart targetedBodyPart;
     [BoxGroup("Settings")] public bool useActionAnim = true;
     [BoxGroup("Settings")] public bool useActionDelays = true;
@@ -119,7 +121,7 @@ public class BattlemodeActionConfig : ItemSO
     [BoxGroup("Settings")] [InfoBox("This is the percentage of max hp of TARGET to be healed")] public int healPercentage = 0;
     [BoxGroup("Settings")] [InfoBox("This is the percentage of armor to be generated")] public int armorIncreasePercentage = 0;
     [BoxGroup("Settings")] [ShowIf("isIncreasingArmor")] public bool capArmorIncrease;
-
+    
     [BoxGroup("Cfgs")] public TargetingCfg targetingCfg;
     [BoxGroup("Cfgs")] public MovementCfg movementCfg;
     [BoxGroup("Cfgs")] public MovementCfg targetMovementCfg;
@@ -156,7 +158,8 @@ public class BattlemodeActionConfig : ItemSO
             targetingCfgInstanced = this.targetingCfg,
             critChanceCalculatedAlready = false,
             brokenBodyPart = BattlemodeActionConfig.BodyPart.None,
-            markStrategy = markStrategy,
+            markStrategies = markStrategies,
+            battleMutations = battleMutations,
         };
 
         if (actingBatlerCtx is CharacterOccupantCtx)
@@ -322,7 +325,17 @@ public class BattlemodeActionConfig : ItemSO
         foreach (var targEff in effectsToApplyToTarget)
             ret.Add(targEff.defaultEffectStrategyValues.GetEffectDetailText());
 
-        if (actionQualifier.HasFlag(ActionQualifier.MarkHit)) ret.Add("On Mark Hit: " + markStrategy.markStratDescDetail);
+        if (actionQualifier.HasFlag(ActionQualifier.MarkHit))
+        {
+            if (markStrategies == null || markStrategies.Count <= 0)
+            {
+                Debug.LogError("No Mark Strategies found on MarkHit Action Qualified Action, Must have at least 1 Mark Strategy");
+                return ret;
+            }
+            
+            foreach (var mark in markStrategies)
+                ret.Add("On Mark Hit: " + mark.detail);
+        }
         if(actionQualifier.HasFlag(ActionQualifier.ConsumeMark)) ret.Add("Consumes Mark");
         if(actionQualifier.HasFlag(ActionQualifier.Exhuast)) ret.Add("EXHAUST");
         if(actionQualifier.HasFlag(ActionQualifier.UnExhuastAll)) ret.Add("Un-Exhuasts All Exhuasted Actions");
@@ -357,6 +370,7 @@ public class BattlemodeActionCtx
     public int armor;
     public int ap;
 
+    public bool stunned;
     public int intentionsDelta;
     public int hitCountDelta;
     public int apDelta;
@@ -368,7 +382,18 @@ public class BattlemodeActionCtx
     public bool critChanceCalculatedAlready;
     public bool isBodyCompromisingAttack;
     public bool isArmorPiercing;
-    
+
+    public bool multiAttackAlreadyAnimated = false;
+    public bool moves;
+    public bool targetMoves;
+    public BattleTracker.CalculatedMovement movement;
+    public BattleTracker.CalculatedMovement targetMovement;
+
+    public Vector3 finalPos;
+    public Vector3 targetFinalPos;
+
+    public bool retarget;
+    public BattleTile targetedTile;
     public bool bodyPartAlreadyBrokenThisAction => brokenBodyPart != BattlemodeActionConfig.BodyPart.None;
     public BattlemodeActionConfig.BodyPart brokenBodyPart;
 
@@ -376,10 +401,14 @@ public class BattlemodeActionCtx
     public BattlemodeActionConfig.MovementCfg movementCfgInstanced;
     public BattlemodeActionConfig.MovementCfg targetMovementCfgInstanced;
     public BattlemodeActionConfig cfg;
-    public MarkStrategy markStrategy;
+    public List<BattleMutation> markStrategies;
+    public List<BattleMutation> battleMutations;
     
     public List<BattlemodeEffectStrategyInstance> additionalEffectsToApplyToActor;
     public List<BattlemodeEffectStrategyInstance> additionalEffectsToApplyToTarget;
+    
+    public SpriteRenderer spriteRenderer;
+    public SpriteRenderer idleSpriteRenderer;
 
     public void SetHealViaTargetMaxHealth(BattlerOccupantCtx targetBatlerCtx)
         => heal = targetBatlerCtx?.maxHp ?? 0;

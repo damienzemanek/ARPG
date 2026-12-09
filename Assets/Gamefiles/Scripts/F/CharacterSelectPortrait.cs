@@ -1,6 +1,8 @@
 using System;
 using System.Diagnostics;
+using System.Linq;
 using Sirenix.OdinInspector;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
@@ -28,26 +30,37 @@ public class CharacterSelectPortrait : MonoBehaviour
     public bool useUnlockData = true;
     public CharacterSelectPortraitState state;
     [FormerlySerializedAs("character")] public CharacterConfig characterCfg;
-    [Required] public Image image;
+    [FormerlySerializedAs("image")] [Required] public Image iconImg;
+    public Image bgImg;
+    public GameObject go_selectedBorder;
+
     
     public PortraitType portraitType;
     public CharacterInfoDisplay infoDisplay;
     public TeamGrid teamGrid;
     [Required] public GameObject equippedOverlay;
     [Required] public GameObject lockedOverlay;
-
-
+    [Required] public Sprite spr_unknownCharacter;
+    [Required] public Sprite spr_defaultBg;
+    [Required] public Sprite spr_selectedBg;
+    
     void OnEnable()
     {
         InfoDisplayRegisterPortraits();
         if (characterCfg == null) UpdateState(CharacterSelectPortraitState.Empty);
         else UpdateState();
+        
+        if(portraitType == PortraitType.TeamGrid && teamGrid == null)
+            Debug.LogError("TeamGrid is null on CharacterSelectPortrait " + gameObject.name);
     }
 
     void OnDisable()
     {
         InfoDisplayUnRegisterPortraits();
     }
+    
+    
+    
 
     public void InfoDisplayRegisterPortraits()
     {
@@ -104,37 +117,39 @@ public class CharacterSelectPortrait : MonoBehaviour
     void SwitchState()
     {
         if (characterCfg == null) state = CharacterSelectPortraitState.Empty;
+        else iconImg.sprite = characterCfg.portraitArt;
+        
         switch (state)
         {
             case CharacterSelectPortraitState.Locked:
-                image.color = reg;
-                image.sprite = characterCfg.portraitArtUnselected;
+                bgImg.sprite = spr_defaultBg;
+                go_selectedBorder.SetActive(false);
                 lockedOverlay.SetActive(true);
                 equippedOverlay.SetActive(false);
                 break;
             case CharacterSelectPortraitState.Unselected:
-                image.color = reg;
-                image.sprite = characterCfg.portraitArtUnselected;
+                bgImg.sprite = spr_defaultBg;
                 lockedOverlay.SetActive(false);
                 equippedOverlay.SetActive(false);
+                go_selectedBorder.SetActive(false);
                 break;
             case CharacterSelectPortraitState.Selected:
-                image.color = reg;
-                image.sprite = characterCfg.portraitArtSelected;
-                lockedOverlay.SetActive(false);
-                equippedOverlay.SetActive(false);
+                bgImg.sprite = spr_selectedBg;
+                iconImg.color = reg;
+                go_selectedBorder.SetActive(true);
                 break;
             case CharacterSelectPortraitState.Equipped:
-                image.color = reg;
-                image.sprite = characterCfg.portraitArtUnselected;
+                bgImg.sprite = spr_defaultBg;
                 lockedOverlay.SetActive(false);
                 equippedOverlay.SetActive(true);
+                go_selectedBorder.SetActive(false);
                 break;
             case CharacterSelectPortraitState.Empty:
-                image.color = clear;
-                image.sprite = null;
+                iconImg.sprite = spr_unknownCharacter;
+                bgImg.sprite = spr_defaultBg;
                 lockedOverlay.SetActive(false);
                 equippedOverlay.SetActive(false);
+                go_selectedBorder.SetActive(false);
                 break;
         }
         Debug.Log("Char Portrait: State is now: " + state);
@@ -145,15 +160,27 @@ public class CharacterSelectPortrait : MonoBehaviour
     {
         Debug.Log("CharacterSelectPortrait " + name + " selected");
         infoDisplay.PreviewCharacter(characterCfg);
-        UpdateState(CharacterSelectPortraitState.Selected);
+        UpdateState(CharacterSelectPortraitState.Selected, true);
     }
 
     public void TeamUX_ClickOnCharacter()
     {
+        teamGrid?.ResetState();
+
+        if(characterCfg == null) return;
+
         if (portraitType == PortraitType.TeamGrid)
         {
-            if(state == CharacterSelectPortraitState.Unselected)
-                teamGrid.InteractWithCharacterSelectPortrait(this);
+            if (state == CharacterSelectPortraitState.Locked) return;
+            if (teamGrid.currentlyEquippingPortrait == this) return;
+            var alreadyEquippedLoc = teamGrid.allSquares.FirstOrDefault(s => s.currentlyEquippedPortrait == this);
+            if (alreadyEquippedLoc != null)
+            {
+                teamGrid.StartMovingOrDequipping(alreadyEquippedLoc);
+                return;
+            }
+            teamGrid.InteractWithCharacterSelectPortrait(this);
+            UpdateState(CharacterSelectPortraitState.Selected, true);
         }
         else if(portraitType == PortraitType.InfoDisplay)
         {
@@ -161,6 +188,21 @@ public class CharacterSelectPortrait : MonoBehaviour
             if(state == CharacterSelectPortraitState.Locked) return;
             SelectNewCharacter();
         }
+    }
 
+    public void TeamUX_Hover()
+    {
+        if (characterCfg == null) return;
+        if (!useUnlockData) return;
+        if (state == CharacterSelectPortraitState.Locked) return;
+        iconImg.color = Color.white;
+    }
+    
+    public void TeamUX_Unhover()
+    {
+        if (characterCfg == null) return;
+        if (!useUnlockData) return;
+        if (state == CharacterSelectPortraitState.Selected) return;
+        iconImg.color = Color.grey;
     }
 }

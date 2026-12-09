@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 94f2f39447ec4e3ca878b475acf8bfc0, type: 3}
+  m_Name: '[BM] 50% Stun Chance When Guarding'
+  m_EditorClassIdentifier: Assembly-CSharp::ApplyEffectsChance
+  prerequisites:
+  - rid: 9034069775272378538
+  markStratDescDetail: '50% STUN Chance [IF GUARDING]'
+  Effects:
+  - rid: 9034069775272378535
+  references:
+    version: 2
+    RefIds:
+    - rid: 9034069775272378535
+      type: {class: 'ApplyEffectsChance/EffectApplyChance`1[[BattlemodeEffectStrategyInstance, Assembly-CSharp]]', ns: , asm: Assembly-CSharp}
+      data:
+        chance: 50
+        applyTo: 1
+        turnStacks: 1
+        battleStacks: 0
+        expeditionStacks: 0
+        effect:
+          _type:
+            m_Name: BattlemodeEffectStrategy_Stun
+            m_AssemblyQualifiedName: BattlemodeEffectStrategy_Stun, Assembly-CSharp,
+              Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+            m_AssemblyName: Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    - rid: 9034069775272378538
+      type: {class: IsGuarding, ns: , asm: Assembly-CSharp}
+      data:
+        markStratDescDetail: 
