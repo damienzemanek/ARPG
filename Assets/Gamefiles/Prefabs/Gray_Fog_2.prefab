@@ -59,7 +59,7 @@ Transform:
   m_GameObject: {fileID: 9006527745606570945}
   serializedVersion: 2
   m_LocalRotation: {x: 0.0033950794, y: -0.8409458, z: 0.0027211562, w: 0.5411019}
-  m_LocalPosition: {x: 2.15, y: 5.04, z: -5.57}
+  m_LocalPosition: {x: 2.15, y: 1, z: -5.57}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -255,7 +255,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 0
       minColor: {r: 1, g: 1, b: 1, a: 1}
-      maxColor: {r: 0.7830189, g: 0.7830189, b: 0.7830189, a: 0.2784314}
+      maxColor: {r: 0.6981132, g: 0.6981132, b: 0.6981132, a: 0.21568628}
       maxGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}
@@ -636,7 +636,7 @@ ParticleSystem:
         m_RotationOrder: 4
     randomizeRotationDirection: 0
     gravitySource: 0
-    maxNumParticles: 502
+    maxNumParticles: 300
     customEmitterVelocity: {x: 0, y: 0, z: 0}
     size3D: 1
     rotation3D: 1
@@ -1358,8 +1358,8 @@ ParticleSystem:
         ctime7: 0
         atime0: 0
         atime1: 30917
-        atime2: 65535
-        atime3: 0
+        atime2: 55036
+        atime3: 65535
         atime4: 0
         atime5: 0
         atime6: 0
@@ -1367,7 +1367,7 @@ ParticleSystem:
         m_Mode: 0
         m_ColorSpace: 0
         m_NumColorKeys: 2
-        m_NumAlphaKeys: 3
+        m_NumAlphaKeys: 4
       minGradient:
         serializedVersion: 2
         key0: {r: 1, g: 1, b: 1, a: 1}

@@ -476,7 +476,8 @@ public class CharacterInfoDisplay : Singleton<CharacterInfoDisplay>
         uiOrchestration.ShowExplorationUIState(ExplorationUIState.Exploration);
         playerEvents.player.gameObject.SetActive(true);
         playerEvents.SaveCurrentPosition();
-        playerEvents.UnlockCharacter(selectedCharacter);
+        playerMethods.UnlockCharacter(selectedCharacter);
+        
         SaverService.Instance.GetSaverAndData<CharactersData_SavedDataSO>(out var saver, out var data);
         var specificChar = data.GetCharacterData(selectedCharacter);
         specificChar.equipped = true;

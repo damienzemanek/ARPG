@@ -10,6 +10,7 @@ using UnityEngine.Events;
 
 public class Interactable : MonoBehaviour
 {
+    public int interactAmounts = 1;
     [ReadOnly] public bool isInteractable;
     [ReadOnly] public bool isWithinRange;
     [ReadOnly] public bool isMouseOver;
@@ -35,16 +36,27 @@ public class Interactable : MonoBehaviour
     
     public void SetWithinRange(bool v)
     {
+        if (!hasInteractsLeft()) return;
         isWithinRange = v;
         UpdateInteractability();
     }
     
     public void SetMouseOver(bool v)
     {
+        if (!hasInteractsLeft()) return;
         isMouseOver = v;
         UpdateInteractability();
     }
 
+    bool hasInteractsLeft()
+    {
+        if (interactAmounts > 0) return true;
+        isMouseOver = false;
+        isWithinRange = false;
+        isInteractable = false;
+        return false;
+    }
+    
     void UpdateInteractability()
     {
         var prev = isInteractable;
@@ -61,5 +73,8 @@ public class Interactable : MonoBehaviour
     {
         if (!isInteractable) return;
         ctx.PerformInteracts();
+        interactAmounts--;
+        hasInteractsLeft();
+        UpdateInteractability();
     }
 }

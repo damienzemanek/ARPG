@@ -6,7 +6,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "PlayerSO Method VTable", menuName = "ARPG/SO/MethodVTables/PlayerSO")]
 public class PlayerSO_MethodVTable : SO_MethodVTable
 {
-    [Required] public DataSO_MethodVTable dataSOMethodVTable;
+    [Required, SerializeField] DataSO_MethodVTable dataSOMethodVTable;
     
     public void DisableEnableRotComposer(GameObject playerGO)
     {

@@ -15,7 +15,6 @@ MonoBehaviour:
   occupantName: Arachnid Beast
   icon: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
   prefab: {fileID: 1493016372842288641, guid: 7524a29e151171d489d43a27fe5f18b9, type: 3}
-  currentLevel: 1
   maxHP: 10
   maxArmor: 4
   damage: 2
@@ -24,12 +23,27 @@ MonoBehaviour:
   - {fileID: 11400000, guid: bc00902c8ee2c4549bfc898ec8cac04f, type: 2}
   - {fileID: 11400000, guid: fc4f9855e3f4e974f91d036664138d14, type: 2}
   - {fileID: 11400000, guid: 55dff97fb28976a469a32291eda64582, type: 2}
-  AllAvaliableActions:
-  - {fileID: 11400000, guid: bc00902c8ee2c4549bfc898ec8cac04f, type: 2}
-  - {fileID: 11400000, guid: fc4f9855e3f4e974f91d036664138d14, type: 2}
-  - {fileID: 11400000, guid: 55dff97fb28976a469a32291eda64582, type: 2}
-  ForcedActions: []
+  allAvaliableActions:
+  - useActionSprite: {fileID: 21300000, guid: d3507d8f9e7fe314e913982f11adf3ee, type: 3}
+    damagesTarg: 1
+    flashType: 1
+    useBloodVFX: 1
+    enemyHitWithVFX: 4
+    cfg: {fileID: 11400000, guid: bc00902c8ee2c4549bfc898ec8cac04f, type: 2}
+  - useActionSprite: {fileID: 21300000, guid: d3507d8f9e7fe314e913982f11adf3ee, type: 3}
+    damagesTarg: 0
+    flashType: 0
+    useBloodVFX: 1
+    enemyHitWithVFX: 0
+    cfg: {fileID: 11400000, guid: fc4f9855e3f4e974f91d036664138d14, type: 2}
+  - useActionSprite: {fileID: 21300000, guid: d3507d8f9e7fe314e913982f11adf3ee, type: 3}
+    damagesTarg: 1
+    flashType: 1
+    useBloodVFX: 0
+    enemyHitWithVFX: 4
+    cfg: {fileID: 11400000, guid: 55dff97fb28976a469a32291eda64582, type: 2}
   specialEffects: []
+  allAvaliableActionNames: []
   attackOrder: 1
   primaryAttackPriorityWeight: 2
   secondaryAttackPriorityWeight: 1
@@ -39,7 +53,7 @@ MonoBehaviour:
     phases:
     - hpThreshold: 0
       linearDefaultTraversal: 0
-      leadingZero: 0
+      leadingZeros: 0
       actionOrder: 2201
   intentions: 2
   defaultPredicted: 1
