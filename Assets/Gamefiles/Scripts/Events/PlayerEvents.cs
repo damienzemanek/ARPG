@@ -16,6 +16,7 @@ public class PlayerEvents : MonoBehaviour
         MostRecentPosition,
         StopPlayerMovement,
         ReEnablePlayerMovement,
+        SaveCurrentPosition,
     }
 
     [Required] public Animator playerAnimator;

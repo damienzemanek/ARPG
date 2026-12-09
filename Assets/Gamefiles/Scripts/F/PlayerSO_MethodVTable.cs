@@ -1,11 +1,12 @@
 ﻿using System;
 using EMILtools.Extensions;
+using Sirenix.OdinInspector;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "PlayerSO Method VTable", menuName = "ARPG/SO/MethodVTables/PlayerSO")]
 public class PlayerSO_MethodVTable : SO_MethodVTable
 {
-    public DataSO_MethodVTable dataSOMethodVTable;
+    [Required] public DataSO_MethodVTable dataSOMethodVTable;
     
     public void DisableEnableRotComposer(GameObject playerGO)
     {

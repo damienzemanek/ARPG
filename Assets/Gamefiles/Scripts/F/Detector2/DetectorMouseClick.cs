@@ -5,6 +5,7 @@ using UnityEngine.EventSystems;
 
 public class DetectorMouseClick : Detector
 {
+    public bool forceClearClickDetectionsOnClick = true;
     public override DetectorType type => DetectorType.MouseOver;
 
     // bool IsPointerOverUITaggedObject()
@@ -22,6 +23,7 @@ public class DetectorMouseClick : Detector
         if (DoesntHandle(DetectionState.Enter)) return;
 
         Detect(gameObject);
+        if(forceClearClickDetectionsOnClick) ForceClearAllDetections();
     }
 
     void OnMouseUp()

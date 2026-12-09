@@ -130,6 +130,8 @@ public class PlayerInstance : Singleton<PlayerInstance>
                 playerEvents.player.ToggleInputReading(true); break;
             case PlayerEvents.PlayerEvent.Respawn:
                 playerEvents.RespawnningPlayerEvent(); break;
+            case PlayerEvents.PlayerEvent.SaveCurrentPosition:
+                playerEvents.SaveCurrentPosition(); break;
             default:
                 Debug.LogError("Invalid Player Event: "  + playerEvent);
                 break;

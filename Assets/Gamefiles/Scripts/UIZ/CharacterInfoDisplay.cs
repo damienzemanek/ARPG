@@ -17,7 +17,7 @@ public class CharacterInfoDisplay : Singleton<CharacterInfoDisplay>
     const string k_LevelFormat = "Lvl {0}/60";
     static readonly Type charSaverType = typeof(CharactersData_SavedDataSO);
     
-    [BoxGroup("Dependencies")] [Required] public DataSO_MethodVTable dataMethods;
+    [BoxGroup("Dependencies")] [Required] public PlayerSO_MethodVTable playerMethods;
     [BoxGroup("Dependencies")] [Required] public UiOrchestration uiOrchestration;
     [BoxGroup("Dependencies")] [Required] public MenuBar menuBarDetails;
     [BoxGroup("Dependencies")] [Required] public ActionsMenuActionsDisplay menuActionsDisplay;
@@ -473,11 +473,10 @@ public class CharacterInfoDisplay : Singleton<CharacterInfoDisplay>
         
         
         Debug.Log("CHARACTER WAS CHOSEN");
-        playerEvents.ReEnablePlayerAndMovement();
-        playerEvents.SaveCurrentPosition();
         uiOrchestration.ShowExplorationUIState(ExplorationUIState.Exploration);
-        
-        dataMethods.UnlockCharacter(selectedCharacter);
+        playerEvents.player.gameObject.SetActive(true);
+        playerEvents.SaveCurrentPosition();
+        playerEvents.UnlockCharacter(selectedCharacter);
         SaverService.Instance.GetSaverAndData<CharactersData_SavedDataSO>(out var saver, out var data);
         var specificChar = data.GetCharacterData(selectedCharacter);
         specificChar.equipped = true;
@@ -487,6 +486,8 @@ public class CharacterInfoDisplay : Singleton<CharacterInfoDisplay>
         
         menuActionsDisplay.DisplayActionsFor(selectedCharacter);
     }
+    
+    
     
     public void OpenCharacterInfoPanel() => characterInfoPanelTransform.DOMove(openCharInfoPanelPos.position, mainArtMoveDuration);
     public void CloseCharacterInfoPanel() => characterInfoPanelTransform.DOMove(closeCharInfoPanelPos.position, mainArtMoveDuration);

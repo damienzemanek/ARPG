@@ -13,7 +13,6 @@ public class MajorUnlocker : Singleton<MajorUnlocker>
     [Required] public TextMeshProUGUI txt_unlockLabel;
     [Required] public Transform tweenStartPos;
     [Required] public Transform tweenEndPos;
-    [Required] public GameObject unlockerBackBtn;
     public Ease tweenEase = Ease.OutBack;
     
     
@@ -75,7 +74,8 @@ public class MajorUnlocker : Singleton<MajorUnlocker>
     {
         ResetUnlocker();
         display.SetActive(false);
-        playerMethods.CallPlayerEvent(null, PlayerEvents.PlayerEvent.ReEnablePlayerMovement);
+        playerMethods.CallPlayerEvent(PlayerInstance.Instance.gameObject, PlayerEvents.PlayerEvent.ReEnablePlayerMovement);
+        playerMethods.CallPlayerEvent(PlayerInstance.Instance.gameObject, PlayerEvents.PlayerEvent.SaveCurrentPosition);
     }
     
     

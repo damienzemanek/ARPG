@@ -56,6 +56,8 @@ public abstract class Detector : MonoBehaviour, IDetectionResponsive
     }
     
     public abstract bool IsDetected(GameObject go);
+    
+    public void ForceClearAllDetections() => detections.Clear();
 
     void Start()
     {
