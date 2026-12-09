@@ -1,10 +1,11 @@
 using System;
 using System.Collections;
+using DesignPatterns.CreationalPatterns;
 using Sirenix.OdinInspector;
 using Unity.Cinemachine;
 using UnityEngine;
 
-public class PlayerInstance : MonoBehaviour
+public class PlayerInstance : Singleton<PlayerInstance>
 {
     [BoxGroup("RotComposer")] float lookaheadTimeCache;
     [BoxGroup("RotComposer")] public CinemachineRotationComposer rotComposer;

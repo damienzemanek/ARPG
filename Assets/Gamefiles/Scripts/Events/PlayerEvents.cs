@@ -24,6 +24,7 @@ public class PlayerEvents : MonoBehaviour
     [Required] public GameObject allUI;
     [Required] public UiOrchestration uiOrchestration;
     [Required] public CharacterInfoDisplay characterInfoDisplay;
+    [Required] public MajorUnlocker majorUnlocker;
     public WaitSecondsRealtime charDisplayWait; // DELAY FOR REGION ANIM
     [Required] public PlayerInstance player;
 
@@ -78,7 +79,9 @@ public class PlayerEvents : MonoBehaviour
         player.gameObject.transform.position = data.currentCharacterWorldLocation.position;
         player.gameObject.transform.eulerAngles = data.currentCharacterWorldLocation.rotation;
     }
-    
+
+    public void UnlockEquipment(EquipmentConfig equipmentCfg) => majorUnlocker.UnlockEquipment(equipmentCfg);
+    public void UnlockCharacter(CharacterConfig characterCfg) => majorUnlocker.UnlockCharacter(characterCfg);
     
     public void ReEnablePlayerAndMovement(Action cb = null)
     {

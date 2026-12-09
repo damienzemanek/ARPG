@@ -24,4 +24,14 @@ public class PlayerSO_MethodVTable : SO_MethodVTable
     {
         if (playerGO.Has(out PlayerInstance P)) P.CallPlayerEvent(playerEvent);
     }
+
+    public void UnlockEquipment(EquipmentConfig equipment)
+    {
+        PlayerInstance.Instance.playerEvents.UnlockEquipment(equipment);
+    }
+    
+    public void UnlockCharacter(CharacterConfig character)
+    {
+        PlayerInstance.Instance.playerEvents.UnlockCharacter(character);
+    }
 }

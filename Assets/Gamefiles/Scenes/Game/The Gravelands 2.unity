@@ -257791,11 +257791,148 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1046114271081336368, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
       propertyPath: ctx.interactions.Array.size
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1046114271081336368, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: 'managedReferences[1565592596858273963]'
+      value: 'Assembly-CSharp EmilEventBase/TypedParameter`1[[UnityEngine.GameObject,
+        UnityEngine.CoreModule]]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 1046114271081336368, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: 'managedReferences[1565592596858273964]'
+      value: 'Assembly-CSharp EmilEventBase/TypedParameter`1[[CharacterConfig, Assembly-CSharp]]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 1046114271081336368, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: 'managedReferences[1565592596858273966]'
+      value: 'Assembly-CSharp EmilEventBase/TypedParameter`1[[EquipmentConfig, Assembly-CSharp]]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 1046114271081336368, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: 'managedReferences[1565592596858273967]'
+      value: 'Assembly-CSharp EmilEventBase/TypedParameter`1[[CharacterConfig, Assembly-CSharp]]'
       objectReference: {fileID: 0}
     - target: {fileID: 1046114271081336368, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
       propertyPath: ctx.interactions.Array.data[0].useVTable
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1046114271081336368, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: managedReferences[1565592596858273963].name
+      value: playerGO
+      objectReference: {fileID: 0}
+    - target: {fileID: 1046114271081336368, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: managedReferences[1565592596858273964].name
+      value: character
+      objectReference: {fileID: 0}
+    - target: {fileID: 1046114271081336368, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: managedReferences[1565592596858273966].name
+      value: equipment
+      objectReference: {fileID: 0}
+    - target: {fileID: 1046114271081336368, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: managedReferences[1565592596858273967].name
+      value: character
+      objectReference: {fileID: 0}
+    - target: {fileID: 1046114271081336368, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: managedReferences[1565592596858273963].value
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1046114271081336368, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: managedReferences[1565592596858273964].value
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1046114271081336368, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: managedReferences[1565592596858273966].value
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1046114271081336368, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: managedReferences[1565592596858273967].value
+      value: 
+      objectReference: {fileID: 11400000, guid: f1a27083f0cbed04799c8c6e0051ef70, type: 2}
+    - target: {fileID: 1046114271081336368, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: managedReferences[1565592596858273963].autoValue
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1046114271081336368, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: managedReferences[1565592596858273964].autoValue
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1046114271081336368, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: managedReferences[1565592596858273966].autoValue
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1046114271081336368, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: managedReferences[1565592596858273967].autoValue
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1046114271081336368, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: managedReferences[1565592596858273963].isAutoSupplied
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1046114271081336368, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: managedReferences[1565592596858273964].isAutoSupplied
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1046114271081336368, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: managedReferences[1565592596858273966].isAutoSupplied
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1046114271081336368, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: managedReferences[1565592596858273967].isAutoSupplied
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1046114271081336368, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: ctx.interactions.Array.data[0].vTableEntries.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1046114271081336368, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: managedReferences[1565592596858273963].forceNotAutoSupplied
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1046114271081336368, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: managedReferences[1565592596858273964].forceNotAutoSupplied
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1046114271081336368, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: managedReferences[1565592596858273966].forceNotAutoSupplied
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1046114271081336368, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: managedReferences[1565592596858273967].forceNotAutoSupplied
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1046114271081336368, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: ctx.interactions.Array.data[0].vTableEntries.Array.data[0].vTable
+      value: 
+      objectReference: {fileID: 11400000, guid: 0bc43d32f751ff24695a22f918d2ce21, type: 2}
+    - target: {fileID: 1046114271081336368, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: ctx.interactions.Array.data[0].vTableEntries.Array.data[0].methodName
+      value: UnlockCharacter
+      objectReference: {fileID: 0}
+    - target: {fileID: 1046114271081336368, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: ctx.interactions.Array.data[0].vTableEntries.Array.data[0].parameters.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1046114271081336368, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: 'ctx.interactions.Array.data[0].vTableEntries.Array.data[0].parameters.Array.data[0]'
+      value: 1565592596858273967
+      objectReference: {fileID: 0}
+    - target: {fileID: 1046114271081336368, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: 'ctx.interactions.Array.data[0].vTableEntries.Array.data[0].parameters.Array.data[1]'
+      value: 1565592596858273966
+      objectReference: {fileID: 0}
+    - target: {fileID: 1046114271081336368, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: ctx.interactions.Array.data[0].vTableEntries.Array.data[0].suppliedTypes.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1046114271081336368, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: ctx.interactions.Array.data[0].vTableEntries.Array.data[0].suppliedTypes.Array.data[0].m_Name
+      value: Interactable
+      objectReference: {fileID: 0}
+    - target: {fileID: 1046114271081336368, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: ctx.interactions.Array.data[0].vTableEntries.Array.data[0].suppliedTypes.Array.data[0].m_AssemblyName
+      value: Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+      objectReference: {fileID: 0}
+    - target: {fileID: 1046114271081336368, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: ctx.interactions.Array.data[0].vTableEntries.Array.data[0].suppliedTypes.Array.data[0].m_AssemblyQualifiedName
+      value: Interactable, Assembly-CSharp, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
       objectReference: {fileID: 0}
     - target: {fileID: 6494464673538611530, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
       propertyPath: m_Name
