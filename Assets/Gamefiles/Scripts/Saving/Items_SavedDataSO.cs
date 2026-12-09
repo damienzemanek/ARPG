@@ -83,6 +83,7 @@ public class Items_SavedDataSO : SavedDataSO
         var ret = searchCache.FirstOrDefault(c => c.itemName == itemName);
         return ret ?? AddItemData(itemName, itemType, 0);
     }
+    
 
     public ItemData GetItemData(ItemType itemType, ItemData itemData) => GetItemData(itemType, itemData.itemName);
     public ItemData GetItemData(ItemSO item) => GetItemData(item.itemType, item.itemData);

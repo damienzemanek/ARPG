@@ -1,11 +1,15 @@
 ﻿
 
 using System;
+using System.Linq;
 using TMPro;
+using UnityEngine;
 
 public class EquipmentMenuBtn : MenuUISlot<EquipmentMenuActionsDisplay, EquipmentConfig>
 {
     public TextMeshProUGUI txt_name;
+    public bool hasUnlockedEquipment;
+    
     protected override void InjectAndSetupImplementation(EquipmentConfig equipCfg)
     {
         img.sprite = equipCfg.icon;
@@ -14,12 +18,19 @@ public class EquipmentMenuBtn : MenuUISlot<EquipmentMenuActionsDisplay, Equipmen
     void OnEnable()
     {
         Default();
-        if(cfg != null) txt_name.text = cfg.equipmentEffect.effectName;
+        if (cfg != null)
+        {
+            txt_name.text = cfg.equipmentEffect.effectName;
+            img.sprite = cfg.icon;
+        }
         else
         {
             txt_name.text = "";
             SetupEmpty();
         }
+        
+        SaverService.Instance.GetSaverAndData<Items_SavedDataSO>(out var saver, out var itemData);
+        hasUnlockedEquipment = itemData.equipmentData.Any(equipment => equipment.itemName == cfg.equipmentEffect.effectName);
     }
 
     public override void Default()

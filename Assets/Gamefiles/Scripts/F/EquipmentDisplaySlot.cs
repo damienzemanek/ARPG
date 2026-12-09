@@ -24,10 +24,10 @@ public class EquipmentDisplaySlot : MonoBehaviour
     
     public void EquipOnSlot(EquipmentMenuBtn btn)
     {
-        this.currentlyEquippedBtn = btn;
+        currentlyEquippedBtn = btn;
         sprImg.sprite = btn.cfg.icon;
         sprImg.gameObject.SetActive(true);
-        txt_name.text = btn.cfg.name;
+        txt_name.text = btn.cfg.equipmentEffect.effectName;
     }
 
     public EquipmentDisplaySlot UnequipFromSlot()
