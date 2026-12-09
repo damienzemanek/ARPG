@@ -13,6 +13,7 @@ public class MajorUnlocker : Singleton<MajorUnlocker>
     [Required] public TextMeshProUGUI txt_unlockLabel;
     [Required] public Transform tweenStartPos;
     [Required] public Transform tweenEndPos;
+    [Required] public GameObject unlockerBackBtn;
     public Ease tweenEase = Ease.OutBack;
     
     

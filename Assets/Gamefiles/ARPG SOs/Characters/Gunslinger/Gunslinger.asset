@@ -67,13 +67,19 @@ MonoBehaviour:
   - addOccurance: 0
     defaultEffectStrategyValues:
       rid: 3738701859942301841
-  allAvaliableActionNames: []
+  allAvaliableActionNames:
+  - Deadeye
+  - Disabling Shot
+  - HollowPoint
+  - IronDaggers
+  - QuickDraw
+  - Reload
   maxAP: 6
   maxHandSize: 6
-  portraitArt: {fileID: 21300000, guid: 7aca4f7ed91b801428676ad243d95084, type: 3}
-  portraitArtSquare: {fileID: 21300000, guid: 7aca4f7ed91b801428676ad243d95084, type: 3}
-  portraitArtLocked: {fileID: 21300000, guid: 8d87717dec6f53440809836762472a7b, type: 3}
-  mainArt: {fileID: 21300000, guid: a7c8f750ee52c18498fa885cf88dc773, type: 3}
+  portraitArt: {fileID: 21300000, guid: 83dc43ad54b2b88499650292cc8182ff, type: 3}
+  portraitArtSquare: {fileID: 21300000, guid: 5631dd18f4425d64d93c80a3212db533, type: 3}
+  portraitArtLocked: {fileID: 21300000, guid: 1f28afa8bad37e74e8b02be5da5bd0e1, type: 3}
+  mainArt: {fileID: 21300000, guid: 2cf049954c1045447bb321389375fbda, type: 3}
   specialEffectName: KILLSHOT
   desc_tactics: "Gunslinger pressures his enemies from the backline with high speed
     and high damage from his Deadeye. His Deadeye gets stronger after each use and
@@ -88,7 +94,6 @@ MonoBehaviour:
   startingKitActions:
   - {fileID: 11400000, guid: 59184b743a7702341a01a83959313d66, type: 2}
   - {fileID: 11400000, guid: a4002f287298e4a4f938d7a057ae41fb, type: 2}
-  equippedEquipments: []
   levelData:
   - Rewards: []
     MaterialRequirements: []
