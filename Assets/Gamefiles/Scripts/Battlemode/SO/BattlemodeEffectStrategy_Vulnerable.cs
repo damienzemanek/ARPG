@@ -21,6 +21,23 @@ public sealed class BattlemodeEffectStrategy_Vulnerable : BattlemodeEffectStrate
     }
 }
 
+
+[Serializable]
+public sealed class BattlemodeEffectStrategy_Resilient : BattlemodeEffectStrategyInstance
+{
+    public override string effectName => "Resilient";
+    public override int priority => 1;
+    public override bool isSpecial => false;
+
+    public override BattlemodeActionCtx TargetResolveEffectBeforeHitByAction(OccupantCtx occupantCtx, BattlemodeActionCtx actionCtx)
+    {
+        var newDmgVal = Mathf.CeilToInt(actionCtx.dmg - (actionCtx.dmg * 0.5f)); // *1.5, or 50% more dmg taken
+        actionCtx.dmg = newDmgVal;
+        return actionCtx;
+    }
+}
+
+
 [Serializable]
 public sealed class BattlemodeEffectStrategy_Stun : BattlemodeEffectStrategyInstance
 {

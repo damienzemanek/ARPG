@@ -20,27 +20,28 @@ MonoBehaviour:
   icon: {fileID: 21300000, guid: d7556c7c87475d2438b101a888748e5c, type: 3}
   squareIcon: {fileID: 21300000, guid: d7556c7c87475d2438b101a888748e5c, type: 3}
   apCost: 3
-  roleTarget: 4
+  roleTarget: 3
   moveToSelectedEmptyTile: 0
   actionIdentifier: 6
   actionQualifier: 0
-  markStrategy: {fileID: 0}
+  markStrategies: []
+  battleMutations: []
   targetedBodyPart: 0
   useActionAnim: 1
   useActionDelays: 1
   hitCount: 1
   maxEocTargetingAttempts: 2
   dmgMultiplier: 0
-  healPercentage: 10
+  healPercentage: 20
   armorIncreasePercentage: 0
   capArmorIncrease: 0
   targetingCfg:
-    targetingPatternAdditive: 0
+    targetingPatternAdditive: 1
     usableInRowRanks: 0
     targetRowRanks: 0
     targetCurrentRow: 0
     usableInColRanks: 0
-    targetColRanks: 0
+    targetColRanks: 7
     targetCurrentCol: 0
   movementCfg:
     direction: 0
@@ -48,9 +49,20 @@ MonoBehaviour:
   targetMovementCfg:
     direction: 0
     amount: 0
-  effectsToApplyToTarget: []
+  effectsToApplyToTarget:
+  - addOccurance: 0
+    defaultEffectStrategyValues:
+      rid: 3258264421511201089
   effectsToApplyToSelf: []
   aoe: 0
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 3258264421511201089
+      type: {class: BattlemodeEffectStrategy_Resilient, ns: , asm: Assembly-CSharp}
+      data:
+        ctx:
+          stackCtxs:
+          - instanceEffectTime: 0
+            stacks: 2
+            setStacksDirectly: 0

@@ -24,14 +24,15 @@ MonoBehaviour:
   moveToSelectedEmptyTile: 0
   actionIdentifier: 3
   actionQualifier: 0
-  markStrategy: {fileID: 0}
+  markStrategies: []
+  battleMutations: []
   targetedBodyPart: 3
   useActionAnim: 1
   useActionDelays: 1
   hitCount: 1
   maxEocTargetingAttempts: 2
   dmgMultiplier: 100
-  healPercentage: 0
+  healPercentage: 10
   armorIncreasePercentage: 0
   capArmorIncrease: 0
   targetingCfg:
@@ -49,8 +50,19 @@ MonoBehaviour:
     direction: 0
     amount: 0
   effectsToApplyToTarget: []
-  effectsToApplyToSelf: []
+  effectsToApplyToSelf:
+  - addOccurance: 0
+    defaultEffectStrategyValues:
+      rid: 3258264421511201084
   aoe: 0
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 3258264421511201084
+      type: {class: SE_Solemnity, ns: , asm: Assembly-CSharp}
+      data:
+        ctx:
+          stackCtxs:
+          - instanceEffectTime: 1
+            stacks: 1
+            setStacksDirectly: 0

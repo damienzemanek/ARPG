@@ -131,7 +131,8 @@
                 }
             }
 
-            MutateValues(attackersActionCtx);
+            MutateTargetValues(attackersActionCtx);
+            MutateSelfValues(attackersActionCtx);
             TargetResolveAfterHitEffects(attackersActionCtx, effectsToAddAfterResolve);
             TargetAddAdditionalEffects(attackersActionCtx);
             
@@ -472,10 +473,80 @@
         }
         
         #endregion
-        
 
+
+        void MutateSelfValues(BattlemodeActionCtx ctx)
+        {
+            var actorCtx = ctx.actorTile.occupantCtx as BattlerOccupantCtx;
+            int oldHp = actorCtx.currentHp;
+            int oldArmor = actorCtx.currentArmor;
+            Debug.Log("[SELF MUTATE] Occupant: " + cfg?.name);
+
+            if (ctx.selfDeltaArmorMultiplier <= 0 ||
+                ctx.selfDeltaDmgMultiplier <= 0 ||
+                ctx.selfDeltaHealMultiplier <= 0) return;
+            
+            var dmgMult = ctx.selfDeltaDmgMultiplier / 100f;
+            var healMult = ctx.selfDeltaHealMultiplier / 100f;
+            var armorMult = ctx.selfDeltaArmorMultiplier / 100f;
+            
+            float preCeileddmg = (ctx.dmg * dmgMult);
+            float preCeiledheal = (ctx.heal * healMult);
+            float preCeiledarmor = (ctx.armor * armorMult);
+            
+            int preCritHeal = Mathf.CeilToInt(preCeiledheal);
+            if(ctx.critHit && preCeiledheal > 0) preCeiledheal *= 2;
+            if(ctx.critHit) Debug.Log("[HIT] Crit Hit!");
+            
+            int dmg = Mathf.CeilToInt(preCeileddmg);
+            int heal = Mathf.CeilToInt(preCeiledheal);
+            int armor = Mathf.CeilToInt(preCeiledarmor);
+            
+            Debug.Log($"$[HIT] DMG Stat: [{ctx.dmg}] " +
+                      $" Base DMG Mult [{ctx.cfg.dmgMultiplier}%] " +
+                      $" Ctx (Actual) DMG Mult: [{dmgMult}]" +
+                      $" Crit? [{ctx.critHit}] " +
+                      $"PreCrit Actual DMG: [{preCritHeal}] Actual DMG (w/ CRIT if Applied): [{heal}]");
+            
+            
+            currentArmor = ctx.cfg.capArmorIncrease
+                ? Mathf.Min(currentArmor + armor, maxArmor)
+                : currentArmor + armor;
+            
+            // Note: I am going to uncap armor increase for now as a gameplay balancing choice
+            // however for enemy defends when they can do nothing, that will be capped
+            //if (currentArmor > maxArmor) currentArmor = maxArmor;
+            
+            if (currentArmor > 0 && !ctx.isArmorPiercing)
+            {
+                currentArmor -= dmg; 
+                
+                if (currentArmor < 0) // meaning dmg is greater than armor
+                {
+                    // currentArmor is negative so its added to currentHp
+                    currentHp += currentArmor; 
+                    currentArmor = 0;
+                }
+            }
+            else
+                currentHp -= dmg;
         
-        void MutateValues(BattlemodeActionCtx ctx)
+            var amount = dmg > 0 ? dmg :
+                            heal > 0 ? heal :
+                            armor > 0 ? armor : 0;
+            
+            occObject.battlerDisplayGenerator.GenerateNumberDisplay(amount, ctx.critHit, ctx.cfg.actionIdentifier);    
+
+            // Apply healing and clamp to max HP
+            currentHp += heal;
+            if (currentHp > maxHp) currentHp = maxHp;
+            if (currentHp < 0) currentHp = 0;
+            if (currentArmor < 0) currentArmor = 0;
+            
+            Debug.Log($"[HIT] [OldHP: {oldHp} New HP: {currentHp}] isArmorPiercing? {ctx.isArmorPiercing} [Old Armor: {oldArmor} New Armor: {currentArmor}]");
+        }
+        
+        void MutateTargetValues(BattlemodeActionCtx ctx)
         {
             int oldHp = currentHp;
             int oldArmor = currentArmor;
@@ -484,7 +555,6 @@
             var dmgMult = ctx.deltaDmgMultiplier / 100f;
             var healMult = ctx.deltaHealMultiplier / 100f;
             var armorMult = ctx.deltaArmorMultiplier / 100f;
-            
             
             float preCeileddmg = (ctx.dmg * dmgMult);
             float preCeiledheal = (ctx.heal * healMult);

@@ -117,11 +117,18 @@ public class BattlemodeActionConfig : ItemSO
     [BoxGroup("Settings")] public bool useActionDelays = true;
     [BoxGroup("Settings")] public int hitCount = 1; 
     [BoxGroup("Settings")] public int maxEocTargetingAttempts = 2; // STRETCH GOAL (I think this already works tho)
+    
+    
+    
     [BoxGroup("Settings")] [InfoBox("This is the percentage of DMG of SELF to be inflicted on TARGET")] public int dmgMultiplier = 100;
     [BoxGroup("Settings")] [InfoBox("This is the percentage of max hp of TARGET to be healed")] public int healPercentage = 0;
     [BoxGroup("Settings")] [InfoBox("This is the percentage of armor to be generated")] public int armorIncreasePercentage = 0;
-    [BoxGroup("Settings")] [ShowIf("isIncreasingArmor")] public bool capArmorIncrease;
     
+    [BoxGroup("Settings")] [InfoBox("This is the percentage of DMG of SELF to be inflicted on TARGET")] public int self_dmgMultiplier = 100;
+    [BoxGroup("Settings")] [InfoBox("This is the percentage of max hp of TARGET to be healed")] public int self_healPercentage = 0;
+    [BoxGroup("Settings")] [InfoBox("This is the percentage of armor to be generated")] public int self_armorIncreasePercentage = 0;
+    
+    [BoxGroup("Settings")] [ShowIf("isIncreasingArmor")] public bool capArmorIncrease;
     [BoxGroup("Cfgs")] public TargetingCfg targetingCfg;
     [BoxGroup("Cfgs")] public MovementCfg movementCfg;
     [BoxGroup("Cfgs")] public MovementCfg targetMovementCfg;
@@ -150,6 +157,9 @@ public class BattlemodeActionConfig : ItemSO
             deltaDmgMultiplier = this.dmgMultiplier,
             deltaHealMultiplier = this.healPercentage,
             deltaArmorMultiplier = this.armorIncreasePercentage,
+            selfDeltaArmorMultiplier =  self_armorIncreasePercentage,
+            selfDeltaDmgMultiplier =  self_dmgMultiplier,
+            selfDeltaHealMultiplier =  self_healPercentage,
             status = _status,
             cfg = this,
             movementCfgInstanced = this.movementCfg,
@@ -290,7 +300,14 @@ public class BattlemodeActionConfig : ItemSO
     public List<string> GetSelfDetails()
     {
         var ret = new List<string>();
-
+        
+        if(self_dmgMultiplier > 0)
+            ret.Add("DMG: " + self_dmgMultiplier);
+        if(self_healPercentage > 0)
+            ret.Add("HEAL: " + self_healPercentage);
+        if(self_armorIncreasePercentage > 0)
+            ret.Add("ARMOR: " + self_armorIncreasePercentage);
+        
         if (movementCfg.amount > 0)
             ret.Add("Moves Self: " + movementCfg.direction.ToString().ToUpper() + " " + movementCfg.amount);
         
@@ -311,6 +328,9 @@ public class BattlemodeActionConfig : ItemSO
         if(healPercentage  > 0) ret.Add($"HEAL {healPercentage}%");
         // ARMOR
         if(armorIncreasePercentage > 0) ret.Add($"ARMOR {armorIncreasePercentage}%");
+        
+        
+        
         // Body Part
         if (targetedBodyPart != BodyPart.None)
         {
@@ -377,6 +397,9 @@ public class BattlemodeActionCtx
     public float deltaDmgMultiplier;
     public float deltaHealMultiplier;
     public float deltaArmorMultiplier;
+    public float selfDeltaDmgMultiplier;
+    public float selfDeltaHealMultiplier;
+    public float selfDeltaArmorMultiplier;
     public bool hasCritChance;
     public bool critHit;
     public bool critChanceCalculatedAlready;
@@ -394,6 +417,7 @@ public class BattlemodeActionCtx
 
     public bool retarget;
     public BattleTile targetedTile;
+    public BattleTile actorTile;
     public bool bodyPartAlreadyBrokenThisAction => brokenBodyPart != BattlemodeActionConfig.BodyPart.None;
     public BattlemodeActionConfig.BodyPart brokenBodyPart;
 

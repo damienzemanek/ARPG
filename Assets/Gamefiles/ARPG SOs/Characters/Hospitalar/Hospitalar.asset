@@ -20,8 +20,8 @@ MonoBehaviour:
   damage: 2
   _maxEquippableActions: 6
   equippedActions:
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 11400000, guid: 1f7c6f593d887f4448be43d111697093, type: 2}
+  - {fileID: 11400000, guid: 940c027ebb617334a97ef686f9bd1c48, type: 2}
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
@@ -63,7 +63,10 @@ MonoBehaviour:
     useBloodVFX: 1
     enemyHitWithVFX: 4
     cfg: {fileID: 11400000, guid: ff26070bc9ac526499d7bf4d41f767bb, type: 2}
-  specialEffects: []
+  specialEffects:
+  - addOccurance: 0
+    defaultEffectStrategyValues:
+      rid: 3258264421511201083
   allAvaliableActionNames:
   - Auxilium
   - Blessed Strike
@@ -862,4 +865,12 @@ MonoBehaviour:
         handSize: 0
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 3258264421511201083
+      type: {class: SE_Solemnity, ns: , asm: Assembly-CSharp}
+      data:
+        ctx:
+          stackCtxs:
+          - instanceEffectTime: 0
+            stacks: 0
+            setStacksDirectly: 0

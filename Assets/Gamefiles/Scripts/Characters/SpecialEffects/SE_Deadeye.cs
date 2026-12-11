@@ -6,7 +6,7 @@ using UnityEngine;
 [Serializable]
 public sealed class SE_Deadeye : BattlemodeEffectStrategyInstance
 {
-    public override string effectName => "Deadeye";
+    public override string effectName => "Killshot";
     public override int priority => 1;
     public override bool isSpecial => true;
 
@@ -14,18 +14,45 @@ public sealed class SE_Deadeye : BattlemodeEffectStrategyInstance
         OccupantCtx occupantCtx, 
         BattlemodeActionCtx actionCtx)
     {
-        Debug.Log("[SP EFFECT] Deadeye: Resolving");
+        Debug.Log("[SP EFFECT] Killshot: Resolving");
         if (occupantCtx is not BattlerOccupantCtx battlerOccupantCtx)
         {
-            Debug.LogError("Trying to apply Deadeye effect to non-battler occupant");
+            Debug.LogError("Trying to apply Killshot effect to non-battler occupant");
             return actionCtx;
         }
-        if (actionCtx.cfg.actionName != "Deadeye") return actionCtx;
+        if (actionCtx.cfg.actionName != "Killshot") return actionCtx;
         if (stacksTotal <= 0) return actionCtx;
         actionCtx.deltaDmgMultiplier += (100 * stacksTotal);
         if(stacksTotal > 1)
             actionCtx.apDelta += stacksTotal - 1;
-        Debug.Log("[SP EFFECT] Deadeye: Resolved, AP Delta: " + actionCtx.apDelta + "");
+        Debug.Log("[SP EFFECT] Killshot: Resolved, AP Delta: " + actionCtx.apDelta + "");
+
+        return actionCtx;
+    }
+}
+[Serializable]
+public sealed class SE_Solemnity : BattlemodeEffectStrategyInstance
+{
+    public override string effectName => "Solemnity";
+    public override int priority => 1;
+    public override bool isSpecial => true;
+    
+    public override BattlemodeActionCtx ResolveEffectPreBeforeActing(
+        OccupantCtx occupantCtx, 
+        BattlemodeActionCtx actionCtx)
+    {
+        Debug.Log("[SP EFFECT] Solemnity: Resolving");
+        if (occupantCtx is not BattlerOccupantCtx battlerOccupantCtx)
+        {
+            Debug.LogError("Trying to apply Solemnity effect to non-battler occupant");
+            return actionCtx;
+        }
+        if (actionCtx.cfg.actionName != "Auxilium") return actionCtx;
+        if (stacksTotal <= 0) return actionCtx;
+        
+        actionCtx.deltaHealMultiplier += (15 * stacksTotal);
+        
+        Debug.Log("[SP EFFECT] Solemnity: Resolved, AP Delta: " + actionCtx.apDelta + "");
 
         return actionCtx;
     }

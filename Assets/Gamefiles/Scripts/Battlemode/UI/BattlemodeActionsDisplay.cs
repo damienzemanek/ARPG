@@ -404,6 +404,8 @@ public class BattlemodeActionsDisplay : MonoBehaviour
         
         actionSlot.ResetDisplays();
 
+        if (actionCtx.cfg.actionName == "Move") return;
+
         if (!hasAp) 
             { actionSlot.RangeMutateAction(BattlemodeAction.RangeMutateActionDisplay.NotEnoughAP); return; }
         
