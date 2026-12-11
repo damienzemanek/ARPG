@@ -32,8 +32,11 @@ MonoBehaviour:
   hitCount: 1
   maxEocTargetingAttempts: 2
   dmgMultiplier: 100
-  healPercentage: 10
+  healPercentage: 0
   armorIncreasePercentage: 0
+  selfDmgMultiplier: 0
+  selfHealPercentage: 10
+  self_armorIncreasePercentage: 0
   capArmorIncrease: 0
   targetingCfg:
     targetingPatternAdditive: 0

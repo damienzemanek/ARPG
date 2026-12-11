@@ -124,8 +124,8 @@ public class BattlemodeActionConfig : ItemSO
     [BoxGroup("Settings")] [InfoBox("This is the percentage of max hp of TARGET to be healed")] public int healPercentage = 0;
     [BoxGroup("Settings")] [InfoBox("This is the percentage of armor to be generated")] public int armorIncreasePercentage = 0;
     
-    [BoxGroup("Settings")] [InfoBox("This is the percentage of DMG of SELF to be inflicted on TARGET")] public int self_dmgMultiplier = 100;
-    [BoxGroup("Settings")] [InfoBox("This is the percentage of max hp of TARGET to be healed")] public int self_healPercentage = 0;
+    [BoxGroup("Settings")] [InfoBox("This is the percentage of DMG of SELF to be inflicted on TARGET")] public int selfDmgMultiplier = 0;
+    [BoxGroup("Settings")] [InfoBox("This is the percentage of max hp of TARGET to be healed")] public int selfHealPercentage = 0;
     [BoxGroup("Settings")] [InfoBox("This is the percentage of armor to be generated")] public int self_armorIncreasePercentage = 0;
     
     [BoxGroup("Settings")] [ShowIf("isIncreasingArmor")] public bool capArmorIncrease;
@@ -158,8 +158,8 @@ public class BattlemodeActionConfig : ItemSO
             deltaHealMultiplier = this.healPercentage,
             deltaArmorMultiplier = this.armorIncreasePercentage,
             selfDeltaArmorMultiplier =  self_armorIncreasePercentage,
-            selfDeltaDmgMultiplier =  self_dmgMultiplier,
-            selfDeltaHealMultiplier =  self_healPercentage,
+            selfDeltaDmgMultiplier =  selfDmgMultiplier,
+            selfDeltaHealMultiplier =  selfHealPercentage,
             status = _status,
             cfg = this,
             movementCfgInstanced = this.movementCfg,
@@ -301,10 +301,10 @@ public class BattlemodeActionConfig : ItemSO
     {
         var ret = new List<string>();
         
-        if(self_dmgMultiplier > 0)
-            ret.Add("DMG: " + self_dmgMultiplier);
-        if(self_healPercentage > 0)
-            ret.Add("HEAL: " + self_healPercentage);
+        if(selfDmgMultiplier > 0)
+            ret.Add("DMG: " + selfDmgMultiplier);
+        if(selfHealPercentage > 0)
+            ret.Add("HEAL: " + selfHealPercentage);
         if(self_armorIncreasePercentage > 0)
             ret.Add("ARMOR: " + self_armorIncreasePercentage);
         
