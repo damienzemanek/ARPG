@@ -783,9 +783,9 @@ MonoBehaviour:
     totalDurationForFade: 0.2
     amountOfSteps: 30
     delayToStartFading: 0
-  usingActionFadeTarg: {fileID: 2108020412}
   usingActionFadeAlpha: 0.6
-  isUsingAnAction: 0
+  hitCamAnimName: Hit
+  usingActionFadeTarg: {fileID: 2108020412}
   grid: {fileID: 989606693}
   player: {fileID: 1792127552}
   actionsDisplay: {fileID: 451158997}
@@ -793,6 +793,8 @@ MonoBehaviour:
   endStateManagement: {fileID: 1792127554}
   turnDisplay: {fileID: 517282637}
   opponentAI: {fileID: 500657205}
+  camAnimator: {fileID: 1133300469}
+  actionInProgress: 0
   currentTurn: 0
 --- !u!4 &16560159
 Transform:
@@ -1301,6 +1303,7 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls: []
     vTableEntries: []
+  forceClearClickDetectionsOnClick: 1
   references:
     version: 2
     RefIds: []
@@ -8887,6 +8890,7 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls: []
     vTableEntries: []
+  forceClearClickDetectionsOnClick: 1
   references:
     version: 2
     RefIds: []
@@ -17610,6 +17614,7 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls: []
     vTableEntries: []
+  forceClearClickDetectionsOnClick: 1
   references:
     version: 2
     RefIds: []
@@ -20848,7 +20853,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.000030517578, y: 0.00024414062}
+  m_AnchoredPosition: {x: -0.000030517578, y: 0.00012207031}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &659857557
@@ -22137,6 +22142,7 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls: []
     vTableEntries: []
+  forceClearClickDetectionsOnClick: 1
   references:
     version: 2
     RefIds: []
@@ -22984,6 +22990,7 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls: []
     vTableEntries: []
+  forceClearClickDetectionsOnClick: 1
   references:
     version: 2
     RefIds: []
@@ -24861,6 +24868,7 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls: []
     vTableEntries: []
+  forceClearClickDetectionsOnClick: 1
   references:
     version: 2
     RefIds: []
@@ -25708,6 +25716,7 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls: []
     vTableEntries: []
+  forceClearClickDetectionsOnClick: 1
   references:
     version: 2
     RefIds: []
@@ -27016,6 +27025,7 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls: []
     vTableEntries: []
+  forceClearClickDetectionsOnClick: 1
   references:
     version: 2
     RefIds: []
@@ -31632,6 +31642,7 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls: []
     vTableEntries: []
+  forceClearClickDetectionsOnClick: 1
   references:
     version: 2
     RefIds: []
@@ -31854,8 +31865,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c5938dfa2c14e9468a0975f057f395f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BattlemodeAction
+  defaultColor: {r: 1, g: 1, b: 1, a: 1}
+  unusableColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   disp_CannotUseInThisTile: {fileID: 0}
   disp_outOfRange: {fileID: 0}
+  disp_NotEnoughAP: {fileID: 0}
   useImage: 0
   bgImg: {fileID: 0}
   img: {fileID: 0}
@@ -32092,6 +32106,7 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls: []
     vTableEntries: []
+  forceClearClickDetectionsOnClick: 1
   references:
     version: 2
     RefIds: []
@@ -33527,6 +33542,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1133300468}
+  - component: {fileID: 1133300469}
   m_Layer: 0
   m_Name: Camera System
   m_TagString: Untagged
@@ -33550,6 +33566,28 @@ Transform:
   - {fileID: 532666745}
   m_Father: {fileID: 1792127551}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &1133300469
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1133300467}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: a7dde9007711be54c99688c4d3f63774, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1135211611
 GameObject:
   m_ObjectHideFlags: 0
@@ -33651,6 +33689,7 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls: []
     vTableEntries: []
+  forceClearClickDetectionsOnClick: 1
   references:
     version: 2
     RefIds: []
@@ -34066,6 +34105,7 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls: []
     vTableEntries: []
+  forceClearClickDetectionsOnClick: 1
   references:
     version: 2
     RefIds: []
@@ -34288,8 +34328,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c5938dfa2c14e9468a0975f057f395f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BattlemodeAction
+  defaultColor: {r: 1, g: 1, b: 1, a: 1}
+  unusableColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   disp_CannotUseInThisTile: {fileID: 0}
   disp_outOfRange: {fileID: 0}
+  disp_NotEnoughAP: {fileID: 0}
   useImage: 0
   bgImg: {fileID: 0}
   img: {fileID: 0}
@@ -35155,6 +35198,7 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls: []
     vTableEntries: []
+  forceClearClickDetectionsOnClick: 1
   references:
     version: 2
     RefIds: []
@@ -40590,6 +40634,7 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls: []
     vTableEntries: []
+  forceClearClickDetectionsOnClick: 1
   references:
     version: 2
     RefIds: []
@@ -40980,6 +41025,7 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls: []
     vTableEntries: []
+  forceClearClickDetectionsOnClick: 1
   references:
     version: 2
     RefIds: []
@@ -43013,6 +43059,7 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls: []
     vTableEntries: []
+  forceClearClickDetectionsOnClick: 1
   references:
     version: 2
     RefIds: []
@@ -45036,6 +45083,7 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls: []
     vTableEntries: []
+  forceClearClickDetectionsOnClick: 1
   references:
     version: 2
     RefIds: []
@@ -51747,6 +51795,7 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls: []
     vTableEntries: []
+  forceClearClickDetectionsOnClick: 1
   references:
     version: 2
     RefIds: []
@@ -53516,6 +53565,7 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls: []
     vTableEntries: []
+  forceClearClickDetectionsOnClick: 1
   references:
     version: 2
     RefIds: []
@@ -55804,6 +55854,7 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls: []
     vTableEntries: []
+  forceClearClickDetectionsOnClick: 1
   references:
     version: 2
     RefIds: []
@@ -62061,6 +62112,7 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls: []
     vTableEntries: []
+  forceClearClickDetectionsOnClick: 1
   references:
     version: 2
     RefIds: []
@@ -62559,7 +62611,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -0.0009765625, y: 0}
+  m_AnchoredPosition: {x: -0.0031738281, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2142554885
@@ -63989,7 +64041,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9000184186444288182, guid: 67b2a97c792401d4b88ac5ba6863034c, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 399.31543
+      value: 399.3148
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects:
@@ -64070,8 +64122,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2c5938dfa2c14e9468a0975f057f395f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BattlemodeAction
+  defaultColor: {r: 1, g: 1, b: 1, a: 1}
+  unusableColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   disp_CannotUseInThisTile: {fileID: 0}
   disp_outOfRange: {fileID: 0}
+  disp_NotEnoughAP: {fileID: 0}
   useImage: 0
   bgImg: {fileID: 0}
   img: {fileID: 0}

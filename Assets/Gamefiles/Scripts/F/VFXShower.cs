@@ -5,6 +5,9 @@ using EMILtools.Extensions;
 using Sirenix.OdinInspector;
 using UnityEngine;
 
+
+
+
 public class VFXShower : MonoBehaviour
 {
     public enum SelfAttackingVFX

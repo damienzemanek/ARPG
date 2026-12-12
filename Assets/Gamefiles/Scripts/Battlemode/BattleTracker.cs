@@ -13,35 +13,12 @@ using static GridWorld;
 
 public class BattleTracker : DesignPatterns.CreationalPatterns.Singleton<BattleTracker>
 {
-    bool _hasQueuedAction => queuedPlayerAction.hasQueuedAction;
-    
     public enum Turn
     {
         Player,
         Enemy,
         Transitioning
     }
-
-    public FadeSettings usingActionFadeSettings;
-    [Required] public GameObject usingActionFadeTarg;
-    public float usingActionFadeAlpha = 0.6f;
-    public bool actionInProgress = false;
-    
-    [FormerlySerializedAs("gridWorld")] [Required] public GridWorld grid;
-    [Required] public BattlemodePlayerInstance player;
-    [Required] public BattlemodeActionsDisplay actionsDisplay;
-    [Required] public ActionUserViewer actionUserViewer;
-    [Required] public BattlemodeEndStateManagement endStateManagement;
-    [Required] public TurnDisplay turnDisplay;
-    [Required] public OpponentAI opponentAI;
-    [ReadOnly] public Turn currentTurn;
-
-    [ReadOnly, ShowIf("_hasQueuedAction"), ShowInInspector]
-    public QueuedAction queuedPlayerAction = new();
-    [ReadOnly, ShowInInspector] BattleConfig currentBattleConfig 
-        => SessionData.HasInstance && SessionData.Instance.currentBattleConfig != null 
-        ? SessionData.Instance.currentBattleConfig 
-        : null;
     
     public class QueuedAction
     {
@@ -73,8 +50,33 @@ public class BattleTracker : DesignPatterns.CreationalPatterns.Singleton<BattleT
             lookingForTarget = Role.None;
         }
     }
+
+    bool _hasQueuedAction => queuedPlayerAction.hasQueuedAction;
     
+    [BoxGroup("Settings")] public FadeSettings usingActionFadeSettings;
+    [BoxGroup("Settings")] public float usingActionFadeAlpha = 0.6f;
+    [BoxGroup("Settings")] public string hitCamAnimName = "Hit";
+    [BoxGroup("Settings")] public string hitEnemyCamAnimName = "HitRight";
+
+
+    [BoxGroup("Dependencies")] [Required] public GameObject usingActionFadeTarg;
+    [BoxGroup("Dependencies")] [Required] public GridWorld grid;
+    [BoxGroup("Dependencies")] [Required] public BattlemodePlayerInstance player;
+    [BoxGroup("Dependencies")] [Required] public BattlemodeActionsDisplay actionsDisplay;
+    [BoxGroup("Dependencies")] [Required] public ActionUserViewer actionUserViewer;
+    [BoxGroup("Dependencies")] [Required] public BattlemodeEndStateManagement endStateManagement;
+    [BoxGroup("Dependencies")] [Required] public TurnDisplay turnDisplay;
+    [BoxGroup("Dependencies")] [Required] public OpponentAI opponentAI;
+    [BoxGroup("Dependencies")] [Required] public Animator camAnimator;
     
+    [BoxGroup("ReadOnly")] public bool actionInProgress = false;
+    [BoxGroup("ReadOnly")] [ReadOnly] public Turn currentTurn;
+    [BoxGroup("ReadOnly")] [ReadOnly, ShowIf("_hasQueuedAction"), ShowInInspector] 
+                            public QueuedAction queuedPlayerAction = new();
+    [BoxGroup("ReadOnly")] [ReadOnly, ShowInInspector] BattleConfig currentBattleConfig 
+        => SessionData.HasInstance && SessionData.Instance.currentBattleConfig != null 
+        ? SessionData.Instance.currentBattleConfig 
+        : null;
 
     protected override void Awake() { base.Awake(); InitializeBattle(); }
 
@@ -89,8 +91,7 @@ public class BattleTracker : DesignPatterns.CreationalPatterns.Singleton<BattleT
         FadeEX.ResetFade(usingActionFadeSettings, false, usingActionFadeTarg, 0);
     }
     
-
-
+    
     public void SelectTile(BattleTile tile, bool backSelect = false)
     {
         if (actionInProgress) return;
@@ -749,6 +750,11 @@ public class BattleTracker : DesignPatterns.CreationalPatterns.Singleton<BattleT
         actionsDisplay.ShowEndTurnBtn(false);
         opponentAI.AttackAll(grid, EndEnemyTurn);
     }
-    
+
+    [Button]
+    public void PlayHitAnim(bool playerAttacker)
+    {
+        camAnimator.Play(playerAttacker ? hitCamAnimName : hitEnemyCamAnimName);
+    }
     
 }
