@@ -97,7 +97,7 @@ public sealed class SE_Psiosis : BattlemodeEffectStrategyInstance
     BattlemodeEffectStrategy_Decay NewDecayWithStacks(int turnStacks) => CreateInstance<BattlemodeEffectStrategy_Decay>
         (turnStacks, 0, 0, BattlemodeEffectConfigInstance.AddOccurance.AfterAction);
     
-    public override BattlemodeActionCtx ResolveEffectPreBeforeActing(
+    public override BattlemodeActionCtx ResolveEffectRightBeforeActing(
         OccupantCtx occupantCtx, 
         BattlemodeActionCtx actionCtx)
     {

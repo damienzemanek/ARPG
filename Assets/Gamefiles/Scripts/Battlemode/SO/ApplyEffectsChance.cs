@@ -2,6 +2,9 @@
 using System.Collections.Generic;
 using UnityEngine;
 
+
+
+
 [CreateAssetMenu(fileName = "Apply Effects Strategy", menuName = "ARPG/SO/Mark Strategy/Apply Effects Chance")]
 public class ApplyEffectsChance : BattleMutation
 {

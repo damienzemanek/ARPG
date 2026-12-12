@@ -615,29 +615,24 @@
         public void MutateStacksToAlreadyExistingEffect(BattlemodeEffectStrategyInstance effectToAdd)
         {
             var addCtx = effectToAdd.ctx;
+            var effects = effectToAdd.isSpecial ? specialEffects : currentEffects;
 
             foreach (var addStackCtx in addCtx.stackCtxs)
             {
-                Debug.Log("[EFFECT] Stacks: " + addStackCtx.stacks + " set directly? " + addStackCtx.setStacksDirectly + " instance time: " + addStackCtx.instanceEffectTime + "");
-                if(addStackCtx.stacks <= 0 && !addStackCtx.setStacksDirectly) continue;
-                Debug.Log("[EFFECT] Mutating stacks on tile: " + cfg?.name + " to already existing effect: " + effectToAdd.GetType().Name + " with stacks: " + addStackCtx.stacks + "");
-                
-                foreach (var effect in currentEffects)
+                if (addStackCtx.stacks <= 0 && !addStackCtx.setStacksDirectly) continue;
+                foreach (var effect in effects)
                 {
                     if (effect.GetType() != effectToAdd.GetType()) continue;
-                    if(!addStackCtx.setStacksDirectly)
-                        effect.GetStackCtx(addStackCtx.instanceEffectTime).stacks += effectToAdd.GetStackCtx(addStackCtx.instanceEffectTime).stacks;
-                    else
-                        effect.GetStackCtx(addStackCtx.instanceEffectTime).stacks = effectToAdd.GetStackCtx(addStackCtx.instanceEffectTime).stacks;
-                }
+                    
+                    ref var existing = ref effect.GetStackCtx(addStackCtx.instanceEffectTime);
+                    int incoming = effectToAdd.GetStackCtx(addStackCtx.instanceEffectTime).stacks;
+                    
+                    Debug.Log($"[EFFECT] {effect.GetType().Name} | {addStackCtx.instanceEffectTime} | Current Total Stacks: {effect.stacksTotal}");
+                    
+                    if (!addStackCtx.setStacksDirectly) existing.stacks += incoming;
+                    else existing.stacks = incoming;
 
-                foreach (var spEffect in specialEffects)
-                {
-                    if (spEffect.GetType() != effectToAdd.GetType()) continue;
-                    if(!addStackCtx.setStacksDirectly)
-                        spEffect.GetStackCtx(addStackCtx.instanceEffectTime).stacks += effectToAdd.GetStackCtx(addStackCtx.instanceEffectTime).stacks;
-                    else
-                        spEffect.GetStackCtx(addStackCtx.instanceEffectTime).stacks = effectToAdd.GetStackCtx(addStackCtx.instanceEffectTime).stacks;
+                    Debug.Log($"[EFFECT] {effect.GetType().Name} | {addStackCtx.instanceEffectTime} | New stacks: {existing.stacks}");
                 }
             }
         }
