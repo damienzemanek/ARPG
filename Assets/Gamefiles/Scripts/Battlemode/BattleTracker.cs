@@ -25,7 +25,7 @@ public class BattleTracker : DesignPatterns.CreationalPatterns.Singleton<BattleT
     public FadeSettings usingActionFadeSettings;
     [Required] public GameObject usingActionFadeTarg;
     public float usingActionFadeAlpha = 0.6f;
-    public bool isUsingAnAction = false;
+    public bool actionInProgress = false;
     
     [FormerlySerializedAs("gridWorld")] [Required] public GridWorld grid;
     [Required] public BattlemodePlayerInstance player;
@@ -93,7 +93,7 @@ public class BattleTracker : DesignPatterns.CreationalPatterns.Singleton<BattleT
 
     public void SelectTile(BattleTile tile, bool backSelect = false)
     {
-        if (isUsingAnAction) return;
+        if (actionInProgress) return;
         Debug.Log("Selected Tile: [" + tile.row + ", " + tile.col + "]");
        
         if (queuedPlayerAction.hasQueuedAction)
@@ -151,7 +151,6 @@ public class BattleTracker : DesignPatterns.CreationalPatterns.Singleton<BattleT
     // - Doesnt need a range check due to selection restrictions
     public IEnumerator C_PlayerUseActionOnTargetTile(QueuedAction queuedAction, Role targetRole)
     {
-        isUsingAnAction = true;
         bool isEmptyTileTargeted = false;
         RoleTarget selectedTarget = null;
         BattleTile targetTile = queuedAction.actionCtx.targetedTile;
@@ -198,7 +197,6 @@ public class BattleTracker : DesignPatterns.CreationalPatterns.Singleton<BattleT
         queuedAction.hasQueuedAction = false;
         
         UnSelectAll();
-        isUsingAnAction = false;
     }
 
     public IEnumerator C_FadeInActionViewer(GameObject actor, GameObject target, bool leftIsActor)
@@ -222,6 +220,7 @@ public class BattleTracker : DesignPatterns.CreationalPatterns.Singleton<BattleT
         QueuedAction queuedAction, 
         bool leftIsActor)
     {
+        actionInProgress = true;
         BattleTile actorTile = queuedAction.actorTile;
         BattleTile targetTile = queuedAction.actionCtx.targetedTile;
         bool actorIsPlayer = false;
@@ -336,7 +335,8 @@ public class BattleTracker : DesignPatterns.CreationalPatterns.Singleton<BattleT
         targetOccupantCtx?.TargetAddAdditionalEffects(queuedAction.actionCtx);
         
         grid.UpdateGrid(); // Updates AP and HP through transient stats
-        
+        actionInProgress = false;
+
         // TODO:
         // Check for win or lose
         // Load Exploration scene,

@@ -88,7 +88,7 @@ public class BattlemodePlayerInstance : MonoBehaviour
     [Button]
     public void BackZoomEsc()
     {
-        if (BattleTracker.Instance.isUsingAnAction) return;
+        if (BattleTracker.Instance.actionInProgress) return;
         
         if (zoomState.Equals(ZoomState.ZoomedIntoTile)) 
         {
@@ -121,7 +121,7 @@ public class BattlemodePlayerInstance : MonoBehaviour
 
     public void ScrollUpMoveLeft(bool scroll)
     {
-        if (BattleTracker.Instance.isUsingAnAction) return;
+        if (BattleTracker.Instance.actionInProgress) return;
         if(zoomState.Equals(ZoomState.ZoomedIntoTile)) return;
         transform.position = Vector3.SmoothDamp(
             transform.position,
@@ -134,7 +134,7 @@ public class BattlemodePlayerInstance : MonoBehaviour
     }
     public void ScrollUpMoveRight(bool scroll)
     {
-        if (BattleTracker.Instance.isUsingAnAction) return;
+        if (BattleTracker.Instance.actionInProgress) return;
         if(zoomState.Equals(ZoomState.ZoomedIntoTile)) return;
         transform.position = Vector3.SmoothDamp(
             transform.position,
