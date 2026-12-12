@@ -128,6 +128,8 @@ public class BattlemodePlayerInstance : MonoBehaviour
             maxLeftPos,
             ref playerSmoothingVelocity,
             scroll ? scrollSmoothingRate : ADsmoothingRate);
+        
+        Debug.Log("Scrolling left");
 
     }
     public void ScrollUpMoveRight(bool scroll)
@@ -139,6 +141,7 @@ public class BattlemodePlayerInstance : MonoBehaviour
             maxRightPos,
             ref playerSmoothingVelocity,
             scroll ? scrollSmoothingRate : ADsmoothingRate);
+        Debug.Log("Scrolling right");
     }
 
     void Update()

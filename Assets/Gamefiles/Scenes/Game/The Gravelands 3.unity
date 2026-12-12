@@ -135478,6 +135478,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1671739336}
     m_Modifications:
+    - target: {fileID: 2190467795875998414, guid: 7761d5e6a92fbc741a01062a26f5cbad, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f955354c3120281418199cd5d1b57b59, type: 2}
+    - target: {fileID: 6747176308134408468, guid: 7761d5e6a92fbc741a01062a26f5cbad, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f955354c3120281418199cd5d1b57b59, type: 2}
     - target: {fileID: 8637963148864546643, guid: 7761d5e6a92fbc741a01062a26f5cbad, type: 3}
       propertyPath: m_Name
       value: BellaVallejo_Blockout_Chest_01
@@ -143632,6 +143640,32 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 9073500169739405434, guid: b5d1e014b946c3841bae763b66144fb2, type: 3}
   m_PrefabInstance: {fileID: 1001571118}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1002029767 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1531470495458745017, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+  m_PrefabInstance: {fileID: 2112055356}
+  m_PrefabAsset: {fileID: 0}
+--- !u!65 &1002029773
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1002029767}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.9999999, y: 1, z: 1}
+  m_Center: {x: -0.0000009536743, y: 0, z: -0.00000047683716}
 --- !u!1 &1003341764
 GameObject:
   m_ObjectHideFlags: 0
@@ -257784,6 +257818,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 27743c10d5ec65a49aa10361795c949a, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: deeb3194323bd134ab0b84a0c81a76bb, type: 2}
     - target: {fileID: 919132149155446097, guid: 27743c10d5ec65a49aa10361795c949a, type: 3}
       propertyPath: m_Name
       value: MandyWang_Obelisk
@@ -259268,7 +259306,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 0.6037736, g: 0.5026244, b: 0.15663938, a: 1}
-  m_Intensity: 1
+  m_Intensity: 28.4
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -292809,6 +292847,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1671739336}
     m_Modifications:
+    - target: {fileID: 2190467795875998414, guid: 7761d5e6a92fbc741a01062a26f5cbad, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f955354c3120281418199cd5d1b57b59, type: 2}
+    - target: {fileID: 6747176308134408468, guid: 7761d5e6a92fbc741a01062a26f5cbad, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f955354c3120281418199cd5d1b57b59, type: 2}
     - target: {fileID: 8637963148864546643, guid: 7761d5e6a92fbc741a01062a26f5cbad, type: 3}
       propertyPath: m_Name
       value: BellaVallejo_Blockout_Chest_01 (2)
@@ -307853,12 +307899,16 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3761404014496994657, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.9618692
+      objectReference: {fileID: 0}
+    - target: {fileID: 3761404014496994657, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
       propertyPath: m_LocalScale.y
       value: 2.7978308
       objectReference: {fileID: 0}
     - target: {fileID: 3761404014496994657, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.5602572
+      value: 2.0924609
       objectReference: {fileID: 0}
     - target: {fileID: 3761404014496994657, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -307928,13 +307978,46 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7368784643045992829, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
     - target: {fileID: 7865355028262307408, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
       propertyPath: m_LocalScale.x
       value: 5.8095875
       objectReference: {fileID: 0}
+    - target: {fileID: 7865355028262307408, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.42638212
+      objectReference: {fileID: 0}
+    - target: {fileID: 7865355028262307408, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.99
+      objectReference: {fileID: 0}
+    - target: {fileID: 7865355028262307408, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.9999764
+      objectReference: {fileID: 0}
+    - target: {fileID: 7865355028262307408, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7865355028262307408, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.006870568
+      objectReference: {fileID: 0}
+    - target: {fileID: 7865355028262307408, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7865355028262307408, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0.787
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 5638667588508493554, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
     - {fileID: 6205767044865177868, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+    - {fileID: 4993494189818736829, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 6620549338729336885, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
@@ -307944,6 +308027,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6494464673538611530, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1167800740}
+    - targetCorrespondingSourceObject: {fileID: 1531470495458745017, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1002029773}
   m_SourcePrefab: {fileID: 100100000, guid: 07afb8d6854143a45b7d2ed14cfe7f8f, type: 3}
 --- !u!4 &2112055357 stripped
 Transform:
@@ -313271,7 +313357,7 @@ Camera:
   far clip plane: 500
   field of view: 80
   orthographic: 1
-  orthographic size: 11
+  orthographic size: 14
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -318283,8 +318369,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8420627811078912983}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.43318874, y: 0, z: 0, w: 0.90130323}
-  m_LocalPosition: {x: 52.86094, y: 30, z: 3.6937199}
+  m_LocalRotation: {x: 0.3826835, y: 0.000000027501837, z: -0.000000011391636, w: 0.9238795}
+  m_LocalPosition: {x: 52.86094, y: 35, z: 6}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
