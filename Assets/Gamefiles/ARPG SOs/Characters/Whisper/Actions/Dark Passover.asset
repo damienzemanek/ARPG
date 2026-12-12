@@ -24,7 +24,8 @@ MonoBehaviour:
   moveToSelectedEmptyTile: 0
   actionIdentifier: 12
   actionQualifier: 0
-  markStrategy: {fileID: 0}
+  markStrategies: []
+  battleMutations: []
   targetedBodyPart: 0
   useActionAnim: 1
   useActionDelays: 1
@@ -33,6 +34,9 @@ MonoBehaviour:
   dmgMultiplier: 0
   healPercentage: 0
   armorIncreasePercentage: 0
+  selfDmgMultiplier: 0
+  selfHealPercentage: 0
+  self_armorIncreasePercentage: 0
   capArmorIncrease: 0
   targetingCfg:
     targetingPatternAdditive: 0
@@ -64,7 +68,10 @@ MonoBehaviour:
       type: {class: SE_Psiosis, ns: , asm: Assembly-CSharp}
       data:
         ctx:
-          stackCtxs: []
+          stackCtxs:
+          - instanceEffectTime: 1
+            stacks: 1
+            setStacksDirectly: 0
     - rid: 5090622939719008377
       type: {class: BattlemodeEffectStrategy_Vulnerable, ns: , asm: Assembly-CSharp}
       data:

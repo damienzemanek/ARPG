@@ -183,7 +183,8 @@ public class GridWorld : MonoBehaviour
                     }
                     break;
                 case Role.Ally:
-                    if (!tile.IsAlly(myTile.occupantCtx.cfg))
+                    if (!tile.IsAlly(myTile.occupantCtx.cfg)
+                        && !tile.IsSelf(myTile.occupantCtx.cfg))
                     {
                         ret.Remove(tile);
                         tile.SetUnselectable(true);
@@ -407,41 +408,35 @@ public class GridWorld : MonoBehaviour
         {
             foreach (var tile in inRangeTiles)
             {
-                if(tile.colRank == BattleTile.ColRank.Left1 || 
-                   tile.colRank == BattleTile.ColRank.Left2 || 
-                   tile.colRank == BattleTile.ColRank.Left3)
+                if(tile.section == BattlefieldSection.Left) ret.Remove(tile);
+                if(tile.colRank is BattleTile.ColRank.Left1 or BattleTile.ColRank.Left2 or BattleTile.ColRank.Left3)
                     ret.Remove(tile);
                 if(tile.section == BattlefieldSection.OutOfBounds) ret.Remove(tile);
                 if(tile.section == excludeSection) ret.Remove(tile);
             }
-            
-            return ret;
         }
 
         if (excludeSection == BattlefieldSection.Contested)
         {
             foreach (var tile in inRangeTiles)
             {
+                if(tile.section == BattlefieldSection.Contested) ret.Remove(tile);
                 if(tile.colRank == BattleTile.ColRank.Center) ret.Remove(tile);
                 if(tile.section == BattlefieldSection.OutOfBounds) ret.Remove(tile);
                 if(tile.section == excludeSection) ret.Remove(tile);
             }
-
-            return ret;
         }
 
         if (excludeSection == BattlefieldSection.Right)
         {
             foreach (var tile in inRangeTiles)
             {
-                if(tile.colRank == BattleTile.ColRank.Right1 || 
-                   tile.colRank == BattleTile.ColRank.Right2 || 
-                   tile.colRank == BattleTile.ColRank.Right3)
+                if(tile.section == BattlefieldSection.Right) ret.Remove(tile);
+                if(tile.colRank is BattleTile.ColRank.Right1 or BattleTile.ColRank.Right2 or BattleTile.ColRank.Right3)
                     ret.Remove(tile);
                 if(tile.section == BattlefieldSection.OutOfBounds) ret.Remove(tile);
                 if(tile.section == excludeSection) ret.Remove(tile);
             }
-            return ret;
         }
         
         return ret;

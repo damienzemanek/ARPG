@@ -24,7 +24,8 @@ MonoBehaviour:
   moveToSelectedEmptyTile: 0
   actionIdentifier: 7
   actionQualifier: 1
-  markStrategy: {fileID: 0}
+  markStrategies: []
+  battleMutations: []
   targetedBodyPart: 0
   useActionAnim: 1
   useActionDelays: 1
@@ -33,14 +34,17 @@ MonoBehaviour:
   dmgMultiplier: 0
   healPercentage: 10
   armorIncreasePercentage: 0
+  selfDmgMultiplier: 0
+  selfHealPercentage: 0
+  self_armorIncreasePercentage: 0
   capArmorIncrease: 0
   targetingCfg:
     targetingPatternAdditive: 0
     usableInRowRanks: 0
     targetRowRanks: 0
     targetCurrentRow: 0
-    usableInColRanks: 0
-    targetColRanks: 0
+    usableInColRanks: 7
+    targetColRanks: 7
     targetCurrentCol: 0
   movementCfg:
     direction: 0
@@ -52,11 +56,28 @@ MonoBehaviour:
   - addOccurance: 2
     defaultEffectStrategyValues:
       rid: 5090622939719008375
+  - addOccurance: 2
+    defaultEffectStrategyValues:
+      rid: 1565592698160939135
   effectsToApplyToSelf: []
   aoe: 0
   references:
     version: 2
     RefIds:
+    - rid: 1565592698160939135
+      type: {class: SE_Solemnity, ns: , asm: Assembly-CSharp}
+      data:
+        ctx:
+          stackCtxs:
+          - instanceEffectTime: 1
+            stacks: 0
+            setStacksDirectly: 1
+          - instanceEffectTime: 0
+            stacks: 0
+            setStacksDirectly: 1
+          - instanceEffectTime: 2
+            stacks: 0
+            setStacksDirectly: 1
     - rid: 5090622939719008375
       type: {class: BattlemodeEffectStrategy_CriticalAvaliable, ns: , asm: Assembly-CSharp}
       data:

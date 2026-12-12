@@ -17,7 +17,7 @@ public sealed class SE_Deadeye : BattlemodeEffectStrategyInstance
         Debug.Log("[SP EFFECT] Killshot: Resolving");
         if (occupantCtx is not BattlerOccupantCtx battlerOccupantCtx)
         {
-            Debug.LogError("Trying to apply Killshot effect to non-battler occupant");
+            Debug.LogWarning("Trying to apply Killshot effect to non-battler occupant");
             return actionCtx;
         }
         if (actionCtx.cfg.actionName != "Killshot") return actionCtx;
@@ -44,7 +44,7 @@ public sealed class SE_Solemnity : BattlemodeEffectStrategyInstance
         Debug.Log("[SP EFFECT] Solemnity: Resolving");
         if (occupantCtx is not BattlerOccupantCtx battlerOccupantCtx)
         {
-            Debug.LogError("Trying to apply Solemnity effect to non-battler occupant");
+            Debug.LogWarning("Trying to apply Solemnity effect to non-battler occupant");
             return actionCtx;
         }
         if (actionCtx.cfg.actionName != "Auxilium") return actionCtx;
@@ -104,7 +104,7 @@ public sealed class SE_Psiosis : BattlemodeEffectStrategyInstance
         Debug.Log("[SP EFFECT] Psiosis: Resolving");
         if (occupantCtx is not BattlerOccupantCtx battlerOccupantCtx)
         {
-            Debug.LogError("Trying to apply Psiosis effect to non-battler occupant");
+            Debug.LogWarning("Trying to apply Psiosis effect to non-battler occupant");
             return actionCtx;
         }
         if (actionCtx.cfg.actionName != "Mind Rend") return actionCtx;

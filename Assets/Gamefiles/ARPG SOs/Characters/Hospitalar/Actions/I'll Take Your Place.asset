@@ -34,6 +34,9 @@ MonoBehaviour:
   dmgMultiplier: 0
   healPercentage: 0
   armorIncreasePercentage: 2
+  selfDmgMultiplier: 0
+  selfHealPercentage: 0
+  self_armorIncreasePercentage: 0
   capArmorIncrease: 0
   targetingCfg:
     targetingPatternAdditive: 1
@@ -57,10 +60,21 @@ MonoBehaviour:
   - addOccurance: 2
     defaultEffectStrategyValues:
       rid: 9034069785712787578
+  - addOccurance: 2
+    defaultEffectStrategyValues:
+      rid: 1565592698160939136
   aoe: 0
   references:
     version: 2
     RefIds:
+    - rid: 1565592698160939136
+      type: {class: SE_Solemnity, ns: , asm: Assembly-CSharp}
+      data:
+        ctx:
+          stackCtxs:
+          - instanceEffectTime: 1
+            stacks: 2
+            setStacksDirectly: 0
     - rid: 5090622939719008376
       type: {class: BattlemodeEffectStrategy_CriticalAvaliable, ns: , asm: Assembly-CSharp}
       data:

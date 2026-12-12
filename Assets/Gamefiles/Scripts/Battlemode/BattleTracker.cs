@@ -534,8 +534,10 @@ public class BattleTracker : DesignPatterns.CreationalPatterns.Singleton<BattleT
         
         var inRangeTiles = grid.GetInRangeTiles(actionCtx, tile);
         
-        if (actionCtx.cfg.moveToSelectedEmptyTile)
+        if (actionCtx.cfg.roleTarget == Role.Ally || actionCtx.cfg.roleTarget == Role.Self)
             inRangeTiles = grid.ExcludeSection(BattlefieldSection.Right, inRangeTiles);
+        else if(actionCtx.cfg.roleTarget == Role.Enemy)
+            inRangeTiles = grid.ExcludeSection(BattlefieldSection.Left, inRangeTiles);
 
         Debug.Log(string.Join(", ", inRangeTiles.Select(t => $"[{t.row}, {t.col}]")));
 

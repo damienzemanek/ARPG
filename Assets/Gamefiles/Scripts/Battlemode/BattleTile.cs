@@ -388,7 +388,7 @@ public class BattleTile : MonoBehaviour
     public bool IsAlly(OccupantCfg selfConfig)
     {
         bool ret = occupantCtx?.cfg is CharacterConfig && !IsSelf(selfConfig);
-        Debug.Log("[ALLY CHECK] " + ret);
+        Debug.Log($"[ALLY CHECK] on tile ({col}, {row}): is: {ret}");
         return ret;
     }
     public bool IsEmptyTile() => occupantCtx == null;

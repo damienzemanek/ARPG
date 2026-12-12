@@ -355,6 +355,7 @@ public class BattlemodeActionsDisplay : MonoBehaviour
             }
             if (allInRangeTiles.Any(inRange => inRange.row == t.row && inRange.col == t.col))
             {
+                if(actionCtx.cfg.roleTarget == BattlemodeActionConfig.Role.Ally && (t.col is 4 || t.col is 5 || t.col is 6)) continue;
                 t.SetActionRangeTileState(ActionRangeTile.TileState.InRange);
                 Debug.Log("InRange Tile: " + t.row + ", " + t.col);
                 continue;
@@ -398,17 +399,20 @@ public class BattlemodeActionsDisplay : MonoBehaviour
     {
         bool inRange = BattleTracker.Instance.IsInTargettableRange(actionCtx, tile, out allInRangeTiles);
         BattleTracker.Instance.GetUsableTiles(actionCtx, tile, out allInUsableTiles);
-        var apToUse = actionCtx.ap + actionCtx.apDelta;
-        var apAmount = ((CharacterOccupantCtx)tile.occupantCtx).currentAP;
-        bool hasAp = apAmount >= apToUse;
         
         actionSlot.ResetDisplays();
 
         if (actionCtx.cfg.actionName == "Move") return;
-
-        if (!hasAp) 
-            { actionSlot.RangeMutateAction(BattlemodeAction.RangeMutateActionDisplay.NotEnoughAP); return; }
         
+        if (tile.occupantCtx is CharacterOccupantCtx coc)
+        {
+            var apToUse = actionCtx.ap + actionCtx.apDelta;
+            var apAmount = ((CharacterOccupantCtx)tile.occupantCtx).currentAP;
+            bool hasAp = apAmount >= apToUse;
+            if (!hasAp) 
+                { actionSlot.RangeMutateAction(BattlemodeAction.RangeMutateActionDisplay.NotEnoughAP); return; }
+        }
+
         if (BattleTracker.Instance.IsInUsableTile(actionCtx, tile))
         {
             if(!inRange)

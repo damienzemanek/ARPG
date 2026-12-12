@@ -33,7 +33,6 @@ public class EquipmentMenuActionsDisplay : MonoBehaviour
     void OnEnable()
     {
         Refresh();
-        PullInEquippedData();
     }
 
     public void PullInEquippedData()
