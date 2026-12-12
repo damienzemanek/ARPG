@@ -4019,7 +4019,7 @@ Camera:
   far clip plane: 500
   field of view: 80
   orthographic: 1
-  orthographic size: 11
+  orthographic size: 13
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -6028,8 +6028,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TopDownPlayer
   data:
     config:
-      moveSpeed: 6.5
-      rotationSpeed: 5.5
+      moveSpeed: 8
+      rotationSpeed: 6
     walkInput: {x: 0, y: 0}
     interactionInput:
       value: 0
@@ -18155,7 +18155,7 @@ MonoBehaviour:
     CustomLookAtTarget: 0
   Lens:
     FieldOfView: 80
-    OrthographicSize: 15
+    OrthographicSize: 13
     NearClipPlane: 0.05
     FarClipPlane: 500
     Dutch: 0
