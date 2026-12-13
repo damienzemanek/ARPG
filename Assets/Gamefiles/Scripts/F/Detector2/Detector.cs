@@ -53,7 +53,13 @@ public abstract class Detector : MonoBehaviour, IDetectionResponsive
     void DetectingImpl(GameObject go)
     {
         foreach (var detectPredicate in detectPredicates)
-            if (!detectPredicate.Evaluate()) return;
+            if (!detectPredicate.Evaluate())
+            {
+                Debug.Log("Detector " + name + " failed predicate " + detectPredicate.name);
+                return;
+            }
+        
+        Debug.Log("Detector " + name + " detected " + go.name);
         detections.Add(go);
         gate?.PartialDetect(go);
         OnDetect?.Invoke(go);

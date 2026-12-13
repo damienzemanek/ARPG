@@ -13,11 +13,11 @@ public class BattleSO_MethodVTable : SO_MethodVTable
     public string camZoomAnimName;
     public List<RewardConfigData> rewards = new();
     
-    public void LoadBattle(GameObject playerObj, GameObject triggerObj, BattleConfig battleConfig, List<RewardConfigData> rewards)
+    public void LoadBattle(GameObject playerObj, GameObject triggerObj, List<BattleConfig> battleConfig, List<RewardConfigData> rewards)
     {
         if (!playerObj.Has(out PlayerInstance playerInstance)) return;
         var fade = PlayerScreenFade.Instance.fadeTarg;
-        SessionData.Instance.currentBattleConfig = battleConfig;
+        SessionData.Instance.currentBattleConfig = battleConfig.Rand();
         SessionData.Instance.currentBattlemodePotentialRewards = rewards;
         SaverService.Instance.GetSaverAndData<ARPG_SavedDataSO>(out var saver, out var data);
         data.currentCharacterWorldLocation = new Pose(playerObj.transform);
