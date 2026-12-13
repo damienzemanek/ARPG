@@ -20,7 +20,7 @@ public sealed class SE_Deadeye : BattlemodeEffectStrategyInstance
             Debug.LogWarning("Trying to apply Killshot effect to non-battler occupant");
             return actionCtx;
         }
-        if (actionCtx.cfg.actionName != "Killshot") return actionCtx;
+        if (actionCtx.cfg.actionName != "Deadeye") return actionCtx;
         if (stacksTotal <= 0) return actionCtx;
         actionCtx.deltaDmgMultiplier += (100 * stacksTotal);
         if(stacksTotal > 1)

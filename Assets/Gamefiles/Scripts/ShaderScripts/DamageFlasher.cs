@@ -46,7 +46,6 @@ public class DamageFlasher : MonoBehaviour
 
     void Awake() => InitializeMatsWithSprites();
     
-    [Button]
     public void InitializeMatsWithSprites()
     {
         if(sprites == null || sprites.Length == 0) { Debug.LogError("No Sprites Assigned to Damage Flasher"); return; }
