@@ -29,6 +29,7 @@ public abstract class Detector : MonoBehaviour, IDetectionResponsive
     public bool enter;
     [ShowIf("stay")] public float stayDetectionInterval = 0.5f;
     [ShowIf("stay")] [Range(0,1)] public float stayProcChance = 1f;
+    [ShowIf("stay"), ReadOnly] public bool detectingInProgress = false;
     [ReadOnly] public List<GameObject> detections = new List<GameObject>();
     [ReadOnly, ShowIf("stay"), ShowInInspector, NonSerialized] public Dictionary<GameObject, StayDetection> stayDetections = new();
     
@@ -66,20 +67,43 @@ public abstract class Detector : MonoBehaviour, IDetectionResponsive
         stayDetections[go] = new StayDetection {detected = go, stayTimer = stayDetectionInterval};
     }
 
+    StayDetection[] stayDetectionCache = Array.Empty<StayDetection>();
+    GameObject[] stayDetectionKeysCache = Array.Empty<GameObject>();
+
     protected virtual void Update()
     {
         if(!stay) return;
-        foreach (var stayDetection in stayDetections)
+
+        if(stayDetectionCache.Length != stayDetections.Count)
         {
-            var detection = stayDetection.Value;
+            stayDetectionCache = new StayDetection[stayDetections.Count];
+            stayDetectionKeysCache = new GameObject[stayDetections.Count];
+        }
+
+        int i = 0;
+        foreach (var pair in stayDetections)
+        {
+            stayDetectionKeysCache[i] = pair.Key;
+            stayDetectionCache[i++] = pair.Value;
+        }
+        
+        detectingInProgress = i > 0;
+
+        for(int j = 0; j < i; j++)
+        {
+            var detection = stayDetectionCache[j];
             detection.stayTimer -= Time.deltaTime;
-            if (detection.stayTimer <= 0)
+
+            if(detection.stayTimer <= 0)
             {
-                if(UnityEngine.Random.value <= stayProcChance) 
+                if(UnityEngine.Random.value <= stayProcChance)
                     DetectingImpl(detection.detected);
-                detection.stayTimer = 0;
+
+                detection.stayTimer = stayDetectionInterval;
             }
-            stayDetections[stayDetection.Key] = detection;
+
+            if(stayDetections.ContainsKey(stayDetectionKeysCache[j]))
+                stayDetections[stayDetectionKeysCache[j]] = detection;
         }
     }
 
