@@ -21,17 +21,21 @@ public class EE_BlessedRosary : BattlemodeEffectStrategyInstance
     {
         if (occupantCtx is not BattlerOccupantCtx battlerOccupantCtx)
         {
-            Debug.LogError("Trying to apply EE_BlessedRosary effect to non-battler occupant");
+            Debug.LogWarning("Trying to apply EE_BlessedRosary effect to non-battler occupant");
             return actionCtx;
         }
 
         if (battlerOccupantCtx.currentHp <= 0 && triggerCount < maxTriggerCount)
         {
+            Debug.Log("EE_BlessedRosary: Attempting Preventing death and coming back with 1 HP");
             if (Random.value < 0.5f)
             {
+                Debug.Log("EE_BlessedRosary: PROC'D!");
                 battlerOccupantCtx.currentHp = 1;
                 triggerCount++;
             }
+            else
+                Debug.Log("EE_BlessedRosary: DID NOT PROC!");
         }
         return actionCtx;
     }

@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9cbabeae1a39497386ffc9b91d77e364, type: 3}
+  m_Name: EQ_GamblersPlayingCard
+  m_EditorClassIdentifier: Assembly-CSharp::EquipmentConfig
+  itemData:
+    itemName: 'Warden''s Gauntlet '
+    amount: 0
+  itemType: 2
+  description: Attack Actions that cost 2 AP or less have a 50% chance to deal 150%
+    damage, 50% chance to deal 50% damage.
+  icon: {fileID: 21300000, guid: 8affda547f0c8094a84db0b156f43b9b, type: 3}
+  squareIcon: {fileID: 21300000, guid: 8affda547f0c8094a84db0b156f43b9b, type: 3}
+  equipmentEffect:
+    addOccurance: 0
+    defaultEffectStrategyValues:
+      rid: 1565592721089364081
+  references:
+    version: 2
+    RefIds:
+    - rid: 1565592721089364081
+      type: {class: EE_GamblersPlayingCard, ns: , asm: Assembly-CSharp}
+      data:
+        ctx:
+          stackCtxs: []
