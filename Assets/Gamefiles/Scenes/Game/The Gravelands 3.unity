@@ -138767,23 +138767,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 9073500169739405434, guid: b5d1e014b946c3841bae763b66144fb2, type: 3}
   m_PrefabInstance: {fileID: 969129280}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &969239946
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6de99956d36448138c7bebeac071a1b1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ARPG_ScenePersistencySO
-  schemaInfo:
-    hash: 4BBD8B8397B07DD8189AF3093E4D10DF008F3191B52C2D47E7976BB2B2C0A6AA
-    version: 0
-  persistencies: []
-  something: 0
 --- !u!1 &969289291
 GameObject:
   m_ObjectHideFlags: 0
@@ -276283,6 +276266,23 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 45599466795335361, guid: f4096d433d8e46e4e8dca824251aca4f, type: 3}
   m_PrefabInstance: {fileID: 1902501608}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1903576995
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6de99956d36448138c7bebeac071a1b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ARPG_ScenePersistencySO
+  schemaInfo:
+    hash: 4BBD8B8397B07DD8189AF3093E4D10DF008F3191B52C2D47E7976BB2B2C0A6AA
+    version: 0
+  persistencies: []
+  something: 0
 --- !u!1001 &1904065854
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -313794,7 +313794,7 @@ PrefabInstance:
     - target: {fileID: 975193510930968958, guid: 337ab958831e1af4fac77e62dab5f8f6, type: 3}
       propertyPath: currentData
       value: 
-      objectReference: {fileID: 969239946}
+      objectReference: {fileID: 1903576995}
     - target: {fileID: 2019036631639061851, guid: 337ab958831e1af4fac77e62dab5f8f6, type: 3}
       propertyPath: m_Name
       value: Required
