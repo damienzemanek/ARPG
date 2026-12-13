@@ -77,7 +77,8 @@ public class BattlemodeActionsDisplay : MonoBehaviour
     [BoxGroup("BattleInfo: Info")] [Required] public TextMeshProUGUI txt_CharacterMaxArmorNum;
     [BoxGroup("BattleInfo: Info")] [Required] public TextMeshProUGUI txt_CharacterDmgNum;
     [BoxGroup("BattleInfo: Info")] [Required] public GameObject displ_Equipment;
-
+    [BoxGroup("BattleInfo: Info")] [Required] public Image equipmentImg1;
+    [BoxGroup("BattleInfo: Info")] [Required] public Image equipmentImg2;
     
     [BoxGroup("BattleInfo: Action")] [Required] public TextMeshProUGUI txt_ActionName;
     [BoxGroup("BattleInfo: Action")] [Required] public TextMeshProUGUI txt_PlayerAPnum;
@@ -266,6 +267,28 @@ public class BattlemodeActionsDisplay : MonoBehaviour
             displ_IntentionsNumGO.SetActive(false);
             displ_PredictedNumGO.SetActive(false);
             moveAction.gameObject.SetActive(true);
+            
+            for (int i = 0; i < 2; i++)
+            {
+                if (characterCtx.equipmentConfigs.Count >= i + 1)
+                {
+                    if (i == 0) {
+                        equipmentImg1.sprite = characterCtx.equipmentConfigs[i].icon;
+                        equipmentImg1.gameObject.SetActive(true); }
+                    else if (i == 1) {
+                        equipmentImg2.sprite = characterCtx.equipmentConfigs[i].icon;
+                        equipmentImg2.gameObject.SetActive(true); }
+                }
+                else
+                {
+                    if (i == 0) {
+                        equipmentImg1.sprite = null;
+                        equipmentImg1.gameObject.SetActive(false); }
+                    else if (i == 1) {
+                        equipmentImg2.sprite = null;
+                        equipmentImg2.gameObject.SetActive(false); }
+                }
+            }
         }
         else if (tile.occupantCtx is EnemyOccupantCtx enemyOccupantCtx)
         {

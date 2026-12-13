@@ -31,7 +31,10 @@
         public List<BattlemodeActionConfig> exhuastedActionCfgs = new();
         [SerializeReference] public List<BattlemodeEffectStrategyInstance> currentEffects = new();
         [SerializeReference] public List<BattlemodeEffectStrategyInstance> specialEffects = new();
+        [SerializeReference] public List<BattlemodeEffectStrategyInstance> equipmentEffects = new();
+        [SerializeReference] public List<EquipmentConfig> equipmentConfigs = new();
 
+        
         public override OccupantCfg cfg { get => battlerCfg; set => battlerCfg = value as BattlerConfig;}
         public BattlerConfig battlerCfg;
         public BattlerOccupantCtx(BattlerConfig config)
@@ -169,6 +172,9 @@
                 
                 foreach (var spEffect in battlerOccupantCtx.specialEffects)
                     spEffect.ResolveEffecStartOfBattle(battlerOccupantCtx, queuedAction.actionCtx);
+                
+                foreach(var equipmentEffect in battlerOccupantCtx.equipmentEffects)
+                    equipmentEffect.ResolveEffecStartOfBattle(battlerOccupantCtx, queuedAction.actionCtx);
             }
         }
 
@@ -187,24 +193,32 @@
 
                 foreach (var spEffect in battlerOccupantCtx.specialEffects)
                     spEffect.ResolveEffecStartOfBattle(battlerOccupantCtx, action.actionCtx);
+                
+                foreach(var equipmentEffect in battlerOccupantCtx.equipmentEffects)
+                    equipmentEffect.ResolveEffecStartOfBattle(battlerOccupantCtx, action.actionCtx);
 
             }
         }
 
         #endregion
 
-        #region After Turn Ends
+        #region After Turn Ends/Starts
 
         public void ResolveAfterTurnEndsEffects(BattleTile tile)
         {
             if(this is not BattlerOccupantCtx battlerOccupantCtx) return;
-            
-            foreach (var effect in battlerOccupantCtx.currentEffects)
-                effect.ResolveEffectAfterTurnEnds(battlerOccupantCtx, tile);
-                
-            foreach (var spEffect in battlerOccupantCtx.specialEffects)
-                spEffect.ResolveEffectAfterTurnEnds(battlerOccupantCtx, tile);
-            
+            foreach (var effect in battlerOccupantCtx.currentEffects) effect.ResolveEffectAfterTurnEnds(battlerOccupantCtx, tile);
+            foreach (var spEffect in battlerOccupantCtx.specialEffects) spEffect.ResolveEffectAfterTurnEnds(battlerOccupantCtx, tile);
+            foreach(var equipmentEffect in battlerOccupantCtx.equipmentEffects) equipmentEffect.ResolveEffectAfterTurnEnds(battlerOccupantCtx, tile);
+            battlerOccupantCtx.currentEffects.RemoveAll(e => e.stacksTotal <= 0);
+        }
+
+        public void ResolveAfterTurnStartsEffects(BattleTile tile)
+        {
+            if(this is not BattlerOccupantCtx battlerOccupantCtx) return;
+            foreach (var effect in battlerOccupantCtx.currentEffects) effect.ResolveEffectAfterTurnStartsImplementation(battlerOccupantCtx, tile);
+            foreach (var spEffect in battlerOccupantCtx.specialEffects) spEffect.ResolveEffectAfterTurnStartsImplementation(battlerOccupantCtx, tile);
+            foreach(var equipmentEffect in battlerOccupantCtx.equipmentEffects) equipmentEffect.ResolveEffectAfterTurnStartsImplementation(battlerOccupantCtx, tile);
             battlerOccupantCtx.currentEffects.RemoveAll(e => e.stacksTotal <= 0);
         }
         
@@ -232,6 +246,9 @@
                 
                 foreach (var spEffect in occupantCtx.specialEffects)
                     spEffect.ResolveEffectPreBeforeActing(occupantCtx, action.actionCtx);
+                
+                foreach(var equipmentEffect in occupantCtx.equipmentEffects)
+                    equipmentEffect.ResolveEffectPreBeforeActing(occupantCtx, action.actionCtx);
             }
         }
         
@@ -250,6 +267,9 @@
                 
             foreach (var spEffect in occupantCtx.specialEffects)
                 spEffect.ResolveEffectPreBeforeActing(occupantCtx, preResolvedAction.actionCtx);
+            
+            foreach(var equipmentEffect in occupantCtx.equipmentEffects)
+                equipmentEffect.ResolveEffectPreBeforeActing(occupantCtx, preResolvedAction.actionCtx);
         }
         
         #endregion
@@ -270,6 +290,9 @@
             
             foreach (var spEffect in battlerOccupantCtx.specialEffects)
                 spEffect.ResolveEffectAfterActing(battlerOccupantCtx, actionCtx);
+            
+            foreach(var equipmentEffect in battlerOccupantCtx.equipmentEffects)
+                equipmentEffect.ResolveEffectAfterActing(battlerOccupantCtx, actionCtx);
         }
         
         public void ActorAddEffectsAfterActing(QueuedAction queuedActionCtx)
@@ -372,6 +395,9 @@
             // Resolve SP Effects that resolve before mutation
             foreach (var spEffect in specialEffects)
                 spEffect.TargetResolveEffectBeforeHitByActionRetargetCapable(occupantCtx, battleActionCtx);
+            
+            foreach (var equipmentEffect in equipmentEffects)
+                equipmentEffect.TargetResolveEffectBeforeHitByActionRetargetCapable(occupantCtx, battleActionCtx);
 
             if (battleActionCtx.retarget) return;
             
@@ -396,6 +422,9 @@
             // Resolve SP Effects that resolve before mutation
             foreach (var spEffect in specialEffects)
                 spEffect.TargetResolveEffectBeforeHitByAction(occupantCtx, battleActionCtx);
+            
+            foreach (var equipmentEffect in equipmentEffects)
+                equipmentEffect.TargetResolveEffectBeforeHitByAction(occupantCtx, battleActionCtx);
         }
         
         
@@ -413,6 +442,9 @@
             // Resolve Effects that resolve after mutation
             foreach (var effect in currentEffects)
                 effect.ResolveEffectAfterHitByAction(occupantCtx, battleActionCtx);
+            
+            foreach (var equipmentEffect in equipmentEffects)
+                equipmentEffect.ResolveEffectAfterHitByAction(occupantCtx, battleActionCtx);
 
             
             // Adding effects after resolve
@@ -641,7 +673,17 @@
             }
         }
         
-        
+        public void TakeInEquipments(List<EquipmentConfig> equipmentConfigs)
+        {
+            foreach (var equipmentConfig in equipmentConfigs)
+                TakeInEquipment(equipmentConfig);
+        }
+
+        public void TakeInEquipment(EquipmentConfig equipmentConfig)
+        {
+            equipmentEffects.Add(equipmentConfig.equipmentEffect.CreateNewEffectInstance());
+            equipmentConfigs.Add(equipmentConfig);
+        }
     }
 
     public class CharacterOccupantCtx : BattlerOccupantCtx
@@ -656,10 +698,21 @@
         {
             _config = config;
             
-            var charsData = SaverService.Instance.GetData<CharactersData_SavedDataSO>(out _);
-            var myCharsData = charsData.currentCharacterConfigurations.characterConfigs[config.occupantName];
-            var curLvl = charsData.GetCharacterData(config.occupantName).level;
-            myCharsData.GetStats(curLvl, out var stats);
+            SaverService.Instance.GetData<CharactersData_SavedDataSO>(out var allCharsData);
+            var myCharsData = allCharsData.GetCharacterData(config.occupantName);
+            var myCharsConfig = allCharsData.currentCharacterConfigurations.characterConfigs[config.occupantName];
+            
+            var curLvl = myCharsData.level;
+            myCharsConfig.GetStats(curLvl, out var stats);
+            
+            var maxEquippableEquipment = 2;
+            equipmentEffects.Clear();
+            for (int i = 0; (i < myCharsData.equippedEquipment.Count) && i < maxEquippableEquipment; i++)
+            {
+                if (!PersistentConfigurationDataHolder.Instance.equipmentsData.equipments.TryGetValue(
+                        myCharsData.equippedEquipment[i], out var equipmentCfg)) continue;
+                TakeInEquipment(equipmentCfg);
+            }
             
             maxArmor = stats.armor;
             currentArmor = stats.armor;

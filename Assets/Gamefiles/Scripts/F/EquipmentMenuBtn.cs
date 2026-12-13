@@ -7,6 +7,7 @@ using UnityEngine;
 
 public class EquipmentMenuBtn : MenuUISlot<EquipmentMenuActionsDisplay, EquipmentConfig>
 {
+    public string alreadyEquippedByChar = "";
     public TextMeshProUGUI txt_name;
     public bool hasUnlockedEquipment;
     
@@ -55,7 +56,14 @@ public class EquipmentMenuBtn : MenuUISlot<EquipmentMenuActionsDisplay, Equipmen
         bgImg.sprite = selectSprite;
         img.color = defaultColor;
         txt_name.color = defaultColor;
-        dependancy.SelectAction(this);
+        dependancy.SelectEquipment(this, alreadyEquippedByChar);
+    }
+
+    public void AlreadyEquippedByOtherCharacter(string charName)
+    {
+        Equip();
+        Default();
+        alreadyEquippedByChar = charName;
     }
     
 }

@@ -12,51 +12,37 @@ public class EE_ClockworkPendant : BattlemodeEffectStrategyInstance
 
     // If the character has 0 AP at the end of turn, gain 1 AP at the start of next turn.
 
-    bool isOutOfAP = false;
+    public bool isOutOfAP = false;
 
     public override void ResolveEffectAfterTurnEndsImplementation(OccupantCtx occupantCtx, BattleTile tile)
     {
-        if(occupantCtx is not BattlerOccupantCtx battlerOccupantCtx)
-        {
-            Debug.LogError("Trying to apply EE_ClockworkPendant effect to non-battler occupant");
-            return;
-        }
-        if(battlerOccupantCtx is not CharacterOccupantCtx characterOccupantCtx)
-        {
-            Debug.LogError("Trying to apply EE_ClockworkPendant effect to non-character battler occupant");
-            return;
-        }
+        if(occupantCtx is not BattlerOccupantCtx battlerOccupantCtx) {
+            Debug.LogWarning("Trying to apply EE_ClockworkPendant effect to non-battler occupant");
+            return; }
+        if(battlerOccupantCtx is not CharacterOccupantCtx characterOccupantCtx) {
+            Debug.LogWarning("Trying to apply EE_ClockworkPendant effect to non-character battler occupant");
+            return; }
 
         if (characterOccupantCtx.currentAP <= 0)
-        {
             isOutOfAP = true;
-        }
-        else
-        {
-            isOutOfAP = false;
-        }
-        return;
     }
 
-    public override BattlemodeActionCtx ResolveEffectPreBeforeActing(OccupantCtx occupantCtx, BattlemodeActionCtx actionCtx)
+    public override void ResolveEffectAfterTurnStartsImplementation(OccupantCtx occupantCtx, BattleTile tile)
     {
-        if(occupantCtx is not BattlerOccupantCtx battlerOccupantCtx)
-        {
-            Debug.LogError("Trying to apply EE_ClockworkPendant effect to non-battler occupant");
-            return actionCtx;
-        }
-        if(battlerOccupantCtx is not CharacterOccupantCtx characterOccupantCtx)
-        {
-            Debug.LogError("Trying to apply EE_ClockworkPendant effect to non-character battler occupant");
-            return actionCtx;
-        }
+        if(occupantCtx is not BattlerOccupantCtx battlerOccupantCtx) {
+            Debug.LogWarning("Trying to apply EE_ClockworkPendant effect to non-battler occupant");
+            return; }
+        if(battlerOccupantCtx is not CharacterOccupantCtx characterOccupantCtx) {
+            Debug.LogWarning("Trying to apply EE_ClockworkPendant effect to non-character battler occupant");
+            return; }
 
+        Debug.Log("Applying EE_ClockworkPendant effect, current AP is : " + characterOccupantCtx.currentAP + "");
         if (isOutOfAP)
         {
             characterOccupantCtx.currentAP += 1;
             isOutOfAP = false;
+            Debug.Log("Applied EE_ClockworkPendant effect, current AP is now: " + characterOccupantCtx.currentAP);
         }
-        return actionCtx;
     }
 
 }

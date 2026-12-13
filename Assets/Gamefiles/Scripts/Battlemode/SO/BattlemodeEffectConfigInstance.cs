@@ -307,6 +307,9 @@ public abstract class BattlemodeEffectStrategyInstance
         ResolveEffectAfterTurnEndsImplementation(occupantCtx, tile);
     }
     
+    public virtual void ResolveEffectAfterTurnStartsImplementation(
+        OccupantCtx occupantCtx, BattleTile tile) { }
+    
     public virtual void ResolveEffectAfterTurnEndsImplementation(
         OccupantCtx occupantCtx, BattleTile tile) { }
     

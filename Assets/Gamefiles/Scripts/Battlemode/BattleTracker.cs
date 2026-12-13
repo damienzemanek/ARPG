@@ -639,17 +639,28 @@ public class BattleTracker : DesignPatterns.CreationalPatterns.Singleton<BattleT
     
     public void StartPlayerTurn(bool firstTurn = false) 
     {
-        Debug.Log("Starting player turn");
+        grid.GetBattlerTiles(out var opponentTiles, out var playerTiles);
+
+        Debug.Log("Ended enemy turn, Starting player Turn");
+            
+        Debug.Log("[BattleTracker] Resolving Start of Turn effects for player.");
+        // Resolve End of Turn effects for player
+        foreach (var plTile in playerTiles)
+        {
+            if (plTile.occupantCtx is not CharacterOccupantCtx coc) continue;
+            coc.ResolveAfterTurnStartsEffects(plTile);
+            Debug.Log("[BattleTracker] Resolved Start of Turn Effect for character occupant:" + coc.cfg.name);
+        }
+        
+        grid.UpdateGrid();
         currentTurn = Turn.Player;
         if (IsBattleOver()) return;
-        grid.GetBattlerTiles(out var opponentTiles, out var playerTiles);
+        
         opponentTiles.ForEach(t =>
         {
-            if (t.occupantCtx is BattlerOccupantCtx boc)
-            {
-                boc.hasFreeIntent = true;
-                boc.hasFreeRequeue = true;
-            }
+            if (t.occupantCtx is not BattlerOccupantCtx boc) return;
+            boc.hasFreeIntent = true;
+            boc.hasFreeRequeue = true;
         });
         playerTiles.ForEach(t =>
         {
@@ -657,21 +668,10 @@ public class BattleTracker : DesignPatterns.CreationalPatterns.Singleton<BattleT
                 boc.hasFreeIntent = true;
         });
         if(opponentTiles.Count > 0) opponentAI.QueueOpponentActionsAtTurnStart(opponentTiles);
-
         
         actionsDisplay.ShowEndTurnBtn(true);
-        if (!firstTurn) //----------------- Regular Turns
-        {
-            Debug.Log("[BattleTracker] Resolving End of Turn effects for opponents.");
-            // Resolve end of turn effects for opponents
-            foreach (var oppTile in opponentTiles)
-            {
-                if (oppTile.occupantCtx is not EnemyOccupantCtx enemyOccupantCtx) continue;
-                enemyOccupantCtx.ResolveAfterTurnEndsEffects(oppTile);
-                Debug.Log("[BattleTracker] Resolved End of Turn Effect for enemy occupant:" + enemyOccupantCtx.cfg.name);
-            }
-        }
-        else  //-------------------------- Start of Battle
+
+        if (!firstTurn)
         {
             foreach (var opponentTile in opponentTiles)
             {
@@ -690,23 +690,47 @@ public class BattleTracker : DesignPatterns.CreationalPatterns.Singleton<BattleT
     public void EndPlayerTurn()
     {
         grid.GetBattlerTiles(out var opponentTiles, out var playerTiles);
-        if (opponentTiles.Count <= 0)
+        
+        StartCoroutine(C_EndPlayerTurn());
+        IEnumerator C_EndPlayerTurn()
         {
-            Won();
-            return;
-        }
-        Debug.Log("[BattleTracker] Resolving End of Turn effects for players.");
-        // Resolve End of Turn effects for player
-        foreach (var plrTile in playerTiles)
-        {
-            if (plrTile.occupantCtx is not CharacterOccupantCtx characterOccupantCtx) continue;
-            characterOccupantCtx.ResolveAfterTurnEndsEffects(plrTile);
-            Debug.Log("[BattleTracker] Resolved End of Turn Effect for character occupant:" + characterOccupantCtx.cfg.name);
+            Debug.Log("[BattleTracker] Resolving End of Turn effects for players.");
+            foreach (var plrTile in playerTiles)
+            {
+                if (plrTile.occupantCtx is not CharacterOccupantCtx characterOccupantCtx) continue;
+                characterOccupantCtx.ResolveAfterTurnEndsEffects(plrTile);
+                Debug.Log("[BattleTracker] Resolved End of Turn Effect for character occupant:" + characterOccupantCtx.cfg.name);
+            }
+            
+            grid.UpdateGrid();
+            if (IsBattleOver()) yield break;
+            
+            //if (currentTurn == Turn.Transitioning) yield break; // idk if this neccesary
+            
+            actionsDisplay.ShowEndTurnBtn(false);
+            turnDisplay.StartTurn(Turn.Enemy, StartEnemyTurnImplementation);
         }
         
-        if (currentTurn == Turn.Transitioning) return;
-        actionsDisplay.ShowEndTurnBtn(false);
-        turnDisplay.StartTurn(Turn.Enemy, EndPlayerTurnImplementation);
+        void StartEnemyTurnImplementation()
+        {
+            Debug.Log("Ended player turn, Starting Opponent Turn");
+            
+            Debug.Log("[BattleTracker] Resolving Start of Turn effects for opponents.");
+            // Resolve End of Turn effects for player
+            foreach (var opTile in opponentTiles)
+            {
+                if (opTile.occupantCtx is not EnemyOccupantCtx eoc) continue;
+                eoc.ResolveAfterTurnStartsEffects(opTile);
+                Debug.Log("[BattleTracker] Resolved Start of Turn Effect for enemy occupant:" + eoc.cfg.name);
+            }
+            
+            currentTurn = Turn.Enemy;
+            actionsDisplay.HideDisplay();
+            actionsDisplay.ShowEndTurnBtn(false);
+            grid.UpdateGrid();
+            
+            opponentAI.AttackAll(grid, EndEnemyTurn);
+        }
     }
 
     public IEnumerator C_StartBattle()
@@ -720,9 +744,28 @@ public class BattleTracker : DesignPatterns.CreationalPatterns.Singleton<BattleT
 
     public void EndEnemyTurn()
     {
-        if (currentTurn == Turn.Transitioning) return;
-        if (IsBattleOver()) return;
-        turnDisplay.StartTurn(Turn.Player, () => StartPlayerTurn(false));
+        StartCoroutine(C_EndEnemyTurn());
+        IEnumerator C_EndEnemyTurn()
+        {
+            grid.GetBattlerTiles(out var opponentTiles, out _);
+            Debug.Log("[BattleTracker] Resolving End of Turn effects for opponents.");
+            // Resolve end of turn effects for opponents
+            foreach (var oppTile in opponentTiles)
+            {
+                if (oppTile.occupantCtx is not EnemyOccupantCtx enemyOccupantCtx) continue;
+                enemyOccupantCtx.ResolveAfterTurnEndsEffects(oppTile);
+                Debug.Log("[BattleTracker] Resolved End of Turn Effect for enemy occupant:" + enemyOccupantCtx.cfg.name);
+            }
+            
+            grid.UpdateGrid();
+            yield return new WaitForSeconds(1f); // delay for after turn effects
+            //if (currentTurn == Turn.Transitioning) yield break; // idk if this neccesary
+            if (IsBattleOver()) yield break;
+            
+            grid.RefreshAllApsAndIntentions();
+            
+            turnDisplay.StartTurn(Turn.Player, () => StartPlayerTurn(false));
+        }
     }
 
     bool IsBattleOver()
@@ -741,15 +784,7 @@ public class BattleTracker : DesignPatterns.CreationalPatterns.Singleton<BattleT
         return false;
     }
     
-    void EndPlayerTurnImplementation()
-    {
-        Debug.Log("Ended player turn, Starting Opponent Turn");
-        grid.GetBattlerTiles(out _, out var playerTiles);
-        currentTurn = Turn.Enemy;
-        actionsDisplay.HideDisplay();
-        actionsDisplay.ShowEndTurnBtn(false);
-        opponentAI.AttackAll(grid, EndEnemyTurn);
-    }
+
 
     [Button]
     public void PlayHitAnim(bool playerAttacker)

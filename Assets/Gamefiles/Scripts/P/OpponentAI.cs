@@ -150,12 +150,12 @@ public class OpponentAI : MonoBehaviour
             }
             yield return StartCoroutine(C_OpponentUseAction(orderCtx, grid));
             
-            grid.RefreshAllApsAndIntentions();
             Debug.Log($"{orderCtx.eoc.cfg.occupantName} finished all attacks");
             yield return new WaitForSeconds(proto_delayBetweenAttackers);
             orderCtx.eoc.currentIntentUsageCtx.removedIntentions = 0;
         }
         grid.UpdateGrid();
+        Debug.Log("ALL ENEMIES DONE ATTACKING!");
         onAttacksComplete?.Invoke();
     }
 
