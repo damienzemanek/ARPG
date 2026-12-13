@@ -763,6 +763,9 @@ public class BattleTracker : DesignPatterns.CreationalPatterns.Singleton<BattleT
             if (IsBattleOver()) yield break;
             
             grid.RefreshAllApsAndIntentions();
+            grid.UpdateGrid();
+            
+            Debug.Log("Refresh Complete");
             
             turnDisplay.StartTurn(Turn.Player, () => StartPlayerTurn(false));
         }

@@ -479,6 +479,7 @@ public class GridWorld : MonoBehaviour
 
     public void RefreshAllApsAndIntentions()
     {
+        Debug.Log("[Grid] Refreshing all APS and Intentions");
         GetBattlerTiles(out var opponentTiles, out var playerTiles);
         foreach (var t in opponentTiles)
         {
