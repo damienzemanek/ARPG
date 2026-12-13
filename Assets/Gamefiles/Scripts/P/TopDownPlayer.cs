@@ -33,7 +33,7 @@ public enum PlayerStates { Idle, Walk, }
 public class TopDownPlayer : Singleton<TopDownPlayer>
 {
     public PlayerData data;
-    ProSM<PlayerData> sm;
+    public ProSM<PlayerData> sm;
     
     public CharacterController controller;
     public UiOrchestration uiOrchestration;

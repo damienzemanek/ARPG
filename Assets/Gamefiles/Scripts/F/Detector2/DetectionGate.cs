@@ -12,6 +12,7 @@ public interface IDetectionResponsive
 }
 
 
+
 /// <summary>
 /// Separate Object as child of DetectorUser
 /// </summary>

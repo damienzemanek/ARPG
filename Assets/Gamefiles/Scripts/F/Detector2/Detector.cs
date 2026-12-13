@@ -7,6 +7,7 @@ using UnityEngine.Events;
 
 public abstract class Detector : MonoBehaviour, IDetectionResponsive
 {
+    
     public enum DetectorType
     {
         Trigger,
@@ -15,20 +16,25 @@ public abstract class Detector : MonoBehaviour, IDetectionResponsive
         Raycast
     }
     
-    [Flags]
-    public enum DetectionState
+
+
+    public struct StayDetection
     {
-        None  = 0,
-        Enter = 1 << 0,
-        Exit  = 1 << 1,
-        Stay  = 1 << 2
+        public GameObject detected;
+        public float stayTimer;
     }
     
     public abstract DetectorType type { get; }
-    public DetectionState state;
-    public bool isRequired = true;
+    public bool stay;
+    public bool enter;
+    [ShowIf("stay")] public float stayDetectionInterval = 0.5f;
+    [ShowIf("stay")] [Range(0,1)] public float stayProcChance = 1f;
     [ReadOnly] public List<GameObject> detections = new List<GameObject>();
+    [ReadOnly, ShowIf("stay"), ShowInInspector, NonSerialized] public Dictionary<GameObject, StayDetection> stayDetections = new();
+    
     DetectionGate gate;
+
+    public List<PredicateSO> detectPredicates = new List<PredicateSO>();
     public Action<GameObject> OnDetect { get; set; }
     public Action<GameObject> OnUndetect { get; set; }
     public EmilEvent<GameObject> OnDetectINSP;
@@ -36,15 +42,45 @@ public abstract class Detector : MonoBehaviour, IDetectionResponsive
     
     
     public void SetGate(DetectionGate gate) => this.gate = gate;
-    public bool DoesntHandle(DetectionState state) => (this.state & state) != state;
     
     protected void Detect(GameObject go)
     {
         if(detections.Any(d => d == go)) return;
+        DetectingImpl(go);
+    }
+
+    void DetectingImpl(GameObject go)
+    {
+        foreach (var detectPredicate in detectPredicates)
+            if (!detectPredicate.Evaluate()) return;
         detections.Add(go);
         gate?.PartialDetect(go);
         OnDetect?.Invoke(go);
         OnDetectINSP?.Invoke(go);
+    }
+    
+    protected void Detecting(GameObject go)
+    {
+        if (!stay) return;
+        if (stayDetections.ContainsKey(go)) return;
+        stayDetections[go] = new StayDetection {detected = go, stayTimer = stayDetectionInterval};
+    }
+
+    protected virtual void Update()
+    {
+        if(!stay) return;
+        foreach (var stayDetection in stayDetections)
+        {
+            var detection = stayDetection.Value;
+            detection.stayTimer -= Time.deltaTime;
+            if (detection.stayTimer <= 0)
+            {
+                if(UnityEngine.Random.value <= stayProcChance) 
+                    DetectingImpl(detection.detected);
+                detection.stayTimer = 0;
+            }
+            stayDetections[stayDetection.Key] = detection;
+        }
     }
 
     protected void LoseDetect(GameObject go)
@@ -53,6 +89,7 @@ public abstract class Detector : MonoBehaviour, IDetectionResponsive
         gate?.PartialUndetect(go);
         OnUndetect?.Invoke(go);
         OnUndetectINSP?.Invoke(go);
+        if (stay) stayDetections.Remove(go);
     }
     
     public abstract bool IsDetected(GameObject go);

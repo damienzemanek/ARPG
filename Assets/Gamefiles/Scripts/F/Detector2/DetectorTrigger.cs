@@ -10,23 +10,22 @@ public class DetectorTrigger : Detector
     
     public void OnTriggerEnter(Collider other)
     {
-        if (DoesntHandle(DetectionState.Enter)) return;
+        if (!enter) return;
         if (tagRequirement.NotMet(other)) return;
         Detect(other.gameObject);
     }
     
     public void OnTriggerExit(Collider other)
     {
-        if (DoesntHandle(DetectionState.Exit)) return;
         if (tagRequirement.NotMet(other)) return;
         LoseDetect(other.gameObject);
     }
     
     public void OnTriggerStay(Collider other)
     {
-        if(DoesntHandle(DetectionState.Stay)) return;
+        if(!stay) return;
         if(tagRequirement.NotMet(other)) return;
-        Detect(other.gameObject);
+        Detecting(other.gameObject);
     }
     
     public override bool IsDetected(GameObject go) => detections.Any(d => d == go);

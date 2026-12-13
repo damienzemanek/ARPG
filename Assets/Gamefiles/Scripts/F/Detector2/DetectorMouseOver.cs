@@ -6,19 +6,18 @@ public class DetectorMouseOver : Detector
     
     void OnMouseEnter()
     {
-        if (DoesntHandle(DetectionState.Enter)) return;
+        if (!enter) return;
         Detect(gameObject);
     }
     
     void OnMouseExit()
     {
-        if (DoesntHandle(DetectionState.Exit)) return;
         LoseDetect(gameObject);
     }
 
     public void OnMouseOver()
     {
-        if (DoesntHandle(DetectionState.Stay)) return;
+        if (!stay) return;
         Detect(gameObject);
     }
 

@@ -9,7 +9,7 @@ public class InputReader_TopDown : MonoBehaviour, IA_TopDown.IPlayerActions
 {
     IA_TopDown ia;
     
-    [ShowInInspector, ReadOnly] TopDownPlayer receiver;
+    [ShowInInspector, ReadOnly] public TopDownPlayer receiver;
 
     void Awake()
     {

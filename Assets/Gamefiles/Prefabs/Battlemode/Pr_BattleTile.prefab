@@ -468,9 +468,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ae02a8cbd0224d088a2a3616d56a495c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DetectorMouseOver
-  state: 3
-  isRequired: 1
+  stay: 0
+  enter: 1
+  stayDetectionInterval: 0.01
+  stayProcChance: 1
   detections: []
+  detectPredicates: []
   OnDetectINSP:
     useUnityEvent: 1
     useVTable: 0
@@ -524,9 +527,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 73691242fdda48dd982ef7d0b608a338, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DetectorMouseClick
-  state: 3
-  isRequired: 1
+  stay: 0
+  enter: 1
+  stayDetectionInterval: 0.5
+  stayProcChance: 1
   detections: []
+  detectPredicates: []
   OnDetectINSP:
     useUnityEvent: 1
     useVTable: 0
@@ -553,6 +559,7 @@ MonoBehaviour:
       m_PersistentCalls:
         m_Calls: []
     vTableEntries: []
+  forceClearClickDetectionsOnClick: 1
   references:
     version: 2
     RefIds: []

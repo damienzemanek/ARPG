@@ -20,7 +20,7 @@ public class DetectorMouseClick : Detector
     void OnMouseDown()
     {
         if (EventSystem.current.IsPointerOverGameObject()) return;
-        if (DoesntHandle(DetectionState.Enter)) return;
+        if (!enter) return;
 
         Detect(gameObject);
         if(forceClearClickDetectionsOnClick) ForceClearAllDetections();
@@ -29,7 +29,6 @@ public class DetectorMouseClick : Detector
     void OnMouseUp()
     {
         if (EventSystem.current.IsPointerOverGameObject()) return;
-        if (DoesntHandle(DetectionState.Exit)) return;
 
         LoseDetect(gameObject);
     }
@@ -37,7 +36,7 @@ public class DetectorMouseClick : Detector
     public void OnMouseDrag()
     {
         if (EventSystem.current.IsPointerOverGameObject()) return;
-        if (DoesntHandle(DetectionState.Stay)) return;
+        if (!stay) return;
 
         Detect(gameObject);
     }
