@@ -2,7 +2,6 @@
 using System;
 using System.IO;
 using System.Linq;
-#if UNITY_EDITOR
 using UnityEditor;
 using UnityEngine;
 
@@ -283,5 +282,4 @@ public class {facadeName}InputReader :
             => File.WriteAllText(Path.Combine(path, fileName + ".cs"), content);
     }
 }
-#endif
 #endif

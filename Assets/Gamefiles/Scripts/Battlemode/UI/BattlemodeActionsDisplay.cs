@@ -33,7 +33,6 @@ public class BattlemodeActionsDisplay : MonoBehaviour
     
 
     public RectTransform combatDisplayRect;
-    public RectTransform vlg_actionsInfo;
 
     [BoxGroup("Special Effects")] [Required] public GameObject endTurnBtn;
     
@@ -474,8 +473,6 @@ public class BattlemodeActionsDisplay : MonoBehaviour
         for (int i = 0; i < actionConfig.effectsToApplyToSelf.Count; i++)
             effectDisplayPool.Get().PopulateEffect(actionConfig.effectsToApplyToSelf[i].CreateNewEffectInstance());
         
-        LayoutRebuilder.ForceRebuildLayoutImmediate(vlg_actionsInfo);
-
         combatDisplayRect.RefreshLayoutGroupsImmediateAndRecursive();
     }
 

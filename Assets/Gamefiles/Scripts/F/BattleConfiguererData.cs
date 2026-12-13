@@ -1,10 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using Sirenix.OdinInspector;
+
+#if UNITY_EDITOR
 using UnityEditor;
-using UnityEngine;
-using Sirenix.OdinInspector;
-using UnityEditor;
+#endif
+
 using UnityEngine;
 
 [Serializable]
