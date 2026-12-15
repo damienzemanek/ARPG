@@ -52,6 +52,8 @@ public class EquipmentMenuActionsDisplay : MonoBehaviour
     List<string> alreadyEquippedBuffer = new();
     public void PullInEquippedData()
     {
+        Refresh();
+        
         SaverService.Instance.GetSaverAndData<CharactersData_SavedDataSO>(out var saver, out var charData);
         var currSelectedCharData = charData.GetCharacterData(CharacterInfoDisplay.Instance.selectedCharacter);
         Debug.Log("Pulling in equipped data for " + currSelectedCharData.characterConfigName);
@@ -65,7 +67,8 @@ public class EquipmentMenuActionsDisplay : MonoBehaviour
         });
         equipmentInventorySlots.ForEach(s =>
         {
-            s.Dequip();
+            if(s.hasUnlockedEquipment)
+                s.Dequip();
             s.Default();
         });
         
@@ -94,8 +97,6 @@ public class EquipmentMenuActionsDisplay : MonoBehaviour
         {
             s.Default();
         });
-        
-        Refresh();
     }
 
     public void Refresh()
@@ -111,20 +112,15 @@ public class EquipmentMenuActionsDisplay : MonoBehaviour
         equipmentInventorySlots.ForEach(slot =>
         {
             slot.hasUnlockedEquipment = itemData.equipmentData
-                .Any(equipment => equipment.itemName == slot.cfg.equipmentEffect.effectName);
-            equipmentInventorySlots.ForEach(slot =>
+                .Any(equipment => equipment.itemName == slot.cfg.itemData.itemName);
+
+            if (!slot.hasUnlockedEquipment)
             {
-                slot.hasUnlockedEquipment = itemData.equipmentData
-                    .Any(equipment => equipment.itemName == slot.cfg.equipmentEffect.effectName);
+                Debug.Log("Locking slot: " + slot.cfg.name + " because it is not unlocked");
+                slot.Lock(); 
+            }
 
-                if (!slot.hasUnlockedEquipment)
-                {
-                    Debug.Log("Locking slot: " + slot.cfg.name + " because it is not unlocked");
-                    slot.Lock(); 
-                }
-
-                slot.Default();
-            });
+            slot.Default();
         });
 
         // Unlocked first, locked last. Alphabetically within each group.
@@ -242,7 +238,7 @@ public class EquipmentMenuActionsDisplay : MonoBehaviour
     public void ShowEquipmentInfo(EquipmentMenuBtn equipBtn)
     {
         go_infoDisplay.SetActive(true);
-        txt_currentlySelectedEquipment.text = equipBtn.cfg.name;
+        txt_currentlySelectedEquipment.text = equipBtn.cfg.itemData.itemName;
         txt_currentlySelectedEquipmentDesc.text = equipBtn.cfg.description;
     }
 }
