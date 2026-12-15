@@ -32,5 +32,24 @@ public class BattleSO_MethodVTable : SO_MethodVTable
         });
     }
     
+    public void LoadBattleFromSubRegion(GameObject playerObj, GameObject triggerObj, SubRegion subRegion)
+    {
+        if (!playerObj.Has(out PlayerInstance playerInstance)) return;
+        var fade = PlayerScreenFade.Instance.fadeTarg;
+        SessionData.Instance.currentBattleConfig = subRegion.battleConfigs.Rand();
+        SessionData.Instance.currentBattlemodePotentialRewards = subRegion.rewards.Rand().rewards;
+        SaverService.Instance.GetSaverAndData<ARPG_SavedDataSO>(out var saver, out var data);
+        data.currentCharacterWorldLocation = new Pose(playerObj.transform);
+        saver.Save();
+        
+        playerInstance.ToggleInputReading(false);
+        playerInstance.faderAnimator.PlayOnEnd(startBattlemodeEncounterAnimName, () => 
+        {
+            triggerObj.gameObject.SetActive(false);
+            playerInstance.cameraSystemAnimator.PlayOnEnd(camZoomAnimName, () =>
+                { Loader.Instance.LoadSceneAdditiveUnloadCurrent(loaderIndex); });
+        });
+    }
+    
 }
 

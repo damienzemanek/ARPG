@@ -48,8 +48,8 @@ public class BattlerDisplayGenerator : MonoBehaviour
         };
         if (color == buffColor || color == debuffColor) yield break;
         var display = Instantiate(dmgNumberDisplayPrefab, transform);
-        display.transform.position = spawnpos.position;
         display.transform.SetParent(null);
+        display.transform.position = spawnpos.position;
         var text = display.GetComponentInChildren<TextMeshPro>();
         string amountText = amount.ToString();
         text.color = crit ? critColor : color;

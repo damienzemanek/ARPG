@@ -35,6 +35,7 @@ public class PlayerEvents : MonoBehaviour
         allUI.gameObject.SetActive(true);
         uiOrchestration.HideAllUIs();
         player.gameObject.SetActive(false);
+        RegionUI.Instance.DisplayRegionUI("The Gravelands");
         StartCoroutine(C_Display());
         
         IEnumerator C_Display() 

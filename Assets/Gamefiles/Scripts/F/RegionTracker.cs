@@ -17,6 +17,7 @@ public class RegionTracker : Singleton<RegionTracker>
     }
     
     [Required] public RegionData regionData;
+    public SubRegion currentSubRegion;
     public List<SpawnLocation> spawnLocations;
     public EmilEvent<GameObject, PlayerEvent> OnSpawnPlayer;
 
@@ -31,7 +32,6 @@ public class RegionTracker : Singleton<RegionTracker>
             SessionData.Instance.currentPlayerEvent = PlayerEvent.MostRecentPosition;
         
         SpawnPlayer(SessionData.Instance.currentPlayerEvent);
-        RegionUI.Instance.DisplayRegionUI(regionData.regionName);
     }
 
     [Button]
@@ -59,6 +59,11 @@ public class RegionTracker : Singleton<RegionTracker>
         PersistentConfigurationDataHolder.Instance.sceneLoadInMethod.FadeInScreen();
         OnSpawnPlayer?.Invoke(player, playerEvent);
     }
-    
-    
+
+    public void EnteredSubRegion(SubRegion subRegion)
+    {
+        if (currentSubRegion == subRegion) return;
+        currentSubRegion = subRegion;
+        RegionUI.Instance.DisplaySubRegion(subRegion.regionName, regionData.regionName, subRegion.dangerLevel);
+    }
 }

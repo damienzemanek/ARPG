@@ -21,6 +21,7 @@ public class CharacterInfoDisplay : Singleton<CharacterInfoDisplay>
     [BoxGroup("Dependencies")] [Required] public UiOrchestration uiOrchestration;
     [BoxGroup("Dependencies")] [Required] public MenuBar menuBarDetails;
     [BoxGroup("Dependencies")] [Required] public ActionsMenuActionsDisplay menuActionsDisplay;
+    [BoxGroup("Dependencies")] [Required] public DisplayCurrency displayCurrency;
     
     [BoxGroup("Character Info")] [Required] public TextMeshProUGUI txt_Name;
     [BoxGroup("Character Info")] [Required] public TextMeshProUGUI txt_largeName;
@@ -277,6 +278,7 @@ public class CharacterInfoDisplay : Singleton<CharacterInfoDisplay>
         // vars
         SaverService.Instance.GetSaverAndData<CharactersData_SavedDataSO>(out var saver, out var data);
         var charData = data.GetCharacterData(selectedCharacter.occupantName);
+        var prevLvl = charData.level;
         var newLvl = charData.level + 1;
         
         var charCfg = PersistentConfigurationDataHolder.Instance.characterConfigs.characterConfigs[selectedCharacter.occupantName];
@@ -288,8 +290,21 @@ public class CharacterInfoDisplay : Singleton<CharacterInfoDisplay>
         saver.Save();
         
         go_frontalDarken.gameObject.SetActive(true);
+        
+        // consume requirements, only things that can be consumed are currency items (hard coded dat way)
+        SaverService.Instance.GetSaverAndData<Items_SavedDataSO>(out var itemSaver, out var items);
+        var matRequirements = charCfg.levelData[prevLvl].MaterialRequirements;
+        foreach (var req in matRequirements)
+        {
+            var savedDataOnRequirement = items.GetItemData(req.item.itemType, req.item.itemData.itemName);
+            savedDataOnRequirement.amount -= req.amount;
+        }
+        itemSaver.Save();
+        
+        displayCurrency.RefreshCurrency();
     }
 
+    // called when pressed continue, resets the screen
     public void ContinueUpgrader()
     {
         go_upgrader.gameObject.SetActive(false);
@@ -402,12 +417,8 @@ public class CharacterInfoDisplay : Singleton<CharacterInfoDisplay>
                     return;
             }
         }
-        
-        
-        
-        
     }
-    
+
 
     /// <summary>
     /// Call p.UpdateState(CharacterSelectPortraitState.Selected) Afterword
