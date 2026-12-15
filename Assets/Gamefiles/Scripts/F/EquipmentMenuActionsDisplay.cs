@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using EMILtools.Extensions;
 using Sirenix.OdinInspector;
+using Sirenix.Utilities;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -18,10 +20,11 @@ public class EquipmentMenuActionsDisplay : MonoBehaviour
     public List<EquipmentDisplaySlot> equippedDisplaySlots = new();
     public List<EquipmentMenuBtn> equipmentInventorySlots = new();
 
-
-    public GameObject go_infoDisplay;
-    public TextMeshProUGUI txt_currentlySelectedEquipment;
-    public TextMeshProUGUI txt_currentlySelectedEquipmentDesc;
+    [Required]public GameObject go_infoDisplay;
+    [Required] public TextMeshProUGUI txt_currentlySelectedEquipment;
+    [Required] public TextMeshProUGUI txt_currentlySelectedEquipmentDesc;
+    [Required] public GameObject pr_equipmentInvSlot;
+    [Required] public Transform glg_invParent;
 
     [Button]
     public void GrabAllInvEquipmentSlots(Transform parent)
@@ -30,10 +33,24 @@ public class EquipmentMenuActionsDisplay : MonoBehaviour
         equipmentInventorySlots.AddRange(parent.GetComponentsInChildren<EquipmentMenuBtn>());
     }
 
+    void Awake()
+    {
+        glg_invParent.Children().DestroyAll();
+        PersistentConfigurationDataHolder.Instance.equipmentsData.equipments.ForEach(e =>
+        {
+            var newInvBtn = Instantiate(pr_equipmentInvSlot, glg_invParent).Get<EquipmentMenuBtn>();
+            equipmentInventorySlots.Add(newInvBtn);
+            newInvBtn.cfg = e.Value;
+            newInvBtn.dependancy = this;
+        });
+    }
+
     void OnEnable()
     {
         Refresh();
     }
+    
+    
 
     List<string> alreadyEquippedBuffer = new();
     public void PullInEquippedData()
@@ -88,6 +105,25 @@ public class EquipmentMenuActionsDisplay : MonoBehaviour
         go_infoDisplay.SetActive(false);
         currentlySelectedBtn = null;
         equippedDisplaySlots.ForEach(s => s.Default());
+
+        SaverService.Instance.GetSaverAndData<Items_SavedDataSO>(out var saver, out var itemData);
+
+        equipmentInventorySlots.ForEach(slot =>
+        {
+            slot.hasUnlockedEquipment = itemData.equipmentData
+                .Any(equipment => equipment.itemName == slot.cfg.equipmentEffect.effectName);
+            if(!slot.hasUnlockedEquipment)
+                slot.Lock();
+        });
+
+        // Unlocked first, locked last. Alphabetically within each group.
+        equipmentInventorySlots = equipmentInventorySlots
+            .OrderByDescending(s => s.hasUnlockedEquipment)
+            .ThenBy(s => s.cfg.name)
+            .ToList();
+
+        for (int i = 0; i < equipmentInventorySlots.Count; i++)
+            equipmentInventorySlots[i].transform.SetSiblingIndex(i);
     }
     
 

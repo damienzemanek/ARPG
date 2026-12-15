@@ -27,7 +27,7 @@ public class EquipmentDisplaySlot : MonoBehaviour
         currentlyEquippedBtn = btn;
         sprImg.sprite = btn.cfg.icon;
         sprImg.gameObject.SetActive(true);
-        txt_name.text = btn.cfg.equipmentEffect.effectName;
+        txt_name.text = btn.cfg.itemData.itemName;
     }
 
     public EquipmentDisplaySlot UnequipFromSlot()

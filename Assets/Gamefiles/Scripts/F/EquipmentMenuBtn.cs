@@ -30,8 +30,6 @@ public class EquipmentMenuBtn : MenuUISlot<EquipmentMenuActionsDisplay, Equipmen
             SetupEmpty();
         }
         
-        SaverService.Instance.GetSaverAndData<Items_SavedDataSO>(out var saver, out var itemData);
-        hasUnlockedEquipment = itemData.equipmentData.Any(equipment => equipment.itemName == cfg.equipmentEffect.effectName);
     }
 
     public override void Default()

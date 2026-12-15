@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using EMILtools.Extensions;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -48,7 +49,10 @@ public class PlayerSO_MethodVTable : SO_MethodVTable
     public void UnlockNotUnlockedCharacter()
     {
         SaverService.Instance.GetData<CharactersData_SavedDataSO>(out var chars);
-        List<string> unlockedCharacters = chars.charactersData.ConvertAll(cd => cd.characterConfigName);
+        List<string> unlockedCharacters = chars.charactersData.
+            Where(cd => cd.hasCharacter).
+            Select(cd => cd.characterConfigName)
+            .ToList();
         List<string> notUnlockedCharacters = new();
         foreach (var c in PersistentConfigurationDataHolder.Instance.characterConfigs.characterConfigs)
         {
