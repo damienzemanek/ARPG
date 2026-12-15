@@ -18,10 +18,11 @@ public class EquipmentMenuBtn : MenuUISlot<EquipmentMenuActionsDisplay, Equipmen
 
     void OnEnable()
     {
+        if (dependancy == null) return;
         Default();
         if (cfg != null)
         {
-            txt_name.text = cfg.equipmentEffect.effectName;
+            txt_name.text = cfg.itemData.itemName;
             img.sprite = cfg.icon;
         }
         else
@@ -29,15 +30,19 @@ public class EquipmentMenuBtn : MenuUISlot<EquipmentMenuActionsDisplay, Equipmen
             txt_name.text = "";
             SetupEmpty();
         }
-        
     }
 
     public override void Default()
     {
         if (dependancy.currentlySelectedBtn == this) return;
+
         ForceDefault();
-        img.color = darkened;
-        txt_name.color = darkened;
+
+        img.color = state == BtnMenuUIState.Locked ? reallyDarkened : darkened;
+        txt_name.color = state == BtnMenuUIState.Locked ? reallyDarkened : darkened;
+
+        go_lock.SetActive(state == BtnMenuUIState.Locked);
+        go_check.SetActive(state == BtnMenuUIState.Equipped);
     }
 
     public override void Hover()

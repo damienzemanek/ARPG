@@ -39,15 +39,12 @@ public class EquipmentMenuActionsDisplay : MonoBehaviour
         PersistentConfigurationDataHolder.Instance.equipmentsData.equipments.ForEach(e =>
         {
             var newInvBtn = Instantiate(pr_equipmentInvSlot, glg_invParent).Get<EquipmentMenuBtn>();
+            newInvBtn.transform.localPosition = newInvBtn.transform.localPosition.With(z: 0);
             equipmentInventorySlots.Add(newInvBtn);
             newInvBtn.cfg = e.Value;
             newInvBtn.dependancy = this;
         });
-    }
-
-    void OnEnable()
-    {
-        Refresh();
+        glg_invParent.Get<RectTransform>().RefreshLayoutGroupsImmediateAndRecursive();
     }
     
     
@@ -97,23 +94,37 @@ public class EquipmentMenuActionsDisplay : MonoBehaviour
         {
             s.Default();
         });
+        
+        Refresh();
     }
 
     public void Refresh()
     {
+        Debug.Log("Refreshing Equipment Menu");
         go_equipDequipBtn.SetActive(false);
         go_infoDisplay.SetActive(false);
         currentlySelectedBtn = null;
         equippedDisplaySlots.ForEach(s => s.Default());
 
-        SaverService.Instance.GetSaverAndData<Items_SavedDataSO>(out var saver, out var itemData);
+        SaverService.Instance.GetData<Items_SavedDataSO>(out var itemData);
 
         equipmentInventorySlots.ForEach(slot =>
         {
             slot.hasUnlockedEquipment = itemData.equipmentData
                 .Any(equipment => equipment.itemName == slot.cfg.equipmentEffect.effectName);
-            if(!slot.hasUnlockedEquipment)
-                slot.Lock();
+            equipmentInventorySlots.ForEach(slot =>
+            {
+                slot.hasUnlockedEquipment = itemData.equipmentData
+                    .Any(equipment => equipment.itemName == slot.cfg.equipmentEffect.effectName);
+
+                if (!slot.hasUnlockedEquipment)
+                {
+                    Debug.Log("Locking slot: " + slot.cfg.name + " because it is not unlocked");
+                    slot.Lock(); 
+                }
+
+                slot.Default();
+            });
         });
 
         // Unlocked first, locked last. Alphabetically within each group.
@@ -125,6 +136,8 @@ public class EquipmentMenuActionsDisplay : MonoBehaviour
         for (int i = 0; i < equipmentInventorySlots.Count; i++)
             equipmentInventorySlots[i].transform.SetSiblingIndex(i);
     }
+    
+    
     
 
     public void SelectEquipment(EquipmentMenuBtn btn, string alreadyEquippedBy = "")

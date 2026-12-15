@@ -56,6 +56,7 @@ public abstract class MenuUISlot<TDependancy, TConfig> : MonoBehaviour
         bgImg.sprite = defaultSprite;
         go_check.SetActive(false);
         go_lock.SetActive(true);
+        Debug.Log("Locked Succesfully");
     }
 
     public void ResetSlot()
