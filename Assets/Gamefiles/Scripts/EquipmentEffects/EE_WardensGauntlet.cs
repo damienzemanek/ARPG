@@ -22,7 +22,7 @@ public class EE_WardensGauntlet : BattlemodeEffectStrategyInstance
             return actionCtx;
         }
 
-        if (battlerOccupantCtx.maxArmor >= 5 && !hasActivated) 
+        if (battlerOccupantCtx.currentArmor >= 5 && !hasActivated) 
         {
             if(actionCtx.dmg <= 0) // This prevents the effect from being wasted on a non-damaging attack.
             {
