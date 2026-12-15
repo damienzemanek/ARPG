@@ -32,6 +32,8 @@ public class TeamGrid : MonoBehaviour
     [Required] public Transform portraitsParent;
     [Required] public List<CharacterSelectPortraitSquare> allSquares = new();
     [Required] public List<CharacterSelectPortrait> allPortraits = new();
+    
+    public float maxEquippableCharacters = 3;
 
     public string cannotRemoveFinalCharText = "Cannot remove last character\nYou must have one character equipped at all times";
 
@@ -141,6 +143,14 @@ public class TeamGrid : MonoBehaviour
     
     public void StartEquipping(CharacterSelectPortrait portrait)
     {
+        SaverService.Instance.GetData<CharactersData_SavedDataSO>(out var charData);
+        var amountOfEquippedCharacters = charData.charactersData.Count(c => c.equipped);
+        if (amountOfEquippedCharacters >= maxEquippableCharacters)
+        {
+            UiOrchestration.Alert("Cannot equip more than " + maxEquippableCharacters + " characters");
+            return;
+        }
+        
         foreach (var p in allPortraits)
         {
             p.UpdateState(CharacterSelectPortraitState.Unselected);
