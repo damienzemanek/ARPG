@@ -62,7 +62,7 @@ public class RegionTracker : Singleton<RegionTracker>
 
     public void EnteredSubRegion(SubRegion subRegion)
     {
-        if (currentSubRegion == subRegion) return;
+        if (currentSubRegion.regionName == subRegion.regionName) return;
         currentSubRegion = subRegion;
         RegionUI.Instance.DisplaySubRegion(subRegion.regionName, regionData.regionName, subRegion.dangerLevel);
     }

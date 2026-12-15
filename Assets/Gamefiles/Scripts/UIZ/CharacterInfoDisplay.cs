@@ -278,7 +278,6 @@ public class CharacterInfoDisplay : Singleton<CharacterInfoDisplay>
         // vars
         SaverService.Instance.GetSaverAndData<CharactersData_SavedDataSO>(out var saver, out var data);
         var charData = data.GetCharacterData(selectedCharacter.occupantName);
-        var prevLvl = charData.level;
         var newLvl = charData.level + 1;
         
         var charCfg = PersistentConfigurationDataHolder.Instance.characterConfigs.characterConfigs[selectedCharacter.occupantName];
@@ -293,7 +292,7 @@ public class CharacterInfoDisplay : Singleton<CharacterInfoDisplay>
         
         // consume requirements, only things that can be consumed are currency items (hard coded dat way)
         SaverService.Instance.GetSaverAndData<Items_SavedDataSO>(out var itemSaver, out var items);
-        var matRequirements = charCfg.levelData[prevLvl].MaterialRequirements;
+        var matRequirements = charCfg.levelData[newLvl].MaterialRequirements;
         foreach (var req in matRequirements)
         {
             var savedDataOnRequirement = items.GetItemData(req.item.itemType, req.item.itemData.itemName);
