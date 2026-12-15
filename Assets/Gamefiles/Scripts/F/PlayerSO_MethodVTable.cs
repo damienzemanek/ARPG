@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using EMILtools.Extensions;
 using Sirenix.OdinInspector;
 using UnityEngine;
@@ -28,6 +29,41 @@ public class PlayerSO_MethodVTable : SO_MethodVTable
         if (playerGO.Has(out PlayerInstance P)) P.CallPlayerEvent(playerEvent);
     }
 
+
+    public void UnlockNotUnlockedEquipment()
+    {
+        SaverService.Instance.GetData<Items_SavedDataSO>(out var items);
+        List<string> unlockedEquipment = items.equipmentData.ConvertAll(eq => eq.itemName);
+        List<string> notUnlockedEquipment = new();
+        foreach (var eq in PersistentConfigurationDataHolder.Instance.equipmentsData.equipments)
+        {
+            if(unlockedEquipment.Contains(eq.Key)) continue;
+            notUnlockedEquipment.Add(eq.Key);
+        }
+        if (notUnlockedEquipment.Count == 0) return;
+        string rand = notUnlockedEquipment.Rand();
+        UnlockEquipment(PersistentConfigurationDataHolder.Instance.equipmentsData.equipments[rand]);
+    }
+
+    public void UnlockNotUnlockedCharacter()
+    {
+        SaverService.Instance.GetData<CharactersData_SavedDataSO>(out var chars);
+        List<string> unlockedCharacters = chars.charactersData.ConvertAll(cd => cd.characterConfigName);
+        List<string> notUnlockedCharacters = new();
+        foreach (var c in PersistentConfigurationDataHolder.Instance.characterConfigs.characterConfigs)
+        {
+            if(unlockedCharacters.Contains(c.Key)) continue;
+            notUnlockedCharacters.Add(c.Key);
+        }
+
+        if (notUnlockedCharacters.Count == 0)
+        {
+            UnlockNotUnlockedEquipment();
+            return;
+        }
+        string rand = notUnlockedCharacters.Rand();
+        UnlockCharacter(PersistentConfigurationDataHolder.Instance.characterConfigs.characterConfigs[rand]);
+    }
     
     public void UnlockEquipment(EquipmentConfig equipment)
     {
