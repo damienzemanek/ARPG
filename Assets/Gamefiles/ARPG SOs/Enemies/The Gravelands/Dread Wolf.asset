@@ -15,9 +15,9 @@ MonoBehaviour:
   occupantName: Salivate
   icon: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
   prefab: {fileID: 1493016372842288641, guid: e666d09d52a9c0e49ad27e165944d752, type: 3}
-  maxHP: 7
-  maxArmor: 2
-  damage: 2
+  maxHP: 14
+  maxArmor: 0
+  damage: 3
   _maxEquippableActions: 4
   equippedActions:
   - {fileID: 11400000, guid: 4f44a17437bc0584d8b15783448137a6, type: 2}
@@ -60,8 +60,8 @@ MonoBehaviour:
     phases:
     - hpThreshold: 0
       linearDefaultTraversal: 0
-      leadingZeros: 2
-      actionOrder: 231
+      leadingZeros: 0
+      actionOrder: 1023
   intentions: 2
   defaultPredicted: 1
   references:
